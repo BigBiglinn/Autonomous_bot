@@ -10,3 +10,8 @@ nuscenes:
 
 kitti:
   train_split: training
+  classes: [Car, Pedestrian, Cyclist]
+  # KITTI only labels objects in the front camera's view, so the range must be
+  # front-only, or the model learns that the unlabeled cars behind are background.
+  # 40.96 m x 40.96 m with 0.16 m pillars -> still a 256 x 256 grid.
+  point_cloud_range: [0.0, -20.48, -3.0, 40.96, 20.48, 1.0]
