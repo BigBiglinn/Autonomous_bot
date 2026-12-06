@@ -1,0 +1,12 @@
+# All paths are relative to the repo root, so the same file works on Windows and Linux.
+paths:
+  nuscenes_root: data/nuscenes
+  kitti_root: data/kitti
+  processed: data/processed
+  outputs: outputs
+
+nuscenes:
+  version: v1.0-mini   # debugging only; too small to train on
+
+kitti:
+  train_split: training

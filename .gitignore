@@ -1,0 +1,12 @@
+.conda/
+data/nuscenes/
+data/processed/
+outputs/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+data/kitti/
+*.tar
+*.zip
+.pytest_cache/
+outputs/checkpoints/

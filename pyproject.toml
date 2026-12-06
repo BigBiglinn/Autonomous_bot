@@ -1,0 +1,9 @@
+[project]
+name = "autonomous-bot"
+version = "0.1.0"
+description = "LiDAR BEV perception (PointPillars) for an FPGA-controlled autonomous bot"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,13 @@
+# Point cloud range in the LiDAR frame, metres: [x_min, y_min, z_min, x_max, y_max, z_max]
+# +-20.48 m with 0.16 m pillars -> 256 x 256 BEV grid (divisible by 8 for the CNN).
+point_cloud_range: [-20.48, -20.48, -3.0, 20.48, 20.48, 1.0]
+
+pillar:
+  size: [0.16, 0.16, 4.0]      # x, y, z in metres (z = full height range)
+  max_points_per_pillar: 32
+  max_pillars: 12000
+
+ground_removal:
+  method: ransac
+  distance_threshold: 0.2      # metres from the fitted plane
+  max_iterations: 100

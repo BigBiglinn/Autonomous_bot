@@ -1,0 +1,10 @@
+# Phase 0-1 (Windows). Install PyTorch separately - it differs per platform:
+#   Windows now: already in .conda (torch 2.10 + cu128)
+#   Linux later: version pinned to the Vitis AI 3.5 quantizer
+numpy==1.26.4
+pyyaml>=6.0
+matplotlib>=3.8
+tqdm>=4.66
+nuscenes-devkit>=1.1.11
+open3d>=0.18
+pytest>=8.0
