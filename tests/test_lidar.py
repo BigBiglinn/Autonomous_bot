@@ -109,3 +109,14 @@ def test_point_just_below_upper_edge():
     assert len(p) == 2
     _, coords, _ = points_to_pillars(p, rng, PILLAR)
     assert coords[:, 0].max() == 255 and coords[:, 1].max() <= 255
+
+
+def test_crop_then_pillarize_edge_point_float32():
+    """Regression: float32 point at float32(-51.2) must not survive crop and then fail pillarization."""
+    import numpy as np
+    from src.preprocessing.lidar import crop_to_range, points_to_pillars
+    rng = [-51.2, -51.2, -5.0, 51.2, 51.2, 3.0]
+    xyz = np.array([[-5120, 0, 0], [0, -5120, 0], [5119, 5119, 0], [0, 0, 0]], np.int16)
+    pts = np.c_[xyz / np.float32(100), np.ones(4)].astype(np.float32)
+    kept = crop_to_range(pts, rng)
+    points_to_pillars(kept, rng, [0.2, 0.2, 8.0], 20, 30000)   # must not raise

@@ -29,7 +29,11 @@ def crop_to_range(points: np.ndarray, pc_range) -> np.ndarray:
 
     Upper bounds are exclusive so every kept point maps to a valid grid cell.
     """
-    x0, y0, z0, x1, y1, z1 = pc_range
+    # compare in the points' own dtype (here and in points_to_pillars): with NumPy 1.x,
+    # mixing a float32 array with a Python float compared in float32 in one place and
+    # float64 in the other, so an edge point (-51.2 m) passed the crop and then crashed
+    # pillarization
+    x0, y0, z0, x1, y1, z1 = np.asarray(pc_range, dtype=points.dtype)
     x, y, z = points[:, 0], points[:, 1], points[:, 2]
     mask = (x >= x0) & (x < x1) & (y >= y0) & (y < y1) & (z >= z0) & (z < z1)
     return points[mask]
@@ -121,9 +125,9 @@ def points_to_pillars(points: np.ndarray, pc_range, pillar_size,
     sx, sy = pillar_size[0], pillar_size[1]
     nx, ny = grid_size(pc_range, pillar_size)
 
-    x1, y1 = pc_range[3], pc_range[4]
-    if len(points) and (points[:, 0].min() < x0 or points[:, 1].min() < y0 or
-                        points[:, 0].max() >= x1 or points[:, 1].max() >= y1):
+    b = np.asarray(pc_range, dtype=points.dtype)     # same dtype as crop_to_range
+    if len(points) and (points[:, 0].min() < b[0] or points[:, 1].min() < b[1] or
+                        points[:, 0].max() >= b[3] or points[:, 1].max() >= b[4]):
         raise ValueError("points outside pc_range - call crop_to_range first")
     # float64 + clip: a point just inside the upper edge (e.g. x = 40.959999) can
     # round to index nx in float32; it belongs in the last cell
