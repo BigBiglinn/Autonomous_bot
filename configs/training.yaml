@@ -1,0 +1,37 @@
+dataset: kitti
+
+epochs: 40
+batch_size: 8           # RTX 4060 8 GB is fine at 8; drop to 4 if you hit OOM
+num_workers: 4          # Windows: if loading is flaky, set 0
+
+optimizer:
+  lr: 0.003             # one-cycle max LR (same as OpenPCDet PointPillars)
+  weight_decay: 0.01
+  grad_clip: 10.0
+
+loss:
+  reg_weight: 2.0       # = CenterPoint's 0.25 x 8 regression channels
+
+augment:
+  flip_y: true
+  rotation: [-0.785, 0.785]   # +-45 deg
+  scale: [0.95, 1.05]
+
+eval_every: 5                       # epochs
+eval_distance_thresholds: [0.5, 1.0, 2.0, 4.0]   # metres, BEV centre distance
+
+# ---- nuScenes overrides (used with --dataset nuscenes; CLI flags still win)
+nuscenes:
+  epochs: 20
+  batch_size: 4          # 8 GB GPU at the 512 x 512 grid
+  lr: 0.002
+  eval_every: 2
+  cbgs: true             # class-balanced frame sampling (src/training/cbgs.py)
+  epoch_size: null       # frames per epoch with CBGS; null = size of the train split
+  gt_sampling:
+    enabled: true        # needs the GT database: python -m src.data.nuscenes_gtdb
+    fade_epochs: 4       # switch pasting off for the last N epochs
+    min_points: 5
+    # paste objects until a frame has at least this many of each class (CenterPoint's nuScenes values)
+    sample_groups: {car: 2, truck: 3, construction_vehicle: 7, bus: 4, trailer: 6,
+                    barrier: 2, motorcycle: 6, bicycle: 6, pedestrian: 2, traffic_cone: 2}

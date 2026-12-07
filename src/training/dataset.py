@@ -50,6 +50,25 @@ class KittiCalib:
         return (homo @ self.lidar_to_rect_4.T)[:, :3]
 
 
+def png_size(path):
+    """(width, height) read straight from the PNG header - no image decode."""
+    with open(path, "rb") as f:
+        head = f.read(24)
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+def fov_filter(points, calib, image_size):
+    """Keep points that project into the left colour image (P2)."""
+    w, h = image_size
+    rect = calib.lidar_to_rect(points[:, :3].astype(np.float64))
+    img = np.c_[rect, np.ones(len(rect))] @ calib.P2.T
+    depth = img[:, 2]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        u, v = img[:, 0] / depth, img[:, 1] / depth
+    keep = (depth > 0) & (u >= 0) & (u < w) & (v >= 0) & (v < h)
+    return points[keep]
+
+
 # ---------------------------------------------------------------- labels
 def read_kitti_labels(path):
     """Returns (names, boxes_cam) where boxes_cam rows are
@@ -111,12 +130,25 @@ class KittiDataset:
     def get_points(self, fid):
         return load_kitti_bin(self.base / "velodyne" / f"{fid}.bin")
 
-    def get_boxes(self, fid):
-        calib = KittiCalib(self.base / "calib" / f"{fid}.txt")
+    def get_calib(self, fid):
+        return KittiCalib(self.base / "calib" / f"{fid}.txt")
+
+    def get_boxes(self, fid, filter_range=True):
         names, boxes_cam = read_kitti_labels(self.base / "label_2" / f"{fid}.txt")
-        boxes = camera_boxes_to_lidar(boxes_cam, calib)
-        keep = np.isin(names, self.classes) & boxes_in_range(boxes, self.pc_range)
+        boxes = camera_boxes_to_lidar(boxes_cam, self.get_calib(fid))
+        keep = np.isin(names, self.classes)
+        if filter_range:
+            keep &= boxes_in_range(boxes, self.pc_range)
         return names[keep], boxes[keep]
+
+    def get_fov_points(self, fid):
+        """Points inside the front camera's view (only that area is labelled).
+        Falls back to all points if the image isn't there (e.g. synthetic tests)."""
+        pts = self.get_points(fid)
+        img = self.base / "image_2" / f"{fid}.png"
+        if not img.is_file():
+            return pts
+        return fov_filter(pts, self.get_calib(fid), png_size(img))
 
     def __getitem__(self, i):
         fid = self.ids[i]

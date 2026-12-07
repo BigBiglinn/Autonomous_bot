@@ -99,3 +99,13 @@ def test_real_nuscenes_ground_is_flat():
     _, (a, b, c, d) = fit_ground_ransac(p)
     assert c > 0.97
     assert -2.2 < -d / c < -1.4       # plane height at x = y = 0
+
+
+def test_point_just_below_upper_edge():
+    """Regression: x = 40.959999 used to round to grid index 256 and raise."""
+    rng = [0.0, -20.48, -3.0, 40.96, 20.48, 1.0]
+    p = pts([np.nextafter(np.float32(40.96), np.float32(0)), 20.479998, 0, 1], [1.0, -20.48, 0, 1])
+    p = crop_to_range(p, rng)
+    assert len(p) == 2
+    _, coords, _ = points_to_pillars(p, rng, PILLAR)
+    assert coords[:, 0].max() == 255 and coords[:, 1].max() <= 255

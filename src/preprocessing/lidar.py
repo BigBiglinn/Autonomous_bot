@@ -3,7 +3,8 @@
 Everything is plain NumPy so it runs the same on Windows, Linux and later
 serves as the reference for the HLS pillarization on the FPGA.
 
-Point arrays are (N, 4) float32: x, y, z, intensity (LiDAR frame, metres).
+Point arrays are (N, C) float32, C >= 4: x, y, z, intensity (LiDAR frame, metres),
+plus optional extra columns (nuScenes multi-sweep adds dt = seconds before keyframe).
 """
 from pathlib import Path
 
@@ -104,9 +105,10 @@ def points_to_pillars(points: np.ndarray, pc_range, pillar_size,
     """Group points into vertical pillars (PointPillars input).
 
     Returns
-      pillars    (P, max_points_per_pillar, 9) float32, zero-padded. Features:
-                 x, y, z, i, x-xm, y-ym, z-zm (offset from pillar mean),
-                 x-xc, y-yc (offset from pillar centre)
+      pillars    (P, max_points_per_pillar, C + 5) float32, zero-padded. Features:
+                 the C point columns (x, y, z, i[, dt]), x-xm, y-ym, z-zm (offset
+                 from pillar mean), x-xc, y-yc (offset from pillar centre).
+                 KITTI: C = 4 -> 9 features. nuScenes multi-sweep: C = 5 -> 10.
       coords     (P, 2) int32: (ix, iy) grid index of each pillar
       num_points (P,) int32: real points in each pillar (<= max)
 
@@ -119,10 +121,16 @@ def points_to_pillars(points: np.ndarray, pc_range, pillar_size,
     sx, sy = pillar_size[0], pillar_size[1]
     nx, ny = grid_size(pc_range, pillar_size)
 
-    ix = np.floor((points[:, 0] - x0) / sx).astype(np.int64)
-    iy = np.floor((points[:, 1] - y0) / sy).astype(np.int64)
-    if len(points) and (ix.min() < 0 or iy.min() < 0 or ix.max() >= nx or iy.max() >= ny):
+    x1, y1 = pc_range[3], pc_range[4]
+    if len(points) and (points[:, 0].min() < x0 or points[:, 1].min() < y0 or
+                        points[:, 0].max() >= x1 or points[:, 1].max() >= y1):
         raise ValueError("points outside pc_range - call crop_to_range first")
+    # float64 + clip: a point just inside the upper edge (e.g. x = 40.959999) can
+    # round to index nx in float32; it belongs in the last cell
+    ix = np.floor((points[:, 0].astype(np.float64) - x0) / sx).astype(np.int64)
+    iy = np.floor((points[:, 1].astype(np.float64) - y0) / sy).astype(np.int64)
+    ix = np.clip(ix, 0, nx - 1)
+    iy = np.clip(iy, 0, ny - 1)
 
     # sort points by pillar id (stable keeps original order inside a pillar)
     pid = iy * nx + ix
@@ -159,13 +167,14 @@ def points_to_pillars(points: np.ndarray, pc_range, pillar_size,
     centre_x = x0 + (coords[:, 0] + 0.5) * sx
     centre_y = y0 + (coords[:, 1] + 0.5) * sy
 
-    feats = np.empty((len(pts), 9), dtype=np.float32)
-    feats[:, :4] = pts[:, :4]
-    feats[:, 4:7] = pts[:, :3] - mean[out_pillar]
-    feats[:, 7] = pts[:, 0] - centre_x[out_pillar]
-    feats[:, 8] = pts[:, 1] - centre_y[out_pillar]
+    C = points.shape[1]
+    feats = np.empty((len(pts), C + 5), dtype=np.float32)
+    feats[:, :C] = pts
+    feats[:, C:C + 3] = pts[:, :3] - mean[out_pillar]
+    feats[:, C + 3] = pts[:, 0] - centre_x[out_pillar]
+    feats[:, C + 4] = pts[:, 1] - centre_y[out_pillar]
 
-    pillars = np.zeros((P, max_points_per_pillar, 9), dtype=np.float32)
+    pillars = np.zeros((P, max_points_per_pillar, C + 5), dtype=np.float32)
     pillars[out_pillar, slot] = feats
     return pillars, coords, num_points
 

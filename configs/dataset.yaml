@@ -6,7 +6,38 @@ paths:
   outputs: outputs
 
 nuscenes:
-  version: v1.0-mini   # debugging only; too small to train on
+  version: v1.0-trainval   # v1.0-mini to develop, v1.0-trainval for real training
+  cache_root: data/processed/nuscenes   # compact cache: <cache_root>/<version>/
+  raw_roots:                            # where each version's raw data + metadata lives
+    v1.0-mini: data/nuscenes
+    v1.0-trainval: data/nuscenes_trainval
+  # Official 10 detection classes (nuscenes-devkit mapping, see src/data/nuscenes_db.py)
+  classes: [car, truck, construction_vehicle, bus, trailer, barrier,
+            motorcycle, bicycle, pedestrian, traffic_cone]
+  # Official eval only counts objects within these distances (m) of the car
+  class_range: {car: 50, truck: 50, construction_vehicle: 50, bus: 50, trailer: 50,
+                barrier: 30, motorcycle: 40, bicycle: 40, pedestrian: 40, traffic_cone: 30}
+
+  # What goes INTO the cache. Deliberately more than training uses, so the
+  # raw data can be deleted without locking us in. Changing these means a rebuild.
+  cache:
+    nsweeps: 10                              # keyframe + 9 previous sweeps (0.5 s)
+    range: [-54.0, -54.0, -5.0, 54.0, 54.0, 3.0]
+    min_range: 1.0                           # drop own-roof returns (per sweep)
+    image_scale: 0.5                         # 1600x900 -> 800x450
+    jpeg_quality: 90
+    compress: true                           # zip the .npz (smaller, slightly slower to read)
+
+  # What TRAINING uses (must fit inside the cache settings above)
+  nsweeps: 10
+  # 360 deg, +-51.2 m. 0.2 m pillars -> 512 x 512 grid (head runs at 256 x 256, 0.4 m cells)
+  point_cloud_range: [-51.2, -51.2, -5.0, 51.2, 51.2, 3.0]
+  pillar:
+    size: [0.2, 0.2, 8.0]
+    max_points_per_pillar: 20
+    max_pillars: 30000
+  min_lidar_points: 1        # train only on boxes with at least this many lidar points
+  use_velocity: true         # regress vx, vy (needs nsweeps > 1)
 
 kitti:
   train_split: training

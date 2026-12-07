@@ -1,0 +1,27 @@
+# PointPillars encoder + CenterPoint-style (anchor-free) head.
+# Every layer is Conv / BN / ReLU / max / ConvTranspose, all of which the
+# Vitis AI DPU runs, so this same network is what gets shrunk + quantized later.
+pfn:
+  in_channels: 9        # x, y, z, i, offset to pillar mean (3), offset to pillar centre (2)
+  out_channels: 64
+
+backbone:               # SECOND-style 2D RPN, same as stock PointPillars
+  layer_nums: [3, 5, 5]
+  layer_strides: [2, 2, 2]
+  num_filters: [64, 128, 256]
+  upsample_strides: [1, 2, 4]
+  num_upsample_filters: [128, 128, 128]
+
+head:
+  classes: [Car, Pedestrian, Cyclist]
+  shared_channels: 64
+  out_stride: 2         # head runs at grid/2: 256x256 pillars -> 128x128 heatmap (0.32 m cells)
+
+target:
+  max_objects: 128
+  gaussian_overlap: 0.1
+  min_radius: 2
+
+decode:
+  score_threshold: 0.1
+  max_detections: 100
