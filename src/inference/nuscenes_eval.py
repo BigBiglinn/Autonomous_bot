@@ -19,7 +19,7 @@ from datetime import datetime
 import numpy as np
 import torch
 
-from src.config import load_config, project_path
+from src.config import load_config, project_path, set_overrides
 from src.data.nuscenes_db import rot_to_quat
 from src.inference.predict import load_model
 from src.training.nuscenes_torch import NuScenesDetection
@@ -129,11 +129,14 @@ def main():
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
 
+    device = torch.device(args.device)
+    model, ck = load_model(args.ckpt, device)
+    set_overrides(ck.get("overrides", []))      # same pillar size / sweeps as the run was trained with
+    if ck.get("overrides"):
+        print("run overrides: " + "  ".join(ck["overrides"]))
     ds_cfg = load_config("dataset")
     ncfg = ds_cfg["nuscenes"]
     version = args.version or ncfg["version"]
-    device = torch.device(args.device)
-    model, ck = load_model(args.ckpt, device)
     ds = NuScenesDetection("val", augment=False, version=version, max_frames=args.max_frames,
                            ds_cfg=ds_cfg)
     class_range = [ncfg["class_range"][c] for c in model.classes]

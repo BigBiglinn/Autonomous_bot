@@ -20,7 +20,7 @@ from datetime import datetime
 
 import torch
 
-from src.config import load_config, project_path
+from src.config import load_config, project_path, set_overrides
 from src.models.pointpillars import PointPillars, count_params_and_macs
 from src.training.targets import detection_loss
 from src.training.cbgs import ClassBalancedSampler
@@ -44,7 +44,22 @@ def parse_args():
     ap.add_argument("--run-name", type=str)
     ap.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--no-amp", action="store_true")
+    ap.add_argument("--set", action="append", default=[], metavar="FILE.KEY=VALUE",
+                    help='config override, repeatable, e.g. --set "model.backbone.layer_nums=[3,3,3]"')
+    ap.add_argument("--macs-only", action="store_true", help="print params/GMACs for this config and exit")
     return ap.parse_args()
+
+
+def git_state():
+    import subprocess
+    try:
+        h = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True,
+                           cwd=project_path(".")).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"],
+                               capture_output=True, text=True, cwd=project_path(".")).stdout.strip()
+        return {"commit": h or None, "dirty": bool(dirty)}
+    except Exception:
+        return {"commit": None, "dirty": None}
 
 
 def make_loader(ds, batch_size, workers, shuffle, sampler=None):
@@ -56,10 +71,15 @@ def make_loader(ds, batch_size, workers, shuffle, sampler=None):
 
 def main():
     args = parse_args()
-    tcfg, mcfg = load_config("training"), load_config("model")
     ck = None
     if args.resume:
         ck = torch.load(args.resume, map_location="cpu", weights_only=False)
+        if not args.set:
+            args.set = ck.get("overrides", [])     # resume with the run's own config
+    set_overrides(args.set)
+    if args.set:
+        print("overrides: " + "  ".join(args.set))
+    tcfg, mcfg = load_config("training"), load_config("model")
     dataset = args.dataset or (ck or {}).get("dataset") or tcfg.get("dataset", "kitti")
     ncfg = tcfg.get("nuscenes", {}) if dataset == "nuscenes" else {}
     epochs = args.epochs or ncfg.get("epochs") or tcfg["epochs"]
@@ -127,6 +147,19 @@ def main():
           + (" | CBGS" if sampler is not None else "")
           + (f" | GT-sampling until epoch {gt_fade_epoch}" if getattr(train_ds, "gt_sampling", False) else ""))
     print(f"model: {params / 1e6:.2f} M params, {macs / 1e9:.1f} GMACs/frame ({2 * macs / 1e9:.1f} GOPs)")
+    if args.macs_only:
+        return
+    meta = {"run": run, "started": datetime.now().isoformat(timespec="seconds"), "git": git_state(),
+            "overrides": args.set, "dataset": dataset, "epochs": epochs, "batch_size": bs, "lr": lr,
+            "train_frames": len(train_ds), "val_frames": len(val_ds),
+            "params_M": round(params / 1e6, 3), "GMACs_per_frame": round(macs / 1e9, 2),
+            "pc_range": list(train_ds.pc_range), "pillar": train_ds.pillar, "model_cfg": mcfg,
+            "torch": torch.__version__}
+    if dataset == "nuscenes":
+        meta["nsweeps"] = train_ds.cache.nsweeps
+        meta["cache"] = {k: train_ds.cache.meta.get(k) for k in ("version", "builder_version", "settings")}
+    with open(ck_dir / "run_meta.json", "w") as f:
+        json.dump(meta, f, indent=2, default=str)
 
     fields = ["epoch", "loss", "hm_loss", "reg_loss", "lr", "epoch_time_s", "val_mAP",
               *[f"val_AP_{c}" for c in model.classes]]
@@ -138,7 +171,7 @@ def main():
         torch.save({"model": model.state_dict(), "optimizer": opt.state_dict(),
                     "scheduler": sched.state_dict(), "epoch": epoch, "epochs": epochs, "best_map": best, "run": run,
                     "model_cfg": mcfg, "pc_range": model.pc_range, "pillar_size": model.pillar_size,
-                    "dataset": dataset,
+                    "dataset": dataset, "overrides": args.set,
                     "metrics": metrics}, path)
 
     res = None
