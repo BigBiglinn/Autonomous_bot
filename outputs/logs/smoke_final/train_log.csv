@@ -1,0 +1,2 @@
+epoch,loss,hm_loss,reg_loss,lr,epoch_time_s,val_mAP,val_AP_car,val_AP_truck,val_AP_construction_vehicle,val_AP_bus,val_AP_trailer,val_AP_barrier,val_AP_motorcycle,val_AP_bicycle,val_AP_pedestrian,val_AP_traffic_cone
+0,82.76479377746583,81.47088737487793,0.646953284740448,0.00013584062161934584,10.8,0.00012482605886664927,0.0,nan,nan,nan,nan,nan,nan,0.0,0.0004993042354665971,0.0

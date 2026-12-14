@@ -1,0 +1,14 @@
+{
+ "epochs": 25,
+ "epoch_size": 24000,
+ "batch_size": 16,
+ "lr": 0.002,
+ "workers": 6,
+ "max_train": null,
+ "max_val": null,
+ "val_images": 1500,
+ "min_weight": 0.3,
+ "max_weight": 2.0,
+ "run_name": "v2",
+ "device": "cuda"
+}

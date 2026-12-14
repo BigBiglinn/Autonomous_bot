@@ -1,14 +1,39 @@
+# --- environment / caches ---
 .conda/
-data/nuscenes/
-data/processed/
-outputs/
-.ipynb_checkpoints/
 __pycache__/
 *.pyc
-data/kitti/
+.ipynb_checkpoints/
+.pytest_cache/
+Untitled Folder/
+
+# --- datasets (never in git) ---
+data/*
+!data/splits/
 *.tar
 *.zip
-.pytest_cache/
-outputs/checkpoints/
-data/nuscenes_trainval/
 *.tgz
+
+# --- outputs: ignore everything, then allow the small results ---
+/outputs/*
+!/outputs/figures/
+!/outputs/visualizations/
+!/outputs/metrics/
+!/outputs/logs/
+
+# checkpoints: only best.pt + metadata of the current models
+!/outputs/checkpoints/
+/outputs/checkpoints/*
+!/outputs/checkpoints/final_B_40ep/
+/outputs/checkpoints/final_B_40ep/*
+!/outputs/checkpoints/final_B_40ep/best.pt
+!/outputs/checkpoints/final_B_40ep/run_meta.json
+!/outputs/checkpoints/seg_v2/
+/outputs/checkpoints/seg_v2/*
+!/outputs/checkpoints/seg_v2/best.pt
+!/outputs/checkpoints/seg_v2/args.json
+
+# official eval: metrics + plots, not the 400 MB predictions file
+!/outputs/nuscenes_eval/
+/outputs/nuscenes_eval/*
+!/outputs/nuscenes_eval/final_B_40ep_1213_2103/
+/outputs/nuscenes_eval/final_B_40ep_1213_2103/results_nusc.json

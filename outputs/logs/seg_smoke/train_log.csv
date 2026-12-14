@@ -1,0 +1,2 @@
+epoch,loss,miou_objects,miou_all,min_per_epoch,background,car,truck,construction_vehicle,bus,trailer,barrier,motorcycle,bicycle,pedestrian,traffic_cone
+0,2.2527,0.0000,0.0583,0.09,0.6414,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000

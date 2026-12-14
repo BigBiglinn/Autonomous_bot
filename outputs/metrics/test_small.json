@@ -1,0 +1,37 @@
+{
+  "run": "test_small",
+  "epochs": 2,
+  "train_frames": 200,
+  "val_frames": 100,
+  "params_M": 5.103115,
+  "GMACs_per_frame": 14.904193024,
+  "best_val_mAP": 0.009608152351532086,
+  "final_metrics": {
+    "Car": {
+      "0.5m": 0.007447308059811884,
+      "1m": 0.030230042453390338,
+      "2m": 0.03557772236076477,
+      "4m": 0.04204275534441805,
+      "mean": 0.02882445705459626,
+      "num_gt": 262
+    },
+    "Pedestrian": {
+      "0.5m": 0.0,
+      "1m": 0.0,
+      "2m": 0.0,
+      "4m": 0.0,
+      "mean": 0.0,
+      "num_gt": 44
+    },
+    "Cyclist": {
+      "0.5m": 0.0,
+      "1m": 0.0,
+      "2m": 0.0,
+      "4m": 0.0,
+      "mean": 0.0,
+      "num_gt": 20
+    },
+    "mAP": 0.009608152351532086
+  },
+  "metric": "BEV centre-distance AP (R40), thresholds [0.5, 1.0, 2.0, 4.0] m; not KITTI 3D-IoU AP"
+}

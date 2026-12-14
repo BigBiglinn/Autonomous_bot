@@ -1,0 +1,119 @@
+{
+  "run": "final_B_40ep",
+  "started": "2026-12-13T10:20:05",
+  "git": {
+    "commit": "41df820",
+    "dirty": true
+  },
+  "overrides": [
+    "model.backbone.layer_nums=[3,3,3]",
+    "model.backbone.num_filters=[48,96,192]",
+    "model.backbone.num_upsample_filters=[64,64,64]",
+    "model.head.shared_channels=48"
+  ],
+  "dataset": "nuscenes",
+  "epochs": 40,
+  "batch_size": 4,
+  "lr": 0.002,
+  "train_frames": 28130,
+  "val_frames": 6019,
+  "params_M": 1.895,
+  "GMACs_per_frame": 25.15,
+  "pc_range": [
+    -51.2,
+    -51.2,
+    -5.0,
+    51.2,
+    51.2,
+    3.0
+  ],
+  "pillar": {
+    "size": [
+      0.2,
+      0.2,
+      8.0
+    ],
+    "max_points_per_pillar": 20,
+    "max_pillars": 30000
+  },
+  "model_cfg": {
+    "pfn": {
+      "in_channels": 10,
+      "out_channels": 64
+    },
+    "backbone": {
+      "layer_nums": [
+        3,
+        3,
+        3
+      ],
+      "layer_strides": [
+        2,
+        2,
+        2
+      ],
+      "num_filters": [
+        48,
+        96,
+        192
+      ],
+      "upsample_strides": [
+        1,
+        2,
+        4
+      ],
+      "num_upsample_filters": [
+        64,
+        64,
+        64
+      ]
+    },
+    "head": {
+      "classes": [
+        "car",
+        "truck",
+        "construction_vehicle",
+        "bus",
+        "trailer",
+        "barrier",
+        "motorcycle",
+        "bicycle",
+        "pedestrian",
+        "traffic_cone"
+      ],
+      "shared_channels": 48,
+      "out_stride": 2,
+      "velocity": true
+    },
+    "target": {
+      "max_objects": 500,
+      "gaussian_overlap": 0.1,
+      "min_radius": 2
+    },
+    "decode": {
+      "score_threshold": 0.1,
+      "max_detections": 300
+    }
+  },
+  "torch": "2.10.0+cu128",
+  "nsweeps": 10,
+  "cache": {
+    "version": "v1.0-trainval",
+    "builder_version": 1,
+    "settings": {
+      "nsweeps": 10,
+      "range": [
+        -54.0,
+        -54.0,
+        -5.0,
+        54.0,
+        54.0,
+        3.0
+      ],
+      "min_range": 1.0,
+      "image_scale": 0.5,
+      "jpeg_quality": 90,
+      "compress": true
+    }
+  }
+}

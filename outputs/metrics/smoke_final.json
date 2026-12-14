@@ -1,0 +1,94 @@
+{
+  "run": "smoke_final",
+  "dataset": "nuscenes",
+  "epochs": 1,
+  "train_frames": 40,
+  "val_frames": 20,
+  "params_M": 1.895156,
+  "GMACs_per_frame": 25.144647168,
+  "best_val_mAP": 0.00012482605886664927,
+  "final_metrics": {
+    "car": {
+      "0.5m": 0.0,
+      "1m": 0.0,
+      "2m": 0.0,
+      "4m": 0.0,
+      "mean": 0.0,
+      "num_gt": 414
+    },
+    "truck": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "construction_vehicle": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "bus": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "trailer": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "barrier": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "motorcycle": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "bicycle": {
+      "0.5m": 0.0,
+      "1m": 0.0,
+      "2m": 0.0,
+      "4m": 0.0,
+      "mean": 0.0,
+      "num_gt": 1
+    },
+    "pedestrian": {
+      "0.5m": 0.0,
+      "1m": 0.0,
+      "2m": 0.00033670033670033666,
+      "4m": 0.0016605166051660517,
+      "mean": 0.0004993042354665971,
+      "num_gt": 127
+    },
+    "traffic_cone": {
+      "0.5m": 0.0,
+      "1m": 0.0,
+      "2m": 0.0,
+      "4m": 0.0,
+      "mean": 0.0,
+      "num_gt": 103
+    },
+    "mAP": 0.00012482605886664927
+  },
+  "metric": "BEV centre-distance AP (R40), thresholds [0.5, 1.0, 2.0, 4.0] m; not KITTI 3D-IoU AP; nuScenes class ranges applied, approximates devkit mAP (no NDS)"
+}

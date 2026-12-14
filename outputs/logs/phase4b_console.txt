@@ -1,0 +1,1785 @@
+overrides: model.backbone.layer_nums=[3,3,3]  model.backbone.num_filters=[48,96,192]  model.backbone.num_upsample_filters=[64,64,64]  model.head.shared_channels=48
+run B_thin_0.2m_10sw_lr2e-3 | device cuda amp=torch.bfloat16 | train 8414 val 1706 frames | 2103 it/epoch, batch 4, lr 0.002, 10 epochs | CBGS | GT-sampling until epoch 6
+model: 1.90 M params, 25.2 GMACs/frame (50.3 GOPs)
+  ep 0 it 0/2103 loss 26.718 (hm 25.359 reg 0.679) lr 2.00e-04
+  ep 0 it 50/2103 loss 7.335 (hm 6.377 reg 0.479) lr 2.00e-04
+  ep 0 it 100/2103 loss 5.933 (hm 4.954 reg 0.490) lr 2.01e-04
+  ep 0 it 150/2103 loss 4.529 (hm 3.631 reg 0.449) lr 2.01e-04
+  ep 0 it 200/2103 loss 4.394 (hm 3.468 reg 0.463) lr 2.03e-04
+  ep 0 it 250/2103 loss 4.171 (hm 3.243 reg 0.464) lr 2.04e-04
+  ep 0 it 300/2103 loss 3.880 (hm 3.059 reg 0.410) lr 2.06e-04
+  ep 0 it 350/2103 loss 3.861 (hm 2.993 reg 0.434) lr 2.08e-04
+  ep 0 it 400/2103 loss 3.694 (hm 2.843 reg 0.425) lr 2.10e-04
+  ep 0 it 450/2103 loss 3.759 (hm 2.957 reg 0.401) lr 2.13e-04
+  ep 0 it 500/2103 loss 3.599 (hm 2.778 reg 0.411) lr 2.16e-04
+  ep 0 it 550/2103 loss 3.304 (hm 2.545 reg 0.379) lr 2.19e-04
+  ep 0 it 600/2103 loss 3.022 (hm 2.322 reg 0.350) lr 2.23e-04
+  ep 0 it 650/2103 loss 3.142 (hm 2.409 reg 0.367) lr 2.26e-04
+  ep 0 it 700/2103 loss 3.474 (hm 2.682 reg 0.396) lr 2.31e-04
+  ep 0 it 750/2103 loss 3.166 (hm 2.406 reg 0.380) lr 2.35e-04
+  ep 0 it 800/2103 loss 2.918 (hm 2.167 reg 0.376) lr 2.40e-04
+  ep 0 it 850/2103 loss 2.790 (hm 2.089 reg 0.350) lr 2.45e-04
+  ep 0 it 900/2103 loss 2.913 (hm 2.207 reg 0.353) lr 2.50e-04
+  ep 0 it 950/2103 loss 2.917 (hm 2.201 reg 0.358) lr 2.56e-04
+  ep 0 it 1000/2103 loss 2.754 (hm 2.100 reg 0.327) lr 2.62e-04
+  ep 0 it 1050/2103 loss 2.954 (hm 2.260 reg 0.347) lr 2.68e-04
+  ep 0 it 1100/2103 loss 2.896 (hm 2.221 reg 0.338) lr 2.75e-04
+  ep 0 it 1150/2103 loss 2.602 (hm 1.941 reg 0.330) lr 2.82e-04
+  ep 0 it 1200/2103 loss 3.214 (hm 2.450 reg 0.382) lr 2.89e-04
+  ep 0 it 1250/2103 loss 2.649 (hm 1.964 reg 0.342) lr 2.96e-04
+  ep 0 it 1300/2103 loss 2.735 (hm 2.075 reg 0.330) lr 3.04e-04
+  ep 0 it 1350/2103 loss 2.778 (hm 2.087 reg 0.345) lr 3.12e-04
+  ep 0 it 1400/2103 loss 2.518 (hm 1.891 reg 0.314) lr 3.20e-04
+  ep 0 it 1450/2103 loss 2.489 (hm 1.831 reg 0.329) lr 3.29e-04
+  ep 0 it 1500/2103 loss 2.806 (hm 2.142 reg 0.332) lr 3.38e-04
+  ep 0 it 1550/2103 loss 2.529 (hm 1.901 reg 0.314) lr 3.47e-04
+  ep 0 it 1600/2103 loss 2.493 (hm 1.883 reg 0.305) lr 3.56e-04
+  ep 0 it 1650/2103 loss 2.736 (hm 2.077 reg 0.330) lr 3.66e-04
+  ep 0 it 1700/2103 loss 2.594 (hm 1.926 reg 0.334) lr 3.76e-04
+  ep 0 it 1750/2103 loss 2.187 (hm 1.622 reg 0.282) lr 3.86e-04
+  ep 0 it 1800/2103 loss 2.618 (hm 1.964 reg 0.327) lr 3.96e-04
+  ep 0 it 1850/2103 loss 2.601 (hm 1.966 reg 0.318) lr 4.07e-04
+  ep 0 it 1900/2103 loss 2.511 (hm 1.874 reg 0.318) lr 4.17e-04
+  ep 0 it 1950/2103 loss 2.473 (hm 1.843 reg 0.315) lr 4.29e-04
+  ep 0 it 2000/2103 loss 2.564 (hm 1.952 reg 0.306) lr 4.40e-04
+  ep 0 it 2050/2103 loss 2.388 (hm 1.775 reg 0.306) lr 4.51e-04
+  ep 0 it 2100/2103 loss 2.578 (hm 1.866 reg 0.356) lr 4.63e-04
+epoch 0: loss 3.321  (826 s)
+  ep 1 it 0/2103 loss 2.335 (hm 1.737 reg 0.299) lr 4.64e-04
+  ep 1 it 50/2103 loss 2.644 (hm 1.994 reg 0.325) lr 4.76e-04
+  ep 1 it 100/2103 loss 2.580 (hm 1.940 reg 0.320) lr 4.88e-04
+  ep 1 it 150/2103 loss 2.572 (hm 1.968 reg 0.302) lr 5.01e-04
+  ep 1 it 200/2103 loss 2.477 (hm 1.849 reg 0.314) lr 5.13e-04
+  ep 1 it 250/2103 loss 2.460 (hm 1.849 reg 0.306) lr 5.26e-04
+  ep 1 it 300/2103 loss 2.459 (hm 1.864 reg 0.297) lr 5.39e-04
+  ep 1 it 350/2103 loss 2.622 (hm 1.966 reg 0.328) lr 5.52e-04
+  ep 1 it 400/2103 loss 2.236 (hm 1.677 reg 0.280) lr 5.66e-04
+  ep 1 it 450/2103 loss 2.615 (hm 1.939 reg 0.338) lr 5.79e-04
+  ep 1 it 500/2103 loss 2.260 (hm 1.649 reg 0.306) lr 5.93e-04
+  ep 1 it 550/2103 loss 2.169 (hm 1.603 reg 0.283) lr 6.07e-04
+  ep 1 it 600/2103 loss 2.325 (hm 1.728 reg 0.298) lr 6.21e-04
+  ep 1 it 650/2103 loss 2.524 (hm 1.871 reg 0.326) lr 6.36e-04
+  ep 1 it 700/2103 loss 2.343 (hm 1.750 reg 0.296) lr 6.50e-04
+  ep 1 it 750/2103 loss 2.296 (hm 1.702 reg 0.297) lr 6.65e-04
+  ep 1 it 800/2103 loss 2.280 (hm 1.708 reg 0.286) lr 6.80e-04
+  ep 1 it 850/2103 loss 2.333 (hm 1.715 reg 0.309) lr 6.94e-04
+  ep 1 it 900/2103 loss 2.232 (hm 1.636 reg 0.298) lr 7.10e-04
+  ep 1 it 950/2103 loss 2.408 (hm 1.779 reg 0.315) lr 7.25e-04
+  ep 1 it 1000/2103 loss 2.296 (hm 1.713 reg 0.292) lr 7.40e-04
+  ep 1 it 1050/2103 loss 2.333 (hm 1.698 reg 0.318) lr 7.56e-04
+  ep 1 it 1100/2103 loss 2.203 (hm 1.602 reg 0.300) lr 7.71e-04
+  ep 1 it 1150/2103 loss 2.333 (hm 1.738 reg 0.298) lr 7.87e-04
+  ep 1 it 1200/2103 loss 2.397 (hm 1.808 reg 0.295) lr 8.03e-04
+  ep 1 it 1250/2103 loss 2.438 (hm 1.803 reg 0.317) lr 8.19e-04
+  ep 1 it 1300/2103 loss 2.521 (hm 1.941 reg 0.290) lr 8.35e-04
+  ep 1 it 1350/2103 loss 2.355 (hm 1.755 reg 0.300) lr 8.51e-04
+  ep 1 it 1400/2103 loss 2.042 (hm 1.456 reg 0.293) lr 8.67e-04
+  ep 1 it 1450/2103 loss 2.217 (hm 1.656 reg 0.280) lr 8.83e-04
+  ep 1 it 1500/2103 loss 2.193 (hm 1.595 reg 0.299) lr 8.99e-04
+  ep 1 it 1550/2103 loss 1.989 (hm 1.432 reg 0.279) lr 9.16e-04
+  ep 1 it 1600/2103 loss 2.087 (hm 1.524 reg 0.282) lr 9.32e-04
+  ep 1 it 1650/2103 loss 2.323 (hm 1.737 reg 0.293) lr 9.49e-04
+  ep 1 it 1700/2103 loss 2.311 (hm 1.738 reg 0.287) lr 9.66e-04
+  ep 1 it 1750/2103 loss 2.110 (hm 1.527 reg 0.291) lr 9.82e-04
+  ep 1 it 1800/2103 loss 2.206 (hm 1.634 reg 0.286) lr 9.99e-04
+  ep 1 it 1850/2103 loss 2.373 (hm 1.794 reg 0.289) lr 1.02e-03
+  ep 1 it 1900/2103 loss 2.104 (hm 1.547 reg 0.278) lr 1.03e-03
+  ep 1 it 1950/2103 loss 2.120 (hm 1.531 reg 0.295) lr 1.05e-03
+  ep 1 it 2000/2103 loss 2.430 (hm 1.814 reg 0.308) lr 1.07e-03
+  ep 1 it 2050/2103 loss 2.317 (hm 1.741 reg 0.288) lr 1.08e-03
+  ep 1 it 2100/2103 loss 2.105 (hm 1.521 reg 0.292) lr 1.10e-03
+epoch 1: loss 2.344  (828 s)
+  car         AP 0.501   (0.5m:0.404  1m:0.487  2m:0.533  4m:0.580)   n_gt=14060
+  truck       AP 0.117   (0.5m:0.050  1m:0.118  2m:0.139  4m:0.161)   n_gt=1854
+  construction_vehicle AP 0.034   (0.5m:0.008  1m:0.024  2m:0.042  4m:0.061)   n_gt=605
+  bus         AP 0.199   (0.5m:0.062  1m:0.170  2m:0.261  4m:0.302)   n_gt=451
+  trailer     AP 0.042   (0.5m:0.021  1m:0.038  2m:0.050  4m:0.059)   n_gt=249
+  barrier     AP 0.212   (0.5m:0.098  1m:0.199  2m:0.252  4m:0.298)   n_gt=7038
+  motorcycle  AP 0.040   (0.5m:0.029  1m:0.041  2m:0.044  4m:0.047)   n_gt=485
+  bicycle     AP 0.020   (0.5m:0.011  1m:0.013  2m:0.023  4m:0.033)   n_gt=1003
+  pedestrian  AP 0.510   (0.5m:0.470  1m:0.493  2m:0.516  4m:0.559)   n_gt=12134
+  traffic_cone AP 0.344   (0.5m:0.288  1m:0.315  2m:0.360  4m:0.412)   n_gt=5926
+  mAP 0.202
+  ep 2 it 0/2103 loss 2.171 (hm 1.575 reg 0.298) lr 1.10e-03
+  ep 2 it 50/2103 loss 2.230 (hm 1.654 reg 0.288) lr 1.12e-03
+  ep 2 it 100/2103 loss 2.151 (hm 1.586 reg 0.283) lr 1.13e-03
+  ep 2 it 150/2103 loss 1.997 (hm 1.457 reg 0.270) lr 1.15e-03
+  ep 2 it 200/2103 loss 2.137 (hm 1.592 reg 0.272) lr 1.17e-03
+  ep 2 it 250/2103 loss 2.324 (hm 1.727 reg 0.298) lr 1.18e-03
+  ep 2 it 300/2103 loss 2.409 (hm 1.817 reg 0.296) lr 1.20e-03
+  ep 2 it 350/2103 loss 2.223 (hm 1.661 reg 0.281) lr 1.22e-03
+  ep 2 it 400/2103 loss 2.123 (hm 1.573 reg 0.275) lr 1.23e-03
+  ep 2 it 450/2103 loss 2.322 (hm 1.756 reg 0.283) lr 1.25e-03
+  ep 2 it 500/2103 loss 2.427 (hm 1.832 reg 0.297) lr 1.27e-03
+  ep 2 it 550/2103 loss 2.088 (hm 1.507 reg 0.291) lr 1.28e-03
+  ep 2 it 600/2103 loss 2.242 (hm 1.692 reg 0.275) lr 1.30e-03
+  ep 2 it 650/2103 loss 1.910 (hm 1.413 reg 0.249) lr 1.32e-03
+  ep 2 it 700/2103 loss 2.094 (hm 1.512 reg 0.291) lr 1.33e-03
+  ep 2 it 750/2103 loss 2.071 (hm 1.510 reg 0.280) lr 1.35e-03
+  ep 2 it 800/2103 loss 1.988 (hm 1.468 reg 0.260) lr 1.37e-03
+  ep 2 it 850/2103 loss 2.348 (hm 1.743 reg 0.303) lr 1.38e-03
+  ep 2 it 900/2103 loss 2.305 (hm 1.719 reg 0.293) lr 1.40e-03
+  ep 2 it 950/2103 loss 1.978 (hm 1.461 reg 0.259) lr 1.41e-03
+  ep 2 it 1000/2103 loss 1.942 (hm 1.427 reg 0.257) lr 1.43e-03
+  ep 2 it 1050/2103 loss 2.050 (hm 1.503 reg 0.273) lr 1.44e-03
+  ep 2 it 1100/2103 loss 1.999 (hm 1.462 reg 0.268) lr 1.46e-03
+  ep 2 it 1150/2103 loss 2.144 (hm 1.624 reg 0.260) lr 1.48e-03
+  ep 2 it 1200/2103 loss 2.065 (hm 1.529 reg 0.268) lr 1.49e-03
+  ep 2 it 1250/2103 loss 2.097 (hm 1.553 reg 0.272) lr 1.51e-03
+  ep 2 it 1300/2103 loss 2.287 (hm 1.708 reg 0.289) lr 1.52e-03
+  ep 2 it 1350/2103 loss 2.106 (hm 1.546 reg 0.280) lr 1.54e-03
+  ep 2 it 1400/2103 loss 2.287 (hm 1.711 reg 0.288) lr 1.55e-03
+  ep 2 it 1450/2103 loss 2.021 (hm 1.446 reg 0.287) lr 1.56e-03
+  ep 2 it 1500/2103 loss 2.280 (hm 1.723 reg 0.278) lr 1.58e-03
+  ep 2 it 1550/2103 loss 1.894 (hm 1.360 reg 0.267) lr 1.59e-03
+  ep 2 it 1600/2103 loss 2.062 (hm 1.518 reg 0.272) lr 1.61e-03
+  ep 2 it 1650/2103 loss 2.179 (hm 1.616 reg 0.281) lr 1.62e-03
+  ep 2 it 1700/2103 loss 2.178 (hm 1.589 reg 0.294) lr 1.63e-03
+  ep 2 it 1750/2103 loss 2.019 (hm 1.502 reg 0.259) lr 1.65e-03
+  ep 2 it 1800/2103 loss 2.066 (hm 1.536 reg 0.265) lr 1.66e-03
+  ep 2 it 1850/2103 loss 2.146 (hm 1.605 reg 0.270) lr 1.67e-03
+  ep 2 it 1900/2103 loss 2.211 (hm 1.656 reg 0.277) lr 1.69e-03
+  ep 2 it 1950/2103 loss 2.076 (hm 1.516 reg 0.280) lr 1.70e-03
+  ep 2 it 2000/2103 loss 1.850 (hm 1.313 reg 0.269) lr 1.71e-03
+  ep 2 it 2050/2103 loss 2.145 (hm 1.580 reg 0.282) lr 1.72e-03
+  ep 2 it 2100/2103 loss 1.800 (hm 1.315 reg 0.242) lr 1.74e-03
+epoch 2: loss 2.105  (777 s)
+  ep 3 it 0/2103 loss 2.062 (hm 1.526 reg 0.268) lr 1.74e-03
+  ep 3 it 50/2103 loss 1.995 (hm 1.475 reg 0.260) lr 1.75e-03
+  ep 3 it 100/2103 loss 1.860 (hm 1.306 reg 0.277) lr 1.76e-03
+  ep 3 it 150/2103 loss 2.088 (hm 1.549 reg 0.269) lr 1.77e-03
+  ep 3 it 200/2103 loss 2.078 (hm 1.559 reg 0.260) lr 1.78e-03
+  ep 3 it 250/2103 loss 1.945 (hm 1.412 reg 0.267) lr 1.79e-03
+  ep 3 it 300/2103 loss 1.761 (hm 1.235 reg 0.263) lr 1.80e-03
+  ep 3 it 350/2103 loss 2.032 (hm 1.495 reg 0.269) lr 1.81e-03
+  ep 3 it 400/2103 loss 1.961 (hm 1.437 reg 0.262) lr 1.82e-03
+  ep 3 it 450/2103 loss 1.795 (hm 1.243 reg 0.276) lr 1.83e-03
+  ep 3 it 500/2103 loss 1.937 (hm 1.400 reg 0.268) lr 1.84e-03
+  ep 3 it 550/2103 loss 1.750 (hm 1.245 reg 0.253) lr 1.85e-03
+  ep 3 it 600/2103 loss 1.831 (hm 1.308 reg 0.262) lr 1.86e-03
+  ep 3 it 650/2103 loss 1.899 (hm 1.362 reg 0.269) lr 1.87e-03
+  ep 3 it 700/2103 loss 1.740 (hm 1.217 reg 0.261) lr 1.88e-03
+  ep 3 it 750/2103 loss 2.168 (hm 1.655 reg 0.257) lr 1.89e-03
+  ep 3 it 800/2103 loss 2.153 (hm 1.621 reg 0.266) lr 1.90e-03
+  ep 3 it 850/2103 loss 2.094 (hm 1.555 reg 0.269) lr 1.90e-03
+  ep 3 it 900/2103 loss 1.765 (hm 1.261 reg 0.252) lr 1.91e-03
+  ep 3 it 950/2103 loss 2.266 (hm 1.692 reg 0.287) lr 1.92e-03
+  ep 3 it 1000/2103 loss 1.830 (hm 1.320 reg 0.255) lr 1.92e-03
+  ep 3 it 1050/2103 loss 2.107 (hm 1.588 reg 0.259) lr 1.93e-03
+  ep 3 it 1100/2103 loss 1.781 (hm 1.282 reg 0.249) lr 1.94e-03
+  ep 3 it 1150/2103 loss 1.586 (hm 1.103 reg 0.241) lr 1.94e-03
+  ep 3 it 1200/2103 loss 2.099 (hm 1.574 reg 0.262) lr 1.95e-03
+  ep 3 it 1250/2103 loss 1.839 (hm 1.320 reg 0.260) lr 1.95e-03
+  ep 3 it 1300/2103 loss 1.891 (hm 1.362 reg 0.265) lr 1.96e-03
+  ep 3 it 1350/2103 loss 1.668 (hm 1.157 reg 0.256) lr 1.96e-03
+  ep 3 it 1400/2103 loss 1.681 (hm 1.154 reg 0.264) lr 1.97e-03
+  ep 3 it 1450/2103 loss 2.038 (hm 1.507 reg 0.265) lr 1.97e-03
+  ep 3 it 1500/2103 loss 1.769 (hm 1.250 reg 0.260) lr 1.98e-03
+  ep 3 it 1550/2103 loss 1.888 (hm 1.365 reg 0.261) lr 1.98e-03
+  ep 3 it 1600/2103 loss 2.055 (hm 1.495 reg 0.280) lr 1.98e-03
+  ep 3 it 1650/2103 loss 1.910 (hm 1.377 reg 0.267) lr 1.99e-03
+  ep 3 it 1700/2103 loss 1.779 (hm 1.281 reg 0.249) lr 1.99e-03
+  ep 3 it 1750/2103 loss 1.817 (hm 1.282 reg 0.267) lr 1.99e-03
+  ep 3 it 1800/2103 loss 1.894 (hm 1.365 reg 0.265) lr 1.99e-03
+  ep 3 it 1850/2103 loss 1.630 (hm 1.194 reg 0.218) lr 2.00e-03
+  ep 3 it 1900/2103 loss 1.886 (hm 1.342 reg 0.272) lr 2.00e-03
+  ep 3 it 1950/2103 loss 1.783 (hm 1.268 reg 0.257) lr 2.00e-03
+  ep 3 it 2000/2103 loss 1.935 (hm 1.431 reg 0.252) lr 2.00e-03
+  ep 3 it 2050/2103 loss 2.183 (hm 1.602 reg 0.290) lr 2.00e-03
+  ep 3 it 2100/2103 loss 1.764 (hm 1.282 reg 0.241) lr 2.00e-03
+epoch 3: loss 1.904  (736 s)
+  car         AP 0.634   (0.5m:0.528  1m:0.632  2m:0.675  4m:0.702)   n_gt=14060
+  truck       AP 0.197   (0.5m:0.104  1m:0.185  2m:0.229  4m:0.270)   n_gt=1854
+  construction_vehicle AP 0.053   (0.5m:0.009  1m:0.028  2m:0.073  4m:0.100)   n_gt=605
+  bus         AP 0.379   (0.5m:0.230  1m:0.370  2m:0.448  4m:0.467)   n_gt=451
+  trailer     AP 0.088   (0.5m:0.066  1m:0.088  2m:0.095  4m:0.105)   n_gt=249
+  barrier     AP 0.339   (0.5m:0.168  1m:0.326  2m:0.403  4m:0.458)   n_gt=7038
+  motorcycle  AP 0.079   (0.5m:0.071  1m:0.080  2m:0.082  4m:0.085)   n_gt=485
+  bicycle     AP 0.076   (0.5m:0.067  1m:0.072  2m:0.079  4m:0.086)   n_gt=1003
+  pedestrian  AP 0.625   (0.5m:0.597  1m:0.612  2m:0.633  4m:0.659)   n_gt=12134
+  traffic_cone AP 0.479   (0.5m:0.427  1m:0.453  2m:0.491  4m:0.543)   n_gt=5926
+  mAP 0.295
+  ep 4 it 0/2103 loss 2.039 (hm 1.523 reg 0.258) lr 2.00e-03
+  ep 4 it 50/2103 loss 1.967 (hm 1.454 reg 0.256) lr 2.00e-03
+  ep 4 it 100/2103 loss 1.880 (hm 1.357 reg 0.261) lr 2.00e-03
+  ep 4 it 150/2103 loss 1.764 (hm 1.295 reg 0.234) lr 2.00e-03
+  ep 4 it 200/2103 loss 1.450 (hm 1.017 reg 0.216) lr 2.00e-03
+  ep 4 it 250/2103 loss 2.085 (hm 1.509 reg 0.288) lr 2.00e-03
+  ep 4 it 300/2103 loss 2.086 (hm 1.556 reg 0.265) lr 2.00e-03
+  ep 4 it 350/2103 loss 2.021 (hm 1.493 reg 0.264) lr 2.00e-03
+  ep 4 it 400/2103 loss 1.806 (hm 1.279 reg 0.263) lr 2.00e-03
+  ep 4 it 450/2103 loss 1.848 (hm 1.362 reg 0.243) lr 1.99e-03
+  ep 4 it 500/2103 loss 1.835 (hm 1.356 reg 0.239) lr 1.99e-03
+  ep 4 it 550/2103 loss 1.863 (hm 1.347 reg 0.258) lr 1.99e-03
+  ep 4 it 600/2103 loss 1.756 (hm 1.234 reg 0.261) lr 1.99e-03
+  ep 4 it 650/2103 loss 2.046 (hm 1.502 reg 0.272) lr 1.99e-03
+  ep 4 it 700/2103 loss 1.947 (hm 1.387 reg 0.280) lr 1.98e-03
+  ep 4 it 750/2103 loss 1.956 (hm 1.405 reg 0.276) lr 1.98e-03
+  ep 4 it 800/2103 loss 1.839 (hm 1.337 reg 0.251) lr 1.98e-03
+  ep 4 it 850/2103 loss 1.800 (hm 1.318 reg 0.241) lr 1.98e-03
+  ep 4 it 900/2103 loss 1.628 (hm 1.165 reg 0.232) lr 1.97e-03
+  ep 4 it 950/2103 loss 1.747 (hm 1.262 reg 0.243) lr 1.97e-03
+  ep 4 it 1000/2103 loss 1.763 (hm 1.243 reg 0.260) lr 1.97e-03
+  ep 4 it 1050/2103 loss 1.783 (hm 1.298 reg 0.242) lr 1.97e-03
+  ep 4 it 1100/2103 loss 1.618 (hm 1.156 reg 0.231) lr 1.96e-03
+  ep 4 it 1150/2103 loss 1.913 (hm 1.369 reg 0.272) lr 1.96e-03
+  ep 4 it 1200/2103 loss 1.871 (hm 1.377 reg 0.247) lr 1.96e-03
+  ep 4 it 1250/2103 loss 1.765 (hm 1.292 reg 0.237) lr 1.95e-03
+  ep 4 it 1300/2103 loss 1.528 (hm 1.080 reg 0.224) lr 1.95e-03
+  ep 4 it 1350/2103 loss 1.591 (hm 1.128 reg 0.232) lr 1.94e-03
+  ep 4 it 1400/2103 loss 1.781 (hm 1.287 reg 0.247) lr 1.94e-03
+  ep 4 it 1450/2103 loss 1.577 (hm 1.107 reg 0.235) lr 1.94e-03
+  ep 4 it 1500/2103 loss 1.564 (hm 1.081 reg 0.242) lr 1.93e-03
+  ep 4 it 1550/2103 loss 1.638 (hm 1.202 reg 0.218) lr 1.93e-03
+  ep 4 it 1600/2103 loss 1.875 (hm 1.326 reg 0.274) lr 1.92e-03
+  ep 4 it 1650/2103 loss 1.878 (hm 1.367 reg 0.255) lr 1.92e-03
+  ep 4 it 1700/2103 loss 1.748 (hm 1.223 reg 0.262) lr 1.91e-03
+  ep 4 it 1750/2103 loss 1.551 (hm 1.089 reg 0.231) lr 1.91e-03
+  ep 4 it 1800/2103 loss 1.444 (hm 1.016 reg 0.214) lr 1.90e-03
+  ep 4 it 1850/2103 loss 1.586 (hm 1.121 reg 0.232) lr 1.90e-03
+  ep 4 it 1900/2103 loss 1.729 (hm 1.261 reg 0.234) lr 1.89e-03
+  ep 4 it 1950/2103 loss 1.833 (hm 1.353 reg 0.240) lr 1.88e-03
+  ep 4 it 2000/2103 loss 1.495 (hm 1.054 reg 0.221) lr 1.88e-03
+  ep 4 it 2050/2103 loss 1.683 (hm 1.198 reg 0.243) lr 1.87e-03
+  ep 4 it 2100/2103 loss 1.691 (hm 1.234 reg 0.229) lr 1.87e-03
+epoch 4: loss 1.755  (724 s)
+  ep 5 it 0/2103 loss 1.797 (hm 1.314 reg 0.242) lr 1.87e-03
+  ep 5 it 50/2103 loss 1.713 (hm 1.215 reg 0.249) lr 1.86e-03
+  ep 5 it 100/2103 loss 2.067 (hm 1.532 reg 0.268) lr 1.85e-03
+  ep 5 it 150/2103 loss 1.766 (hm 1.302 reg 0.232) lr 1.85e-03
+  ep 5 it 200/2103 loss 1.517 (hm 1.054 reg 0.231) lr 1.84e-03
+  ep 5 it 250/2103 loss 1.747 (hm 1.281 reg 0.233) lr 1.83e-03
+  ep 5 it 300/2103 loss 1.739 (hm 1.314 reg 0.212) lr 1.83e-03
+  ep 5 it 350/2103 loss 1.643 (hm 1.168 reg 0.237) lr 1.82e-03
+  ep 5 it 400/2103 loss 1.407 (hm 0.962 reg 0.223) lr 1.81e-03
+  ep 5 it 450/2103 loss 1.689 (hm 1.222 reg 0.233) lr 1.80e-03
+  ep 5 it 500/2103 loss 1.691 (hm 1.213 reg 0.239) lr 1.80e-03
+  ep 5 it 550/2103 loss 1.544 (hm 1.095 reg 0.224) lr 1.79e-03
+  ep 5 it 600/2103 loss 1.504 (hm 1.071 reg 0.217) lr 1.78e-03
+  ep 5 it 650/2103 loss 1.471 (hm 1.068 reg 0.202) lr 1.77e-03
+  ep 5 it 700/2103 loss 1.565 (hm 1.098 reg 0.233) lr 1.77e-03
+  ep 5 it 750/2103 loss 1.776 (hm 1.266 reg 0.255) lr 1.76e-03
+  ep 5 it 800/2103 loss 1.500 (hm 1.059 reg 0.221) lr 1.75e-03
+  ep 5 it 850/2103 loss 1.728 (hm 1.218 reg 0.255) lr 1.74e-03
+  ep 5 it 900/2103 loss 1.533 (hm 1.106 reg 0.213) lr 1.73e-03
+  ep 5 it 950/2103 loss 1.542 (hm 1.104 reg 0.219) lr 1.72e-03
+  ep 5 it 1000/2103 loss 1.707 (hm 1.179 reg 0.264) lr 1.72e-03
+  ep 5 it 1050/2103 loss 1.632 (hm 1.194 reg 0.219) lr 1.71e-03
+  ep 5 it 1100/2103 loss 1.628 (hm 1.141 reg 0.243) lr 1.70e-03
+  ep 5 it 1150/2103 loss 1.731 (hm 1.276 reg 0.228) lr 1.69e-03
+  ep 5 it 1200/2103 loss 1.618 (hm 1.180 reg 0.219) lr 1.68e-03
+  ep 5 it 1250/2103 loss 1.802 (hm 1.305 reg 0.249) lr 1.67e-03
+  ep 5 it 1300/2103 loss 1.499 (hm 1.071 reg 0.214) lr 1.66e-03
+  ep 5 it 1350/2103 loss 1.551 (hm 1.102 reg 0.225) lr 1.65e-03
+  ep 5 it 1400/2103 loss 1.780 (hm 1.298 reg 0.241) lr 1.64e-03
+  ep 5 it 1450/2103 loss 1.668 (hm 1.210 reg 0.229) lr 1.63e-03
+  ep 5 it 1500/2103 loss 1.564 (hm 1.097 reg 0.233) lr 1.62e-03
+  ep 5 it 1550/2103 loss 1.545 (hm 1.119 reg 0.213) lr 1.61e-03
+  ep 5 it 1600/2103 loss 1.709 (hm 1.259 reg 0.225) lr 1.60e-03
+  ep 5 it 1650/2103 loss 1.641 (hm 1.135 reg 0.253) lr 1.59e-03
+  ep 5 it 1700/2103 loss 1.441 (hm 1.005 reg 0.218) lr 1.58e-03
+  ep 5 it 1750/2103 loss 1.472 (hm 1.042 reg 0.215) lr 1.57e-03
+  ep 5 it 1800/2103 loss 1.771 (hm 1.308 reg 0.232) lr 1.56e-03
+  ep 5 it 1850/2103 loss 1.481 (hm 1.043 reg 0.219) lr 1.55e-03
+  ep 5 it 1900/2103 loss 1.725 (hm 1.250 reg 0.238) lr 1.54e-03
+  ep 5 it 1950/2103 loss 1.666 (hm 1.150 reg 0.258) lr 1.53e-03
+  ep 5 it 2000/2103 loss 1.562 (hm 1.119 reg 0.222) lr 1.52e-03
+  ep 5 it 2050/2103 loss 1.701 (hm 1.229 reg 0.236) lr 1.51e-03
+  ep 5 it 2100/2103 loss 1.614 (hm 1.168 reg 0.223) lr 1.50e-03
+epoch 5: loss 1.639  (730 s)
+  car         AP 0.656   (0.5m:0.556  1m:0.655  2m:0.695  4m:0.717)   n_gt=14060
+  truck       AP 0.248   (0.5m:0.155  1m:0.240  2m:0.286  4m:0.311)   n_gt=1854
+  construction_vehicle AP 0.141   (0.5m:0.030  1m:0.114  2m:0.183  4m:0.235)   n_gt=605
+  bus         AP 0.393   (0.5m:0.259  1m:0.368  2m:0.456  4m:0.487)   n_gt=451
+  trailer     AP 0.156   (0.5m:0.115  1m:0.154  2m:0.176  4m:0.178)   n_gt=249
+  barrier     AP 0.343   (0.5m:0.187  1m:0.335  2m:0.404  4m:0.446)   n_gt=7038
+  motorcycle  AP 0.156   (0.5m:0.142  1m:0.156  2m:0.160  4m:0.165)   n_gt=485
+  bicycle     AP 0.111   (0.5m:0.098  1m:0.106  2m:0.114  4m:0.123)   n_gt=1003
+  pedestrian  AP 0.694   (0.5m:0.662  1m:0.679  2m:0.700  4m:0.735)   n_gt=12134
+  traffic_cone AP 0.509   (0.5m:0.465  1m:0.488  2m:0.519  4m:0.565)   n_gt=5926
+  mAP 0.341
+epoch 6: GT-sampling off for the last 4 epochs
+  ep 6 it 0/2103 loss 2.220 (hm 1.716 reg 0.252) lr 1.50e-03
+  ep 6 it 50/2103 loss 1.776 (hm 1.320 reg 0.228) lr 1.49e-03
+  ep 6 it 100/2103 loss 1.963 (hm 1.524 reg 0.220) lr 1.48e-03
+  ep 6 it 150/2103 loss 1.732 (hm 1.288 reg 0.222) lr 1.47e-03
+  ep 6 it 200/2103 loss 1.813 (hm 1.320 reg 0.247) lr 1.46e-03
+  ep 6 it 250/2103 loss 1.845 (hm 1.350 reg 0.248) lr 1.45e-03
+  ep 6 it 300/2103 loss 1.864 (hm 1.377 reg 0.244) lr 1.43e-03
+  ep 6 it 350/2103 loss 1.846 (hm 1.393 reg 0.227) lr 1.42e-03
+  ep 6 it 400/2103 loss 1.706 (hm 1.247 reg 0.229) lr 1.41e-03
+  ep 6 it 450/2103 loss 1.580 (hm 1.108 reg 0.236) lr 1.40e-03
+  ep 6 it 500/2103 loss 1.268 (hm 0.894 reg 0.187) lr 1.39e-03
+  ep 6 it 550/2103 loss 2.317 (hm 1.776 reg 0.271) lr 1.38e-03
+  ep 6 it 600/2103 loss 1.675 (hm 1.193 reg 0.241) lr 1.37e-03
+  ep 6 it 650/2103 loss 1.924 (hm 1.471 reg 0.227) lr 1.35e-03
+  ep 6 it 700/2103 loss 1.798 (hm 1.283 reg 0.258) lr 1.34e-03
+  ep 6 it 750/2103 loss 1.428 (hm 1.035 reg 0.196) lr 1.33e-03
+  ep 6 it 800/2103 loss 2.188 (hm 1.702 reg 0.243) lr 1.32e-03
+  ep 6 it 850/2103 loss 1.570 (hm 1.138 reg 0.216) lr 1.31e-03
+  ep 6 it 900/2103 loss 1.768 (hm 1.323 reg 0.222) lr 1.30e-03
+  ep 6 it 950/2103 loss 1.788 (hm 1.317 reg 0.235) lr 1.28e-03
+  ep 6 it 1000/2103 loss 1.512 (hm 1.093 reg 0.210) lr 1.27e-03
+  ep 6 it 1050/2103 loss 1.491 (hm 1.029 reg 0.231) lr 1.26e-03
+  ep 6 it 1100/2103 loss 1.200 (hm 0.856 reg 0.172) lr 1.25e-03
+  ep 6 it 1150/2103 loss 1.291 (hm 0.913 reg 0.189) lr 1.24e-03
+  ep 6 it 1200/2103 loss 1.633 (hm 1.201 reg 0.216) lr 1.22e-03
+  ep 6 it 1250/2103 loss 1.416 (hm 0.993 reg 0.211) lr 1.21e-03
+  ep 6 it 1300/2103 loss 1.740 (hm 1.275 reg 0.232) lr 1.20e-03
+  ep 6 it 1350/2103 loss 1.527 (hm 1.044 reg 0.241) lr 1.19e-03
+  ep 6 it 1400/2103 loss 1.360 (hm 0.932 reg 0.214) lr 1.17e-03
+  ep 6 it 1450/2103 loss 1.554 (hm 1.159 reg 0.197) lr 1.16e-03
+  ep 6 it 1500/2103 loss 1.393 (hm 0.957 reg 0.218) lr 1.15e-03
+  ep 6 it 1550/2103 loss 1.273 (hm 0.874 reg 0.199) lr 1.14e-03
+  ep 6 it 1600/2103 loss 1.327 (hm 0.961 reg 0.183) lr 1.13e-03
+  ep 6 it 1650/2103 loss 1.357 (hm 0.998 reg 0.180) lr 1.11e-03
+  ep 6 it 1700/2103 loss 1.336 (hm 0.977 reg 0.179) lr 1.10e-03
+  ep 6 it 1750/2103 loss 1.845 (hm 1.372 reg 0.237) lr 1.09e-03
+  ep 6 it 1800/2103 loss 1.419 (hm 1.021 reg 0.199) lr 1.08e-03
+  ep 6 it 1850/2103 loss 1.946 (hm 1.484 reg 0.231) lr 1.06e-03
+  ep 6 it 1900/2103 loss 1.808 (hm 1.352 reg 0.228) lr 1.05e-03
+  ep 6 it 1950/2103 loss 1.282 (hm 0.884 reg 0.199) lr 1.04e-03
+  ep 6 it 2000/2103 loss 1.393 (hm 0.984 reg 0.205) lr 1.03e-03
+  ep 6 it 2050/2103 loss 1.555 (hm 1.148 reg 0.203) lr 1.01e-03
+  ep 6 it 2100/2103 loss 1.828 (hm 1.347 reg 0.240) lr 1.00e-03
+epoch 6: loss 1.577  (564 s)
+  ep 7 it 0/2103 loss 1.424 (hm 1.019 reg 0.202) lr 1.00e-03
+  ep 7 it 50/2103 loss 1.081 (hm 0.726 reg 0.177) lr 9.88e-04
+  ep 7 it 100/2103 loss 1.760 (hm 1.288 reg 0.236) lr 9.76e-04
+  ep 7 it 150/2103 loss 1.676 (hm 1.234 reg 0.221) lr 9.63e-04
+  ep 7 it 200/2103 loss 1.586 (hm 1.139 reg 0.224) lr 9.51e-04
+  ep 7 it 250/2103 loss 1.623 (hm 1.154 reg 0.235) lr 9.38e-04
+  ep 7 it 300/2103 loss 1.831 (hm 1.347 reg 0.242) lr 9.26e-04
+  ep 7 it 350/2103 loss 1.428 (hm 1.004 reg 0.212) lr 9.14e-04
+  ep 7 it 400/2103 loss 1.156 (hm 0.772 reg 0.192) lr 9.01e-04
+  ep 7 it 450/2103 loss 1.279 (hm 0.856 reg 0.211) lr 8.89e-04
+  ep 7 it 500/2103 loss 1.441 (hm 1.074 reg 0.183) lr 8.76e-04
+  ep 7 it 550/2103 loss 1.770 (hm 1.368 reg 0.201) lr 8.64e-04
+  ep 7 it 600/2103 loss 1.120 (hm 0.739 reg 0.190) lr 8.52e-04
+  ep 7 it 650/2103 loss 1.671 (hm 1.196 reg 0.238) lr 8.40e-04
+  ep 7 it 700/2103 loss 1.412 (hm 0.982 reg 0.215) lr 8.27e-04
+  ep 7 it 750/2103 loss 1.307 (hm 0.831 reg 0.238) lr 8.15e-04
+  ep 7 it 800/2103 loss 1.583 (hm 1.162 reg 0.211) lr 8.03e-04
+  ep 7 it 850/2103 loss 1.215 (hm 0.843 reg 0.186) lr 7.91e-04
+  ep 7 it 900/2103 loss 1.679 (hm 1.210 reg 0.235) lr 7.79e-04
+  ep 7 it 950/2103 loss 1.683 (hm 1.252 reg 0.215) lr 7.66e-04
+  ep 7 it 1000/2103 loss 1.182 (hm 0.821 reg 0.181) lr 7.54e-04
+  ep 7 it 1050/2103 loss 1.353 (hm 0.946 reg 0.204) lr 7.42e-04
+  ep 7 it 1100/2103 loss 1.607 (hm 1.143 reg 0.232) lr 7.30e-04
+  ep 7 it 1150/2103 loss 1.561 (hm 1.094 reg 0.233) lr 7.18e-04
+  ep 7 it 1200/2103 loss 1.450 (hm 1.077 reg 0.187) lr 7.06e-04
+  ep 7 it 1250/2103 loss 1.212 (hm 0.835 reg 0.188) lr 6.95e-04
+  ep 7 it 1300/2103 loss 1.203 (hm 0.858 reg 0.173) lr 6.83e-04
+  ep 7 it 1350/2103 loss 1.700 (hm 1.261 reg 0.219) lr 6.71e-04
+  ep 7 it 1400/2103 loss 1.671 (hm 1.225 reg 0.223) lr 6.59e-04
+  ep 7 it 1450/2103 loss 1.575 (hm 1.113 reg 0.231) lr 6.48e-04
+  ep 7 it 1500/2103 loss 1.318 (hm 0.974 reg 0.172) lr 6.36e-04
+  ep 7 it 1550/2103 loss 2.082 (hm 1.603 reg 0.239) lr 6.25e-04
+  ep 7 it 1600/2103 loss 1.389 (hm 1.003 reg 0.193) lr 6.13e-04
+  ep 7 it 1650/2103 loss 1.053 (hm 0.653 reg 0.200) lr 6.02e-04
+  ep 7 it 1700/2103 loss 1.547 (hm 1.141 reg 0.203) lr 5.90e-04
+  ep 7 it 1750/2103 loss 1.570 (hm 1.087 reg 0.241) lr 5.79e-04
+  ep 7 it 1800/2103 loss 1.881 (hm 1.416 reg 0.232) lr 5.68e-04
+  ep 7 it 1850/2103 loss 1.161 (hm 0.797 reg 0.182) lr 5.57e-04
+  ep 7 it 1900/2103 loss 1.619 (hm 1.195 reg 0.212) lr 5.45e-04
+  ep 7 it 1950/2103 loss 1.806 (hm 1.317 reg 0.245) lr 5.34e-04
+  ep 7 it 2000/2103 loss 1.392 (hm 0.986 reg 0.203) lr 5.23e-04
+  ep 7 it 2050/2103 loss 1.098 (hm 0.726 reg 0.186) lr 5.13e-04
+  ep 7 it 2100/2103 loss 1.137 (hm 0.767 reg 0.185) lr 5.02e-04
+epoch 7: loss 1.440  (618 s)
+  car         AP 0.735   (0.5m:0.632  1m:0.737  2m:0.774  4m:0.795)   n_gt=14060
+  truck       AP 0.330   (0.5m:0.220  1m:0.324  2m:0.373  4m:0.402)   n_gt=1854
+  construction_vehicle AP 0.133   (0.5m:0.016  1m:0.104  2m:0.182  4m:0.231)   n_gt=605
+  bus         AP 0.468   (0.5m:0.259  1m:0.464  2m:0.569  4m:0.582)   n_gt=451
+  trailer     AP 0.159   (0.5m:0.095  1m:0.149  2m:0.192  4m:0.200)   n_gt=249
+  barrier     AP 0.418   (0.5m:0.249  1m:0.417  2m:0.486  4m:0.520)   n_gt=7038
+  motorcycle  AP 0.203   (0.5m:0.192  1m:0.204  2m:0.205  4m:0.211)   n_gt=485
+  bicycle     AP 0.220   (0.5m:0.197  1m:0.211  2m:0.227  4m:0.245)   n_gt=1003
+  pedestrian  AP 0.718   (0.5m:0.688  1m:0.705  2m:0.724  4m:0.757)   n_gt=12134
+  traffic_cone AP 0.607   (0.5m:0.555  1m:0.584  2m:0.617  4m:0.671)   n_gt=5926
+  mAP 0.399
+  ep 8 it 0/2103 loss 1.440 (hm 0.994 reg 0.223) lr 5.01e-04
+  ep 8 it 50/2103 loss 1.433 (hm 1.056 reg 0.189) lr 4.90e-04
+  ep 8 it 100/2103 loss 1.490 (hm 1.120 reg 0.185) lr 4.80e-04
+  ep 8 it 150/2103 loss 1.179 (hm 0.806 reg 0.186) lr 4.69e-04
+  ep 8 it 200/2103 loss 1.335 (hm 0.953 reg 0.191) lr 4.59e-04
+  ep 8 it 250/2103 loss 1.435 (hm 1.030 reg 0.203) lr 4.48e-04
+  ep 8 it 300/2103 loss 1.332 (hm 0.957 reg 0.187) lr 4.38e-04
+  ep 8 it 350/2103 loss 1.325 (hm 0.952 reg 0.187) lr 4.28e-04
+  ep 8 it 400/2103 loss 1.396 (hm 1.037 reg 0.180) lr 4.18e-04
+  ep 8 it 450/2103 loss 1.559 (hm 1.107 reg 0.226) lr 4.08e-04
+  ep 8 it 500/2103 loss 1.313 (hm 0.936 reg 0.188) lr 3.98e-04
+  ep 8 it 550/2103 loss 1.081 (hm 0.737 reg 0.172) lr 3.88e-04
+  ep 8 it 600/2103 loss 1.540 (hm 1.088 reg 0.226) lr 3.78e-04
+  ep 8 it 650/2103 loss 1.299 (hm 0.889 reg 0.205) lr 3.68e-04
+  ep 8 it 700/2103 loss 1.218 (hm 0.854 reg 0.182) lr 3.59e-04
+  ep 8 it 750/2103 loss 1.712 (hm 1.228 reg 0.242) lr 3.49e-04
+  ep 8 it 800/2103 loss 1.020 (hm 0.665 reg 0.177) lr 3.40e-04
+  ep 8 it 850/2103 loss 1.320 (hm 0.945 reg 0.187) lr 3.31e-04
+  ep 8 it 900/2103 loss 1.364 (hm 1.005 reg 0.179) lr 3.21e-04
+  ep 8 it 950/2103 loss 1.459 (hm 1.073 reg 0.193) lr 3.12e-04
+  ep 8 it 1000/2103 loss 1.287 (hm 0.847 reg 0.220) lr 3.03e-04
+  ep 8 it 1050/2103 loss 1.653 (hm 1.233 reg 0.210) lr 2.95e-04
+  ep 8 it 1100/2103 loss 1.837 (hm 1.393 reg 0.222) lr 2.86e-04
+  ep 8 it 1150/2103 loss 1.277 (hm 0.879 reg 0.199) lr 2.77e-04
+  ep 8 it 1200/2103 loss 1.574 (hm 1.124 reg 0.225) lr 2.69e-04
+  ep 8 it 1250/2103 loss 1.273 (hm 0.925 reg 0.174) lr 2.60e-04
+  ep 8 it 1300/2103 loss 1.818 (hm 1.337 reg 0.240) lr 2.52e-04
+  ep 8 it 1350/2103 loss 1.285 (hm 0.902 reg 0.192) lr 2.44e-04
+  ep 8 it 1400/2103 loss 2.015 (hm 1.532 reg 0.242) lr 2.36e-04
+  ep 8 it 1450/2103 loss 1.350 (hm 0.949 reg 0.201) lr 2.28e-04
+  ep 8 it 1500/2103 loss 1.165 (hm 0.787 reg 0.189) lr 2.20e-04
+  ep 8 it 1550/2103 loss 1.342 (hm 0.926 reg 0.208) lr 2.12e-04
+  ep 8 it 1600/2103 loss 1.288 (hm 0.909 reg 0.189) lr 2.05e-04
+  ep 8 it 1650/2103 loss 1.200 (hm 0.828 reg 0.186) lr 1.97e-04
+  ep 8 it 1700/2103 loss 1.499 (hm 1.119 reg 0.190) lr 1.90e-04
+  ep 8 it 1750/2103 loss 1.362 (hm 0.978 reg 0.192) lr 1.83e-04
+  ep 8 it 1800/2103 loss 1.078 (hm 0.704 reg 0.187) lr 1.76e-04
+  ep 8 it 1850/2103 loss 1.341 (hm 0.947 reg 0.197) lr 1.69e-04
+  ep 8 it 1900/2103 loss 1.540 (hm 1.141 reg 0.200) lr 1.62e-04
+  ep 8 it 1950/2103 loss 1.130 (hm 0.759 reg 0.185) lr 1.55e-04
+  ep 8 it 2000/2103 loss 1.302 (hm 0.921 reg 0.191) lr 1.49e-04
+  ep 8 it 2050/2103 loss 1.239 (hm 0.863 reg 0.188) lr 1.42e-04
+  ep 8 it 2100/2103 loss 1.355 (hm 0.963 reg 0.196) lr 1.36e-04
+epoch 8: loss 1.363  (634 s)
+  ep 9 it 0/2103 loss 1.273 (hm 0.870 reg 0.202) lr 1.36e-04
+  ep 9 it 50/2103 loss 1.350 (hm 0.913 reg 0.218) lr 1.29e-04
+  ep 9 it 100/2103 loss 1.192 (hm 0.828 reg 0.182) lr 1.23e-04
+  ep 9 it 150/2103 loss 1.262 (hm 0.875 reg 0.193) lr 1.18e-04
+  ep 9 it 200/2103 loss 1.441 (hm 1.068 reg 0.187) lr 1.12e-04
+  ep 9 it 250/2103 loss 1.400 (hm 1.007 reg 0.197) lr 1.06e-04
+  ep 9 it 300/2103 loss 1.191 (hm 0.835 reg 0.178) lr 1.01e-04
+  ep 9 it 350/2103 loss 1.615 (hm 1.211 reg 0.202) lr 9.54e-05
+  ep 9 it 400/2103 loss 1.262 (hm 0.894 reg 0.184) lr 9.03e-05
+  ep 9 it 450/2103 loss 1.850 (hm 1.371 reg 0.239) lr 8.52e-05
+  ep 9 it 500/2103 loss 1.430 (hm 0.970 reg 0.230) lr 8.03e-05
+  ep 9 it 550/2103 loss 1.297 (hm 0.871 reg 0.213) lr 7.56e-05
+  ep 9 it 600/2103 loss 1.085 (hm 0.745 reg 0.170) lr 7.10e-05
+  ep 9 it 650/2103 loss 1.179 (hm 0.803 reg 0.188) lr 6.65e-05
+  ep 9 it 700/2103 loss 1.400 (hm 0.979 reg 0.210) lr 6.22e-05
+  ep 9 it 750/2103 loss 1.649 (hm 1.234 reg 0.208) lr 5.80e-05
+  ep 9 it 800/2103 loss 1.539 (hm 1.156 reg 0.191) lr 5.40e-05
+  ep 9 it 850/2103 loss 1.133 (hm 0.783 reg 0.175) lr 5.01e-05
+  ep 9 it 900/2103 loss 1.074 (hm 0.756 reg 0.159) lr 4.63e-05
+  ep 9 it 950/2103 loss 1.092 (hm 0.743 reg 0.174) lr 4.27e-05
+  ep 9 it 1000/2103 loss 1.221 (hm 0.831 reg 0.195) lr 3.93e-05
+  ep 9 it 1050/2103 loss 1.286 (hm 0.905 reg 0.190) lr 3.60e-05
+  ep 9 it 1100/2103 loss 1.389 (hm 0.965 reg 0.212) lr 3.29e-05
+  ep 9 it 1150/2103 loss 1.412 (hm 1.021 reg 0.196) lr 2.99e-05
+  ep 9 it 1200/2103 loss 1.343 (hm 0.912 reg 0.215) lr 2.70e-05
+  ep 9 it 1250/2103 loss 1.460 (hm 1.048 reg 0.206) lr 2.43e-05
+  ep 9 it 1300/2103 loss 1.379 (hm 0.954 reg 0.213) lr 2.18e-05
+  ep 9 it 1350/2103 loss 1.274 (hm 0.821 reg 0.227) lr 1.94e-05
+  ep 9 it 1400/2103 loss 1.270 (hm 0.846 reg 0.212) lr 1.72e-05
+  ep 9 it 1450/2103 loss 1.419 (hm 0.964 reg 0.228) lr 1.51e-05
+  ep 9 it 1500/2103 loss 1.105 (hm 0.692 reg 0.206) lr 1.32e-05
+  ep 9 it 1550/2103 loss 1.300 (hm 0.907 reg 0.196) lr 1.14e-05
+  ep 9 it 1600/2103 loss 1.638 (hm 1.214 reg 0.212) lr 9.76e-06
+  ep 9 it 1650/2103 loss 1.441 (hm 1.072 reg 0.184) lr 8.29e-06
+  ep 9 it 1700/2103 loss 1.092 (hm 0.740 reg 0.176) lr 6.97e-06
+  ep 9 it 1750/2103 loss 1.141 (hm 0.769 reg 0.186) lr 5.81e-06
+  ep 9 it 1800/2103 loss 1.340 (hm 1.019 reg 0.161) lr 4.80e-06
+  ep 9 it 1850/2103 loss 1.686 (hm 1.232 reg 0.227) lr 3.95e-06
+  ep 9 it 1900/2103 loss 1.192 (hm 0.806 reg 0.193) lr 3.25e-06
+  ep 9 it 1950/2103 loss 1.290 (hm 0.931 reg 0.180) lr 2.71e-06
+  ep 9 it 2000/2103 loss 1.377 (hm 0.949 reg 0.214) lr 2.32e-06
+  ep 9 it 2050/2103 loss 1.199 (hm 0.850 reg 0.174) lr 2.08e-06
+  ep 9 it 2100/2103 loss 1.425 (hm 0.993 reg 0.216) lr 2.00e-06
+epoch 9: loss 1.309  (622 s)
+  car         AP 0.766   (0.5m:0.661  1m:0.774  2m:0.805  4m:0.825)   n_gt=14060
+  truck       AP 0.362   (0.5m:0.250  1m:0.355  2m:0.407  4m:0.437)   n_gt=1854
+  construction_vehicle AP 0.175   (0.5m:0.024  1m:0.144  2m:0.244  4m:0.287)   n_gt=605
+  bus         AP 0.490   (0.5m:0.275  1m:0.476  2m:0.598  4m:0.611)   n_gt=451
+  trailer     AP 0.190   (0.5m:0.117  1m:0.177  2m:0.226  4m:0.239)   n_gt=249
+  barrier     AP 0.418   (0.5m:0.251  1m:0.417  2m:0.483  4m:0.519)   n_gt=7038
+  motorcycle  AP 0.228   (0.5m:0.209  1m:0.230  2m:0.233  4m:0.240)   n_gt=485
+  bicycle     AP 0.250   (0.5m:0.226  1m:0.246  2m:0.257  4m:0.271)   n_gt=1003
+  pedestrian  AP 0.737   (0.5m:0.706  1m:0.720  2m:0.746  4m:0.774)   n_gt=12134
+  traffic_cone AP 0.636   (0.5m:0.584  1m:0.615  2m:0.646  4m:0.701)   n_gt=5926
+  mAP 0.425
+done. checkpoints in E:\AUTONOMOUS_BOT\outputs\checkpoints\B_thin_0.2m_10sw_lr2e-3, log E:\AUTONOMOUS_BOT\outputs\logs\B_thin_0.2m_10sw_lr2e-3\train_log.csv
+overrides: dataset.nuscenes.pillar.size=[0.256,0.256,8.0]  model.backbone.layer_nums=[3,3,3]  model.backbone.num_upsample_filters=[64,64,64]
+run C_coarse_0.256m_10sw_lr2e-3 | device cuda amp=torch.bfloat16 | train 8414 val 1706 frames | 2103 it/epoch, batch 4, lr 0.002, 10 epochs | CBGS | GT-sampling until epoch 6
+model: 3.22 M params, 24.9 GMACs/frame (49.8 GOPs)
+  ep 0 it 0/2103 loss 32.154 (hm 30.819 reg 0.668) lr 2.00e-04
+  ep 0 it 50/2103 loss 6.973 (hm 6.043 reg 0.465) lr 2.00e-04
+  ep 0 it 100/2103 loss 5.713 (hm 4.798 reg 0.457) lr 2.01e-04
+  ep 0 it 150/2103 loss 4.370 (hm 3.467 reg 0.452) lr 2.01e-04
+  ep 0 it 200/2103 loss 4.181 (hm 3.280 reg 0.451) lr 2.03e-04
+  ep 0 it 250/2103 loss 3.987 (hm 3.040 reg 0.474) lr 2.04e-04
+  ep 0 it 300/2103 loss 3.775 (hm 2.909 reg 0.433) lr 2.06e-04
+  ep 0 it 350/2103 loss 3.855 (hm 2.926 reg 0.465) lr 2.08e-04
+  ep 0 it 400/2103 loss 3.579 (hm 2.739 reg 0.420) lr 2.10e-04
+  ep 0 it 450/2103 loss 3.614 (hm 2.846 reg 0.384) lr 2.13e-04
+  ep 0 it 500/2103 loss 3.495 (hm 2.708 reg 0.393) lr 2.16e-04
+  ep 0 it 550/2103 loss 3.316 (hm 2.545 reg 0.385) lr 2.19e-04
+  ep 0 it 600/2103 loss 2.948 (hm 2.239 reg 0.355) lr 2.23e-04
+  ep 0 it 650/2103 loss 3.183 (hm 2.421 reg 0.381) lr 2.26e-04
+  ep 0 it 700/2103 loss 3.272 (hm 2.516 reg 0.378) lr 2.31e-04
+  ep 0 it 750/2103 loss 2.954 (hm 2.212 reg 0.371) lr 2.35e-04
+  ep 0 it 800/2103 loss 2.740 (hm 2.009 reg 0.366) lr 2.40e-04
+  ep 0 it 850/2103 loss 2.783 (hm 2.073 reg 0.355) lr 2.45e-04
+  ep 0 it 900/2103 loss 2.919 (hm 2.206 reg 0.357) lr 2.50e-04
+  ep 0 it 950/2103 loss 2.878 (hm 2.137 reg 0.371) lr 2.56e-04
+  ep 0 it 1000/2103 loss 2.764 (hm 2.068 reg 0.348) lr 2.62e-04
+  ep 0 it 1050/2103 loss 2.689 (hm 2.027 reg 0.331) lr 2.68e-04
+  ep 0 it 1100/2103 loss 2.972 (hm 2.288 reg 0.342) lr 2.75e-04
+  ep 0 it 1150/2103 loss 2.710 (hm 1.999 reg 0.356) lr 2.82e-04
+  ep 0 it 1200/2103 loss 3.083 (hm 2.316 reg 0.383) lr 2.89e-04
+  ep 0 it 1250/2103 loss 2.663 (hm 1.976 reg 0.344) lr 2.96e-04
+  ep 0 it 1300/2103 loss 2.619 (hm 1.939 reg 0.340) lr 3.04e-04
+  ep 0 it 1350/2103 loss 2.708 (hm 1.995 reg 0.357) lr 3.12e-04
+  ep 0 it 1400/2103 loss 2.500 (hm 1.822 reg 0.339) lr 3.20e-04
+  ep 0 it 1450/2103 loss 2.485 (hm 1.837 reg 0.324) lr 3.29e-04
+  ep 0 it 1500/2103 loss 2.717 (hm 2.041 reg 0.338) lr 3.38e-04
+  ep 0 it 1550/2103 loss 2.280 (hm 1.660 reg 0.310) lr 3.47e-04
+  ep 0 it 1600/2103 loss 2.563 (hm 1.935 reg 0.314) lr 3.56e-04
+  ep 0 it 1650/2103 loss 2.561 (hm 1.912 reg 0.325) lr 3.66e-04
+  ep 0 it 1700/2103 loss 2.602 (hm 1.925 reg 0.339) lr 3.76e-04
+  ep 0 it 1750/2103 loss 2.333 (hm 1.735 reg 0.299) lr 3.86e-04
+  ep 0 it 1800/2103 loss 2.749 (hm 2.059 reg 0.345) lr 3.96e-04
+  ep 0 it 1850/2103 loss 2.385 (hm 1.757 reg 0.314) lr 4.07e-04
+  ep 0 it 1900/2103 loss 2.506 (hm 1.857 reg 0.324) lr 4.17e-04
+  ep 0 it 1950/2103 loss 2.391 (hm 1.769 reg 0.311) lr 4.29e-04
+  ep 0 it 2000/2103 loss 2.541 (hm 1.934 reg 0.304) lr 4.40e-04
+  ep 0 it 2050/2103 loss 2.469 (hm 1.830 reg 0.320) lr 4.51e-04
+  ep 0 it 2100/2103 loss 2.559 (hm 1.823 reg 0.368) lr 4.63e-04
+epoch 0: loss 3.275  (769 s)
+  ep 1 it 0/2103 loss 2.293 (hm 1.705 reg 0.294) lr 4.64e-04
+  ep 1 it 50/2103 loss 2.511 (hm 1.863 reg 0.324) lr 4.76e-04
+  ep 1 it 100/2103 loss 2.347 (hm 1.758 reg 0.295) lr 4.88e-04
+  ep 1 it 150/2103 loss 2.441 (hm 1.842 reg 0.300) lr 5.01e-04
+  ep 1 it 200/2103 loss 2.287 (hm 1.694 reg 0.297) lr 5.13e-04
+  ep 1 it 250/2103 loss 2.469 (hm 1.836 reg 0.316) lr 5.26e-04
+  ep 1 it 300/2103 loss 2.462 (hm 1.849 reg 0.306) lr 5.39e-04
+  ep 1 it 350/2103 loss 2.447 (hm 1.803 reg 0.322) lr 5.52e-04
+  ep 1 it 400/2103 loss 2.289 (hm 1.699 reg 0.295) lr 5.66e-04
+  ep 1 it 450/2103 loss 2.430 (hm 1.782 reg 0.324) lr 5.79e-04
+  ep 1 it 500/2103 loss 2.250 (hm 1.612 reg 0.319) lr 5.93e-04
+  ep 1 it 550/2103 loss 2.026 (hm 1.471 reg 0.278) lr 6.07e-04
+  ep 1 it 600/2103 loss 2.235 (hm 1.659 reg 0.288) lr 6.21e-04
+  ep 1 it 650/2103 loss 2.399 (hm 1.771 reg 0.314) lr 6.36e-04
+  ep 1 it 700/2103 loss 2.337 (hm 1.713 reg 0.312) lr 6.50e-04
+  ep 1 it 750/2103 loss 2.236 (hm 1.638 reg 0.299) lr 6.65e-04
+  ep 1 it 800/2103 loss 2.278 (hm 1.697 reg 0.291) lr 6.80e-04
+  ep 1 it 850/2103 loss 2.266 (hm 1.634 reg 0.316) lr 6.94e-04
+  ep 1 it 900/2103 loss 2.179 (hm 1.571 reg 0.304) lr 7.10e-04
+  ep 1 it 950/2103 loss 2.353 (hm 1.716 reg 0.318) lr 7.25e-04
+  ep 1 it 1000/2103 loss 2.247 (hm 1.658 reg 0.294) lr 7.40e-04
+  ep 1 it 1050/2103 loss 2.402 (hm 1.753 reg 0.324) lr 7.56e-04
+  ep 1 it 1100/2103 loss 2.106 (hm 1.513 reg 0.297) lr 7.71e-04
+  ep 1 it 1150/2103 loss 2.321 (hm 1.699 reg 0.311) lr 7.87e-04
+  ep 1 it 1200/2103 loss 2.182 (hm 1.611 reg 0.286) lr 8.03e-04
+  ep 1 it 1250/2103 loss 2.129 (hm 1.501 reg 0.314) lr 8.19e-04
+  ep 1 it 1300/2103 loss 2.330 (hm 1.735 reg 0.298) lr 8.35e-04
+  ep 1 it 1350/2103 loss 2.144 (hm 1.555 reg 0.295) lr 8.51e-04
+  ep 1 it 1400/2103 loss 2.067 (hm 1.480 reg 0.294) lr 8.67e-04
+  ep 1 it 1450/2103 loss 2.254 (hm 1.680 reg 0.287) lr 8.83e-04
+  ep 1 it 1500/2103 loss 2.104 (hm 1.504 reg 0.300) lr 8.99e-04
+  ep 1 it 1550/2103 loss 2.074 (hm 1.477 reg 0.299) lr 9.16e-04
+  ep 1 it 1600/2103 loss 2.028 (hm 1.432 reg 0.298) lr 9.32e-04
+  ep 1 it 1650/2103 loss 2.331 (hm 1.732 reg 0.300) lr 9.49e-04
+  ep 1 it 1700/2103 loss 2.260 (hm 1.666 reg 0.297) lr 9.66e-04
+  ep 1 it 1750/2103 loss 2.121 (hm 1.536 reg 0.293) lr 9.82e-04
+  ep 1 it 1800/2103 loss 2.415 (hm 1.823 reg 0.296) lr 9.99e-04
+  ep 1 it 1850/2103 loss 2.316 (hm 1.714 reg 0.301) lr 1.02e-03
+  ep 1 it 1900/2103 loss 1.922 (hm 1.397 reg 0.262) lr 1.03e-03
+  ep 1 it 1950/2103 loss 2.219 (hm 1.611 reg 0.304) lr 1.05e-03
+  ep 1 it 2000/2103 loss 2.268 (hm 1.679 reg 0.294) lr 1.07e-03
+  ep 1 it 2050/2103 loss 2.276 (hm 1.690 reg 0.293) lr 1.08e-03
+  ep 1 it 2100/2103 loss 2.126 (hm 1.528 reg 0.299) lr 1.10e-03
+epoch 1: loss 2.287  (663 s)
+  car         AP 0.492   (0.5m:0.382  1m:0.478  2m:0.529  4m:0.577)   n_gt=14060
+  truck       AP 0.160   (0.5m:0.090  1m:0.148  2m:0.187  4m:0.215)   n_gt=1854
+  construction_vehicle AP 0.020   (0.5m:0.004  1m:0.013  2m:0.024  4m:0.039)   n_gt=605
+  bus         AP 0.250   (0.5m:0.086  1m:0.186  2m:0.326  4m:0.401)   n_gt=451
+  trailer     AP 0.038   (0.5m:0.017  1m:0.039  2m:0.046  4m:0.051)   n_gt=249
+  barrier     AP 0.216   (0.5m:0.078  1m:0.204  2m:0.266  4m:0.317)   n_gt=7038
+  motorcycle  AP 0.022   (0.5m:0.012  1m:0.021  2m:0.024  4m:0.029)   n_gt=485
+  bicycle     AP 0.013   (0.5m:0.008  1m:0.010  2m:0.014  4m:0.020)   n_gt=1003
+  pedestrian  AP 0.411   (0.5m:0.366  1m:0.397  2m:0.419  4m:0.460)   n_gt=12134
+  traffic_cone AP 0.312   (0.5m:0.260  1m:0.279  2m:0.320  4m:0.389)   n_gt=5926
+  mAP 0.193
+  ep 2 it 0/2103 loss 2.197 (hm 1.569 reg 0.314) lr 1.10e-03
+  ep 2 it 50/2103 loss 2.223 (hm 1.621 reg 0.301) lr 1.12e-03
+  ep 2 it 100/2103 loss 2.168 (hm 1.597 reg 0.286) lr 1.13e-03
+  ep 2 it 150/2103 loss 1.944 (hm 1.424 reg 0.260) lr 1.15e-03
+  ep 2 it 200/2103 loss 2.151 (hm 1.576 reg 0.288) lr 1.17e-03
+  ep 2 it 250/2103 loss 2.152 (hm 1.541 reg 0.305) lr 1.18e-03
+  ep 2 it 300/2103 loss 2.243 (hm 1.645 reg 0.299) lr 1.20e-03
+  ep 2 it 350/2103 loss 2.050 (hm 1.515 reg 0.268) lr 1.22e-03
+  ep 2 it 400/2103 loss 2.058 (hm 1.481 reg 0.288) lr 1.23e-03
+  ep 2 it 450/2103 loss 2.253 (hm 1.651 reg 0.301) lr 1.25e-03
+  ep 2 it 500/2103 loss 2.240 (hm 1.613 reg 0.314) lr 1.27e-03
+  ep 2 it 550/2103 loss 1.991 (hm 1.445 reg 0.273) lr 1.28e-03
+  ep 2 it 600/2103 loss 2.235 (hm 1.638 reg 0.299) lr 1.30e-03
+  ep 2 it 650/2103 loss 1.993 (hm 1.472 reg 0.260) lr 1.32e-03
+  ep 2 it 700/2103 loss 2.045 (hm 1.453 reg 0.296) lr 1.33e-03
+  ep 2 it 750/2103 loss 2.219 (hm 1.622 reg 0.298) lr 1.35e-03
+  ep 2 it 800/2103 loss 2.000 (hm 1.451 reg 0.275) lr 1.37e-03
+  ep 2 it 850/2103 loss 2.277 (hm 1.684 reg 0.297) lr 1.38e-03
+  ep 2 it 900/2103 loss 2.104 (hm 1.523 reg 0.290) lr 1.40e-03
+  ep 2 it 950/2103 loss 1.943 (hm 1.421 reg 0.261) lr 1.41e-03
+  ep 2 it 1000/2103 loss 2.033 (hm 1.471 reg 0.281) lr 1.43e-03
+  ep 2 it 1050/2103 loss 2.141 (hm 1.541 reg 0.300) lr 1.44e-03
+  ep 2 it 1100/2103 loss 1.876 (hm 1.334 reg 0.271) lr 1.46e-03
+  ep 2 it 1150/2103 loss 2.119 (hm 1.566 reg 0.277) lr 1.48e-03
+  ep 2 it 1200/2103 loss 2.015 (hm 1.483 reg 0.266) lr 1.49e-03
+  ep 2 it 1250/2103 loss 2.025 (hm 1.456 reg 0.284) lr 1.51e-03
+  ep 2 it 1300/2103 loss 2.192 (hm 1.626 reg 0.283) lr 1.52e-03
+  ep 2 it 1350/2103 loss 1.986 (hm 1.443 reg 0.271) lr 1.54e-03
+  ep 2 it 1400/2103 loss 2.240 (hm 1.646 reg 0.297) lr 1.55e-03
+  ep 2 it 1450/2103 loss 2.010 (hm 1.429 reg 0.290) lr 1.56e-03
+  ep 2 it 1500/2103 loss 2.205 (hm 1.601 reg 0.302) lr 1.58e-03
+  ep 2 it 1550/2103 loss 1.845 (hm 1.285 reg 0.280) lr 1.59e-03
+  ep 2 it 1600/2103 loss 1.942 (hm 1.398 reg 0.272) lr 1.61e-03
+  ep 2 it 1650/2103 loss 2.006 (hm 1.430 reg 0.288) lr 1.62e-03
+  ep 2 it 1700/2103 loss 2.258 (hm 1.651 reg 0.303) lr 1.63e-03
+  ep 2 it 1750/2103 loss 1.919 (hm 1.380 reg 0.270) lr 1.65e-03
+  ep 2 it 1800/2103 loss 2.170 (hm 1.595 reg 0.287) lr 1.66e-03
+  ep 2 it 1850/2103 loss 1.958 (hm 1.400 reg 0.279) lr 1.67e-03
+  ep 2 it 1900/2103 loss 2.058 (hm 1.520 reg 0.269) lr 1.69e-03
+  ep 2 it 1950/2103 loss 2.159 (hm 1.551 reg 0.304) lr 1.70e-03
+  ep 2 it 2000/2103 loss 1.846 (hm 1.291 reg 0.277) lr 1.71e-03
+  ep 2 it 2050/2103 loss 2.016 (hm 1.458 reg 0.279) lr 1.72e-03
+  ep 2 it 2100/2103 loss 1.777 (hm 1.305 reg 0.236) lr 1.74e-03
+epoch 2: loss 2.057  (628 s)
+  ep 3 it 0/2103 loss 2.095 (hm 1.519 reg 0.288) lr 1.74e-03
+  ep 3 it 50/2103 loss 1.970 (hm 1.425 reg 0.272) lr 1.75e-03
+  ep 3 it 100/2103 loss 1.787 (hm 1.262 reg 0.263) lr 1.76e-03
+  ep 3 it 150/2103 loss 1.967 (hm 1.417 reg 0.275) lr 1.77e-03
+  ep 3 it 200/2103 loss 1.959 (hm 1.431 reg 0.264) lr 1.78e-03
+  ep 3 it 250/2103 loss 1.768 (hm 1.263 reg 0.253) lr 1.79e-03
+  ep 3 it 300/2103 loss 1.720 (hm 1.172 reg 0.274) lr 1.80e-03
+  ep 3 it 350/2103 loss 1.923 (hm 1.383 reg 0.270) lr 1.81e-03
+  ep 3 it 400/2103 loss 1.689 (hm 1.171 reg 0.259) lr 1.82e-03
+  ep 3 it 450/2103 loss 1.751 (hm 1.200 reg 0.275) lr 1.83e-03
+  ep 3 it 500/2103 loss 1.847 (hm 1.323 reg 0.262) lr 1.84e-03
+  ep 3 it 550/2103 loss 1.614 (hm 1.122 reg 0.246) lr 1.85e-03
+  ep 3 it 600/2103 loss 1.765 (hm 1.222 reg 0.271) lr 1.86e-03
+  ep 3 it 650/2103 loss 1.817 (hm 1.274 reg 0.272) lr 1.87e-03
+  ep 3 it 700/2103 loss 1.772 (hm 1.232 reg 0.270) lr 1.88e-03
+  ep 3 it 750/2103 loss 1.958 (hm 1.439 reg 0.260) lr 1.89e-03
+  ep 3 it 800/2103 loss 1.866 (hm 1.355 reg 0.256) lr 1.90e-03
+  ep 3 it 850/2103 loss 2.046 (hm 1.507 reg 0.270) lr 1.90e-03
+  ep 3 it 900/2103 loss 1.679 (hm 1.191 reg 0.244) lr 1.91e-03
+  ep 3 it 950/2103 loss 2.019 (hm 1.479 reg 0.270) lr 1.92e-03
+  ep 3 it 1000/2103 loss 1.779 (hm 1.280 reg 0.250) lr 1.92e-03
+  ep 3 it 1050/2103 loss 2.111 (hm 1.567 reg 0.272) lr 1.93e-03
+  ep 3 it 1100/2103 loss 1.674 (hm 1.175 reg 0.249) lr 1.94e-03
+  ep 3 it 1150/2103 loss 1.549 (hm 1.046 reg 0.252) lr 1.94e-03
+  ep 3 it 1200/2103 loss 1.903 (hm 1.387 reg 0.258) lr 1.95e-03
+  ep 3 it 1250/2103 loss 1.656 (hm 1.162 reg 0.247) lr 1.95e-03
+  ep 3 it 1300/2103 loss 1.685 (hm 1.188 reg 0.249) lr 1.96e-03
+  ep 3 it 1350/2103 loss 1.658 (hm 1.134 reg 0.262) lr 1.96e-03
+  ep 3 it 1400/2103 loss 1.659 (hm 1.149 reg 0.255) lr 1.97e-03
+  ep 3 it 1450/2103 loss 1.814 (hm 1.307 reg 0.253) lr 1.97e-03
+  ep 3 it 1500/2103 loss 1.743 (hm 1.209 reg 0.267) lr 1.98e-03
+  ep 3 it 1550/2103 loss 1.974 (hm 1.412 reg 0.281) lr 1.98e-03
+  ep 3 it 1600/2103 loss 1.931 (hm 1.391 reg 0.270) lr 1.98e-03
+  ep 3 it 1650/2103 loss 1.916 (hm 1.410 reg 0.253) lr 1.99e-03
+  ep 3 it 1700/2103 loss 1.762 (hm 1.244 reg 0.259) lr 1.99e-03
+  ep 3 it 1750/2103 loss 1.674 (hm 1.152 reg 0.261) lr 1.99e-03
+  ep 3 it 1800/2103 loss 1.878 (hm 1.335 reg 0.272) lr 1.99e-03
+  ep 3 it 1850/2103 loss 1.507 (hm 1.073 reg 0.217) lr 2.00e-03
+  ep 3 it 1900/2103 loss 1.891 (hm 1.374 reg 0.258) lr 2.00e-03
+  ep 3 it 1950/2103 loss 1.835 (hm 1.310 reg 0.263) lr 2.00e-03
+  ep 3 it 2000/2103 loss 1.809 (hm 1.314 reg 0.247) lr 2.00e-03
+  ep 3 it 2050/2103 loss 2.045 (hm 1.469 reg 0.288) lr 2.00e-03
+  ep 3 it 2100/2103 loss 1.708 (hm 1.216 reg 0.246) lr 2.00e-03
+epoch 3: loss 1.857  (608 s)
+  car         AP 0.651   (0.5m:0.532  1m:0.648  2m:0.696  4m:0.726)   n_gt=14060
+  truck       AP 0.205   (0.5m:0.116  1m:0.189  2m:0.241  4m:0.273)   n_gt=1854
+  construction_vehicle AP 0.036   (0.5m:0.004  1m:0.019  2m:0.049  4m:0.072)   n_gt=605
+  bus         AP 0.354   (0.5m:0.141  1m:0.336  2m:0.445  4m:0.492)   n_gt=451
+  trailer     AP 0.087   (0.5m:0.037  1m:0.089  2m:0.109  4m:0.112)   n_gt=249
+  barrier     AP 0.318   (0.5m:0.128  1m:0.305  2m:0.394  4m:0.445)   n_gt=7038
+  motorcycle  AP 0.066   (0.5m:0.051  1m:0.067  2m:0.071  4m:0.074)   n_gt=485
+  bicycle     AP 0.050   (0.5m:0.039  1m:0.046  2m:0.054  4m:0.061)   n_gt=1003
+  pedestrian  AP 0.534   (0.5m:0.499  1m:0.520  2m:0.539  4m:0.577)   n_gt=12134
+  traffic_cone AP 0.435   (0.5m:0.380  1m:0.406  2m:0.446  4m:0.507)   n_gt=5926
+  mAP 0.273
+  ep 4 it 0/2103 loss 1.870 (hm 1.351 reg 0.259) lr 2.00e-03
+  ep 4 it 50/2103 loss 1.849 (hm 1.310 reg 0.270) lr 2.00e-03
+  ep 4 it 100/2103 loss 1.836 (hm 1.295 reg 0.270) lr 2.00e-03
+  ep 4 it 150/2103 loss 1.573 (hm 1.119 reg 0.227) lr 2.00e-03
+  ep 4 it 200/2103 loss 1.673 (hm 1.162 reg 0.255) lr 2.00e-03
+  ep 4 it 250/2103 loss 1.933 (hm 1.369 reg 0.282) lr 2.00e-03
+  ep 4 it 300/2103 loss 1.993 (hm 1.445 reg 0.274) lr 2.00e-03
+  ep 4 it 350/2103 loss 1.920 (hm 1.409 reg 0.256) lr 2.00e-03
+  ep 4 it 400/2103 loss 1.709 (hm 1.210 reg 0.250) lr 2.00e-03
+  ep 4 it 450/2103 loss 1.804 (hm 1.311 reg 0.247) lr 1.99e-03
+  ep 4 it 500/2103 loss 1.757 (hm 1.286 reg 0.235) lr 1.99e-03
+  ep 4 it 550/2103 loss 1.744 (hm 1.240 reg 0.252) lr 1.99e-03
+  ep 4 it 600/2103 loss 1.656 (hm 1.151 reg 0.252) lr 1.99e-03
+  ep 4 it 650/2103 loss 2.027 (hm 1.468 reg 0.280) lr 1.99e-03
+  ep 4 it 700/2103 loss 1.710 (hm 1.184 reg 0.263) lr 1.98e-03
+  ep 4 it 750/2103 loss 1.841 (hm 1.285 reg 0.278) lr 1.98e-03
+  ep 4 it 800/2103 loss 1.712 (hm 1.207 reg 0.253) lr 1.98e-03
+  ep 4 it 850/2103 loss 1.772 (hm 1.259 reg 0.257) lr 1.98e-03
+  ep 4 it 900/2103 loss 1.645 (hm 1.134 reg 0.256) lr 1.97e-03
+  ep 4 it 950/2103 loss 1.631 (hm 1.146 reg 0.242) lr 1.97e-03
+  ep 4 it 1000/2103 loss 1.811 (hm 1.277 reg 0.267) lr 1.97e-03
+  ep 4 it 1050/2103 loss 1.717 (hm 1.252 reg 0.232) lr 1.97e-03
+  ep 4 it 1100/2103 loss 1.411 (hm 0.964 reg 0.224) lr 1.96e-03
+  ep 4 it 1150/2103 loss 1.888 (hm 1.347 reg 0.271) lr 1.96e-03
+  ep 4 it 1200/2103 loss 1.886 (hm 1.392 reg 0.247) lr 1.96e-03
+  ep 4 it 1250/2103 loss 1.622 (hm 1.138 reg 0.242) lr 1.95e-03
+  ep 4 it 1300/2103 loss 1.499 (hm 1.055 reg 0.222) lr 1.95e-03
+  ep 4 it 1350/2103 loss 1.642 (hm 1.127 reg 0.258) lr 1.94e-03
+  ep 4 it 1400/2103 loss 1.856 (hm 1.343 reg 0.256) lr 1.94e-03
+  ep 4 it 1450/2103 loss 1.433 (hm 0.961 reg 0.236) lr 1.94e-03
+  ep 4 it 1500/2103 loss 1.421 (hm 0.944 reg 0.238) lr 1.93e-03
+  ep 4 it 1550/2103 loss 1.633 (hm 1.196 reg 0.218) lr 1.93e-03
+  ep 4 it 1600/2103 loss 1.906 (hm 1.343 reg 0.282) lr 1.92e-03
+  ep 4 it 1650/2103 loss 1.997 (hm 1.463 reg 0.267) lr 1.92e-03
+  ep 4 it 1700/2103 loss 1.630 (hm 1.143 reg 0.244) lr 1.91e-03
+  ep 4 it 1750/2103 loss 1.566 (hm 1.095 reg 0.236) lr 1.91e-03
+  ep 4 it 1800/2103 loss 1.446 (hm 0.998 reg 0.224) lr 1.90e-03
+  ep 4 it 1850/2103 loss 1.517 (hm 1.055 reg 0.231) lr 1.90e-03
+  ep 4 it 1900/2103 loss 1.578 (hm 1.105 reg 0.236) lr 1.89e-03
+  ep 4 it 1950/2103 loss 1.692 (hm 1.195 reg 0.248) lr 1.88e-03
+  ep 4 it 2000/2103 loss 1.500 (hm 1.008 reg 0.246) lr 1.88e-03
+  ep 4 it 2050/2103 loss 1.466 (hm 0.997 reg 0.234) lr 1.87e-03
+  ep 4 it 2100/2103 loss 1.627 (hm 1.157 reg 0.235) lr 1.87e-03
+epoch 4: loss 1.692  (635 s)
+  ep 5 it 0/2103 loss 1.772 (hm 1.290 reg 0.241) lr 1.87e-03
+  ep 5 it 50/2103 loss 1.605 (hm 1.110 reg 0.247) lr 1.86e-03
+  ep 5 it 100/2103 loss 1.782 (hm 1.303 reg 0.240) lr 1.85e-03
+  ep 5 it 150/2103 loss 1.763 (hm 1.266 reg 0.249) lr 1.85e-03
+  ep 5 it 200/2103 loss 1.502 (hm 1.039 reg 0.232) lr 1.84e-03
+  ep 5 it 250/2103 loss 1.551 (hm 1.077 reg 0.237) lr 1.83e-03
+  ep 5 it 300/2103 loss 1.705 (hm 1.275 reg 0.215) lr 1.83e-03
+  ep 5 it 350/2103 loss 1.485 (hm 1.014 reg 0.236) lr 1.82e-03
+  ep 5 it 400/2103 loss 1.432 (hm 0.968 reg 0.232) lr 1.81e-03
+  ep 5 it 450/2103 loss 1.554 (hm 1.071 reg 0.242) lr 1.80e-03
+  ep 5 it 500/2103 loss 1.635 (hm 1.144 reg 0.245) lr 1.80e-03
+  ep 5 it 550/2103 loss 1.439 (hm 0.980 reg 0.229) lr 1.79e-03
+  ep 5 it 600/2103 loss 1.315 (hm 0.897 reg 0.209) lr 1.78e-03
+  ep 5 it 650/2103 loss 1.459 (hm 1.008 reg 0.225) lr 1.77e-03
+  ep 5 it 700/2103 loss 1.556 (hm 1.082 reg 0.237) lr 1.77e-03
+  ep 5 it 750/2103 loss 1.692 (hm 1.220 reg 0.236) lr 1.76e-03
+  ep 5 it 800/2103 loss 1.469 (hm 0.996 reg 0.236) lr 1.75e-03
+  ep 5 it 850/2103 loss 1.705 (hm 1.200 reg 0.253) lr 1.74e-03
+  ep 5 it 900/2103 loss 1.568 (hm 1.121 reg 0.224) lr 1.73e-03
+  ep 5 it 950/2103 loss 1.441 (hm 0.982 reg 0.230) lr 1.72e-03
+  ep 5 it 1000/2103 loss 1.610 (hm 1.099 reg 0.255) lr 1.72e-03
+  ep 5 it 1050/2103 loss 1.554 (hm 1.092 reg 0.231) lr 1.71e-03
+  ep 5 it 1100/2103 loss 1.683 (hm 1.174 reg 0.255) lr 1.70e-03
+  ep 5 it 1150/2103 loss 1.620 (hm 1.170 reg 0.225) lr 1.69e-03
+  ep 5 it 1200/2103 loss 1.446 (hm 1.007 reg 0.220) lr 1.68e-03
+  ep 5 it 1250/2103 loss 1.583 (hm 1.091 reg 0.246) lr 1.67e-03
+  ep 5 it 1300/2103 loss 1.580 (hm 1.101 reg 0.240) lr 1.66e-03
+  ep 5 it 1350/2103 loss 1.527 (hm 1.019 reg 0.254) lr 1.65e-03
+  ep 5 it 1400/2103 loss 1.635 (hm 1.137 reg 0.249) lr 1.64e-03
+  ep 5 it 1450/2103 loss 1.516 (hm 1.063 reg 0.227) lr 1.63e-03
+  ep 5 it 1500/2103 loss 1.524 (hm 1.054 reg 0.235) lr 1.62e-03
+  ep 5 it 1550/2103 loss 1.417 (hm 0.977 reg 0.220) lr 1.61e-03
+  ep 5 it 1600/2103 loss 1.574 (hm 1.121 reg 0.227) lr 1.60e-03
+  ep 5 it 1650/2103 loss 1.415 (hm 0.954 reg 0.231) lr 1.59e-03
+  ep 5 it 1700/2103 loss 1.341 (hm 0.912 reg 0.214) lr 1.58e-03
+  ep 5 it 1750/2103 loss 1.317 (hm 0.897 reg 0.210) lr 1.57e-03
+  ep 5 it 1800/2103 loss 1.719 (hm 1.270 reg 0.224) lr 1.56e-03
+  ep 5 it 1850/2103 loss 1.416 (hm 0.971 reg 0.222) lr 1.55e-03
+  ep 5 it 1900/2103 loss 1.520 (hm 1.080 reg 0.220) lr 1.54e-03
+  ep 5 it 1950/2103 loss 1.487 (hm 0.982 reg 0.253) lr 1.53e-03
+  ep 5 it 2000/2103 loss 1.579 (hm 1.103 reg 0.238) lr 1.52e-03
+  ep 5 it 2050/2103 loss 1.405 (hm 0.960 reg 0.223) lr 1.51e-03
+  ep 5 it 2100/2103 loss 1.583 (hm 1.120 reg 0.232) lr 1.50e-03
+epoch 5: loss 1.558  (679 s)
+  car         AP 0.693   (0.5m:0.582  1m:0.696  2m:0.736  4m:0.759)   n_gt=14060
+  truck       AP 0.269   (0.5m:0.161  1m:0.252  2m:0.313  4m:0.352)   n_gt=1854
+  construction_vehicle AP 0.106   (0.5m:0.031  1m:0.073  2m:0.122  4m:0.196)   n_gt=605
+  bus         AP 0.421   (0.5m:0.210  1m:0.410  2m:0.509  4m:0.553)   n_gt=451
+  trailer     AP 0.149   (0.5m:0.115  1m:0.155  2m:0.162  4m:0.163)   n_gt=249
+  barrier     AP 0.357   (0.5m:0.179  1m:0.355  2m:0.423  4m:0.470)   n_gt=7038
+  motorcycle  AP 0.111   (0.5m:0.105  1m:0.109  2m:0.113  4m:0.116)   n_gt=485
+  bicycle     AP 0.070   (0.5m:0.059  1m:0.067  2m:0.072  4m:0.082)   n_gt=1003
+  pedestrian  AP 0.602   (0.5m:0.569  1m:0.581  2m:0.606  4m:0.651)   n_gt=12134
+  traffic_cone AP 0.525   (0.5m:0.462  1m:0.494  2m:0.537  4m:0.605)   n_gt=5926
+  mAP 0.330
+epoch 6: GT-sampling off for the last 4 epochs
+  ep 6 it 0/2103 loss 1.996 (hm 1.516 reg 0.240) lr 1.50e-03
+  ep 6 it 50/2103 loss 1.534 (hm 1.109 reg 0.213) lr 1.49e-03
+  ep 6 it 100/2103 loss 1.715 (hm 1.282 reg 0.217) lr 1.48e-03
+  ep 6 it 150/2103 loss 1.543 (hm 1.081 reg 0.231) lr 1.47e-03
+  ep 6 it 200/2103 loss 1.706 (hm 1.192 reg 0.257) lr 1.46e-03
+  ep 6 it 250/2103 loss 1.826 (hm 1.315 reg 0.256) lr 1.45e-03
+  ep 6 it 300/2103 loss 1.641 (hm 1.154 reg 0.243) lr 1.43e-03
+  ep 6 it 350/2103 loss 1.758 (hm 1.300 reg 0.229) lr 1.42e-03
+  ep 6 it 400/2103 loss 1.653 (hm 1.169 reg 0.242) lr 1.41e-03
+  ep 6 it 450/2103 loss 1.383 (hm 0.922 reg 0.230) lr 1.40e-03
+  ep 6 it 500/2103 loss 1.198 (hm 0.835 reg 0.182) lr 1.39e-03
+  ep 6 it 550/2103 loss 1.825 (hm 1.363 reg 0.231) lr 1.38e-03
+  ep 6 it 600/2103 loss 1.566 (hm 1.086 reg 0.240) lr 1.37e-03
+  ep 6 it 650/2103 loss 1.754 (hm 1.289 reg 0.233) lr 1.35e-03
+  ep 6 it 700/2103 loss 1.615 (hm 1.112 reg 0.251) lr 1.34e-03
+  ep 6 it 750/2103 loss 1.360 (hm 0.942 reg 0.209) lr 1.33e-03
+  ep 6 it 800/2103 loss 1.987 (hm 1.495 reg 0.246) lr 1.32e-03
+  ep 6 it 850/2103 loss 1.605 (hm 1.159 reg 0.223) lr 1.31e-03
+  ep 6 it 900/2103 loss 1.494 (hm 1.058 reg 0.218) lr 1.30e-03
+  ep 6 it 950/2103 loss 1.594 (hm 1.148 reg 0.223) lr 1.28e-03
+  ep 6 it 1000/2103 loss 1.648 (hm 1.172 reg 0.238) lr 1.27e-03
+  ep 6 it 1050/2103 loss 1.247 (hm 0.835 reg 0.206) lr 1.26e-03
+  ep 6 it 1100/2103 loss 1.181 (hm 0.816 reg 0.182) lr 1.25e-03
+  ep 6 it 1150/2103 loss 1.485 (hm 1.058 reg 0.213) lr 1.24e-03
+  ep 6 it 1200/2103 loss 1.491 (hm 1.088 reg 0.202) lr 1.22e-03
+  ep 6 it 1250/2103 loss 1.331 (hm 0.913 reg 0.209) lr 1.21e-03
+  ep 6 it 1300/2103 loss 1.485 (hm 1.034 reg 0.226) lr 1.20e-03
+  ep 6 it 1350/2103 loss 1.455 (hm 0.992 reg 0.231) lr 1.19e-03
+  ep 6 it 1400/2103 loss 1.214 (hm 0.798 reg 0.208) lr 1.17e-03
+  ep 6 it 1450/2103 loss 1.631 (hm 1.222 reg 0.205) lr 1.16e-03
+  ep 6 it 1500/2103 loss 1.184 (hm 0.771 reg 0.206) lr 1.15e-03
+  ep 6 it 1550/2103 loss 1.068 (hm 0.710 reg 0.179) lr 1.14e-03
+  ep 6 it 1600/2103 loss 1.418 (hm 1.010 reg 0.204) lr 1.13e-03
+  ep 6 it 1650/2103 loss 1.271 (hm 0.912 reg 0.179) lr 1.11e-03
+  ep 6 it 1700/2103 loss 1.511 (hm 1.110 reg 0.200) lr 1.10e-03
+  ep 6 it 1750/2103 loss 1.447 (hm 1.006 reg 0.220) lr 1.09e-03
+  ep 6 it 1800/2103 loss 1.275 (hm 0.878 reg 0.198) lr 1.08e-03
+  ep 6 it 1850/2103 loss 1.712 (hm 1.258 reg 0.227) lr 1.06e-03
+  ep 6 it 1900/2103 loss 1.766 (hm 1.310 reg 0.228) lr 1.05e-03
+  ep 6 it 1950/2103 loss 1.283 (hm 0.858 reg 0.213) lr 1.04e-03
+  ep 6 it 2000/2103 loss 1.234 (hm 0.840 reg 0.197) lr 1.03e-03
+  ep 6 it 2050/2103 loss 1.396 (hm 1.012 reg 0.192) lr 1.01e-03
+  ep 6 it 2100/2103 loss 1.565 (hm 1.111 reg 0.227) lr 1.00e-03
+epoch 6: loss 1.447  (477 s)
+  ep 7 it 0/2103 loss 1.316 (hm 0.926 reg 0.195) lr 1.00e-03
+  ep 7 it 50/2103 loss 0.890 (hm 0.523 reg 0.183) lr 9.88e-04
+  ep 7 it 100/2103 loss 1.545 (hm 1.100 reg 0.223) lr 9.76e-04
+  ep 7 it 150/2103 loss 1.450 (hm 1.068 reg 0.191) lr 9.63e-04
+  ep 7 it 200/2103 loss 1.506 (hm 1.050 reg 0.228) lr 9.51e-04
+  ep 7 it 250/2103 loss 1.441 (hm 0.957 reg 0.242) lr 9.38e-04
+  ep 7 it 300/2103 loss 1.680 (hm 1.220 reg 0.230) lr 9.26e-04
+  ep 7 it 350/2103 loss 1.304 (hm 0.887 reg 0.208) lr 9.14e-04
+  ep 7 it 400/2103 loss 1.094 (hm 0.686 reg 0.204) lr 9.01e-04
+  ep 7 it 450/2103 loss 1.178 (hm 0.767 reg 0.206) lr 8.89e-04
+  ep 7 it 500/2103 loss 1.553 (hm 1.123 reg 0.215) lr 8.76e-04
+  ep 7 it 550/2103 loss 1.356 (hm 0.961 reg 0.197) lr 8.64e-04
+  ep 7 it 600/2103 loss 0.923 (hm 0.569 reg 0.177) lr 8.52e-04
+  ep 7 it 650/2103 loss 1.289 (hm 0.870 reg 0.209) lr 8.40e-04
+  ep 7 it 700/2103 loss 1.187 (hm 0.765 reg 0.211) lr 8.27e-04
+  ep 7 it 750/2103 loss 1.114 (hm 0.690 reg 0.212) lr 8.15e-04
+  ep 7 it 800/2103 loss 1.476 (hm 1.050 reg 0.213) lr 8.03e-04
+  ep 7 it 850/2103 loss 1.105 (hm 0.752 reg 0.176) lr 7.91e-04
+  ep 7 it 900/2103 loss 1.619 (hm 1.114 reg 0.252) lr 7.79e-04
+  ep 7 it 950/2103 loss 1.579 (hm 1.153 reg 0.213) lr 7.66e-04
+  ep 7 it 1000/2103 loss 1.002 (hm 0.672 reg 0.165) lr 7.54e-04
+  ep 7 it 1050/2103 loss 1.307 (hm 0.903 reg 0.202) lr 7.42e-04
+  ep 7 it 1100/2103 loss 1.338 (hm 0.870 reg 0.234) lr 7.30e-04
+  ep 7 it 1150/2103 loss 1.403 (hm 0.954 reg 0.224) lr 7.18e-04
+  ep 7 it 1200/2103 loss 1.259 (hm 0.908 reg 0.176) lr 7.06e-04
+  ep 7 it 1250/2103 loss 1.121 (hm 0.740 reg 0.191) lr 6.95e-04
+  ep 7 it 1300/2103 loss 1.092 (hm 0.728 reg 0.182) lr 6.83e-04
+  ep 7 it 1350/2103 loss 1.155 (hm 0.792 reg 0.181) lr 6.71e-04
+  ep 7 it 1400/2103 loss 1.395 (hm 0.986 reg 0.205) lr 6.59e-04
+  ep 7 it 1450/2103 loss 1.542 (hm 1.099 reg 0.222) lr 6.48e-04
+  ep 7 it 1500/2103 loss 1.090 (hm 0.759 reg 0.166) lr 6.36e-04
+  ep 7 it 1550/2103 loss 1.629 (hm 1.202 reg 0.213) lr 6.25e-04
+  ep 7 it 1600/2103 loss 1.303 (hm 0.913 reg 0.195) lr 6.13e-04
+  ep 7 it 1650/2103 loss 0.940 (hm 0.581 reg 0.179) lr 6.02e-04
+  ep 7 it 1700/2103 loss 1.353 (hm 0.945 reg 0.204) lr 5.90e-04
+  ep 7 it 1750/2103 loss 1.428 (hm 0.972 reg 0.228) lr 5.79e-04
+  ep 7 it 1800/2103 loss 1.463 (hm 1.048 reg 0.207) lr 5.68e-04
+  ep 7 it 1850/2103 loss 1.017 (hm 0.671 reg 0.173) lr 5.57e-04
+  ep 7 it 1900/2103 loss 1.440 (hm 1.022 reg 0.209) lr 5.45e-04
+  ep 7 it 1950/2103 loss 1.618 (hm 1.195 reg 0.212) lr 5.34e-04
+  ep 7 it 2000/2103 loss 1.301 (hm 0.875 reg 0.213) lr 5.23e-04
+  ep 7 it 2050/2103 loss 1.150 (hm 0.750 reg 0.200) lr 5.13e-04
+  ep 7 it 2100/2103 loss 0.929 (hm 0.581 reg 0.174) lr 5.02e-04
+epoch 7: loss 1.308  (468 s)
+  car         AP 0.757   (0.5m:0.640  1m:0.761  2m:0.802  4m:0.823)   n_gt=14060
+  truck       AP 0.348   (0.5m:0.228  1m:0.343  2m:0.394  4m:0.428)   n_gt=1854
+  construction_vehicle AP 0.180   (0.5m:0.055  1m:0.155  2m:0.227  4m:0.282)   n_gt=605
+  bus         AP 0.535   (0.5m:0.316  1m:0.523  2m:0.641  4m:0.660)   n_gt=451
+  trailer     AP 0.201   (0.5m:0.129  1m:0.199  2m:0.235  4m:0.240)   n_gt=249
+  barrier     AP 0.387   (0.5m:0.198  1m:0.385  2m:0.458  4m:0.506)   n_gt=7038
+  motorcycle  AP 0.141   (0.5m:0.127  1m:0.142  2m:0.144  4m:0.152)   n_gt=485
+  bicycle     AP 0.203   (0.5m:0.181  1m:0.196  2m:0.208  4m:0.228)   n_gt=1003
+  pedestrian  AP 0.645   (0.5m:0.612  1m:0.628  2m:0.651  4m:0.687)   n_gt=12134
+  traffic_cone AP 0.585   (0.5m:0.505  1m:0.549  2m:0.607  4m:0.679)   n_gt=5926
+  mAP 0.398
+  ep 8 it 0/2103 loss 1.194 (hm 0.788 reg 0.203) lr 5.01e-04
+  ep 8 it 50/2103 loss 1.134 (hm 0.765 reg 0.184) lr 4.90e-04
+  ep 8 it 100/2103 loss 1.420 (hm 1.016 reg 0.202) lr 4.80e-04
+  ep 8 it 150/2103 loss 1.108 (hm 0.740 reg 0.184) lr 4.69e-04
+  ep 8 it 200/2103 loss 1.015 (hm 0.706 reg 0.154) lr 4.59e-04
+  ep 8 it 250/2103 loss 1.271 (hm 0.865 reg 0.203) lr 4.48e-04
+  ep 8 it 300/2103 loss 1.128 (hm 0.766 reg 0.181) lr 4.38e-04
+  ep 8 it 350/2103 loss 1.410 (hm 1.023 reg 0.194) lr 4.28e-04
+  ep 8 it 400/2103 loss 1.169 (hm 0.846 reg 0.162) lr 4.18e-04
+  ep 8 it 450/2103 loss 1.367 (hm 0.921 reg 0.223) lr 4.08e-04
+  ep 8 it 500/2103 loss 1.314 (hm 0.925 reg 0.195) lr 3.98e-04
+  ep 8 it 550/2103 loss 0.957 (hm 0.610 reg 0.174) lr 3.88e-04
+  ep 8 it 600/2103 loss 1.227 (hm 0.826 reg 0.201) lr 3.78e-04
+  ep 8 it 650/2103 loss 1.232 (hm 0.823 reg 0.204) lr 3.68e-04
+  ep 8 it 700/2103 loss 1.220 (hm 0.829 reg 0.195) lr 3.59e-04
+  ep 8 it 750/2103 loss 1.249 (hm 0.807 reg 0.221) lr 3.49e-04
+  ep 8 it 800/2103 loss 1.062 (hm 0.683 reg 0.189) lr 3.40e-04
+  ep 8 it 850/2103 loss 1.251 (hm 0.872 reg 0.189) lr 3.31e-04
+  ep 8 it 900/2103 loss 1.186 (hm 0.829 reg 0.178) lr 3.21e-04
+  ep 8 it 950/2103 loss 1.149 (hm 0.788 reg 0.181) lr 3.12e-04
+  ep 8 it 1000/2103 loss 1.250 (hm 0.795 reg 0.228) lr 3.03e-04
+  ep 8 it 1050/2103 loss 1.415 (hm 0.977 reg 0.219) lr 2.95e-04
+  ep 8 it 1100/2103 loss 1.791 (hm 1.333 reg 0.229) lr 2.86e-04
+  ep 8 it 1150/2103 loss 1.026 (hm 0.648 reg 0.189) lr 2.77e-04
+  ep 8 it 1200/2103 loss 1.370 (hm 0.939 reg 0.216) lr 2.69e-04
+  ep 8 it 1250/2103 loss 1.195 (hm 0.841 reg 0.177) lr 2.60e-04
+  ep 8 it 1300/2103 loss 1.619 (hm 1.144 reg 0.237) lr 2.52e-04
+  ep 8 it 1350/2103 loss 1.007 (hm 0.656 reg 0.175) lr 2.44e-04
+  ep 8 it 1400/2103 loss 1.935 (hm 1.431 reg 0.252) lr 2.36e-04
+  ep 8 it 1450/2103 loss 1.195 (hm 0.796 reg 0.200) lr 2.28e-04
+  ep 8 it 1500/2103 loss 1.162 (hm 0.760 reg 0.201) lr 2.20e-04
+  ep 8 it 1550/2103 loss 1.185 (hm 0.810 reg 0.187) lr 2.12e-04
+  ep 8 it 1600/2103 loss 1.285 (hm 0.894 reg 0.195) lr 2.05e-04
+  ep 8 it 1650/2103 loss 1.056 (hm 0.670 reg 0.193) lr 1.97e-04
+  ep 8 it 1700/2103 loss 1.223 (hm 0.847 reg 0.188) lr 1.90e-04
+  ep 8 it 1750/2103 loss 1.228 (hm 0.846 reg 0.191) lr 1.83e-04
+  ep 8 it 1800/2103 loss 1.066 (hm 0.670 reg 0.198) lr 1.76e-04
+  ep 8 it 1850/2103 loss 1.096 (hm 0.734 reg 0.181) lr 1.69e-04
+  ep 8 it 1900/2103 loss 1.389 (hm 1.015 reg 0.187) lr 1.62e-04
+  ep 8 it 1950/2103 loss 0.946 (hm 0.606 reg 0.170) lr 1.55e-04
+  ep 8 it 2000/2103 loss 1.227 (hm 0.837 reg 0.195) lr 1.49e-04
+  ep 8 it 2050/2103 loss 1.062 (hm 0.703 reg 0.179) lr 1.42e-04
+  ep 8 it 2100/2103 loss 1.061 (hm 0.718 reg 0.171) lr 1.36e-04
+epoch 8: loss 1.225  (482 s)
+  ep 9 it 0/2103 loss 1.070 (hm 0.710 reg 0.180) lr 1.36e-04
+  ep 9 it 50/2103 loss 1.127 (hm 0.735 reg 0.196) lr 1.29e-04
+  ep 9 it 100/2103 loss 1.177 (hm 0.790 reg 0.194) lr 1.23e-04
+  ep 9 it 150/2103 loss 1.144 (hm 0.784 reg 0.180) lr 1.18e-04
+  ep 9 it 200/2103 loss 1.471 (hm 1.128 reg 0.171) lr 1.12e-04
+  ep 9 it 250/2103 loss 1.215 (hm 0.820 reg 0.197) lr 1.06e-04
+  ep 9 it 300/2103 loss 1.045 (hm 0.680 reg 0.182) lr 1.01e-04
+  ep 9 it 350/2103 loss 1.488 (hm 1.096 reg 0.196) lr 9.54e-05
+  ep 9 it 400/2103 loss 1.215 (hm 0.848 reg 0.184) lr 9.03e-05
+  ep 9 it 450/2103 loss 1.653 (hm 1.241 reg 0.206) lr 8.52e-05
+  ep 9 it 500/2103 loss 1.315 (hm 0.885 reg 0.215) lr 8.03e-05
+  ep 9 it 550/2103 loss 1.315 (hm 0.914 reg 0.200) lr 7.56e-05
+  ep 9 it 600/2103 loss 1.063 (hm 0.726 reg 0.169) lr 7.10e-05
+  ep 9 it 650/2103 loss 0.996 (hm 0.627 reg 0.185) lr 6.65e-05
+  ep 9 it 700/2103 loss 1.205 (hm 0.802 reg 0.202) lr 6.22e-05
+  ep 9 it 750/2103 loss 1.316 (hm 0.925 reg 0.195) lr 5.80e-05
+  ep 9 it 800/2103 loss 1.401 (hm 1.030 reg 0.186) lr 5.40e-05
+  ep 9 it 850/2103 loss 0.964 (hm 0.663 reg 0.151) lr 5.01e-05
+  ep 9 it 900/2103 loss 0.972 (hm 0.662 reg 0.155) lr 4.63e-05
+  ep 9 it 950/2103 loss 1.064 (hm 0.722 reg 0.171) lr 4.27e-05
+  ep 9 it 1000/2103 loss 1.178 (hm 0.764 reg 0.207) lr 3.93e-05
+  ep 9 it 1050/2103 loss 1.124 (hm 0.744 reg 0.190) lr 3.60e-05
+  ep 9 it 1100/2103 loss 1.383 (hm 0.960 reg 0.211) lr 3.29e-05
+  ep 9 it 1150/2103 loss 1.248 (hm 0.866 reg 0.191) lr 2.99e-05
+  ep 9 it 1200/2103 loss 1.234 (hm 0.816 reg 0.209) lr 2.70e-05
+  ep 9 it 1250/2103 loss 1.188 (hm 0.824 reg 0.182) lr 2.43e-05
+  ep 9 it 1300/2103 loss 1.248 (hm 0.840 reg 0.204) lr 2.18e-05
+  ep 9 it 1350/2103 loss 1.026 (hm 0.614 reg 0.206) lr 1.94e-05
+  ep 9 it 1400/2103 loss 1.180 (hm 0.745 reg 0.218) lr 1.72e-05
+  ep 9 it 1450/2103 loss 1.425 (hm 0.958 reg 0.234) lr 1.51e-05
+  ep 9 it 1500/2103 loss 1.091 (hm 0.679 reg 0.206) lr 1.32e-05
+  ep 9 it 1550/2103 loss 0.997 (hm 0.646 reg 0.175) lr 1.14e-05
+  ep 9 it 1600/2103 loss 1.553 (hm 1.146 reg 0.204) lr 9.76e-06
+  ep 9 it 1650/2103 loss 1.102 (hm 0.762 reg 0.170) lr 8.29e-06
+  ep 9 it 1700/2103 loss 1.051 (hm 0.689 reg 0.181) lr 6.97e-06
+  ep 9 it 1750/2103 loss 0.985 (hm 0.641 reg 0.172) lr 5.81e-06
+  ep 9 it 1800/2103 loss 1.181 (hm 0.853 reg 0.164) lr 4.80e-06
+  ep 9 it 1850/2103 loss 1.393 (hm 0.960 reg 0.216) lr 3.95e-06
+  ep 9 it 1900/2103 loss 1.239 (hm 0.836 reg 0.201) lr 3.25e-06
+  ep 9 it 1950/2103 loss 1.071 (hm 0.721 reg 0.175) lr 2.71e-06
+  ep 9 it 2000/2103 loss 1.174 (hm 0.788 reg 0.193) lr 2.32e-06
+  ep 9 it 2050/2103 loss 1.082 (hm 0.715 reg 0.183) lr 2.08e-06
+  ep 9 it 2100/2103 loss 1.338 (hm 0.925 reg 0.207) lr 2.00e-06
+epoch 9: loss 1.171  (530 s)
+  car         AP 0.777   (0.5m:0.666  1m:0.783  2m:0.823  4m:0.835)   n_gt=14060
+  truck       AP 0.367   (0.5m:0.241  1m:0.358  2m:0.416  4m:0.454)   n_gt=1854
+  construction_vehicle AP 0.192   (0.5m:0.057  1m:0.149  2m:0.251  4m:0.312)   n_gt=605
+  bus         AP 0.569   (0.5m:0.314  1m:0.580  2m:0.682  4m:0.698)   n_gt=451
+  trailer     AP 0.197   (0.5m:0.123  1m:0.198  2m:0.231  4m:0.236)   n_gt=249
+  barrier     AP 0.410   (0.5m:0.221  1m:0.412  2m:0.482  4m:0.527)   n_gt=7038
+  motorcycle  AP 0.173   (0.5m:0.152  1m:0.174  2m:0.179  4m:0.186)   n_gt=485
+  bicycle     AP 0.208   (0.5m:0.178  1m:0.207  2m:0.214  4m:0.231)   n_gt=1003
+  pedestrian  AP 0.656   (0.5m:0.622  1m:0.638  2m:0.662  4m:0.704)   n_gt=12134
+  traffic_cone AP 0.613   (0.5m:0.535  1m:0.582  2m:0.632  4m:0.703)   n_gt=5926
+  mAP 0.416
+done. checkpoints in E:\AUTONOMOUS_BOT\outputs\checkpoints\C_coarse_0.256m_10sw_lr2e-3, log E:\AUTONOMOUS_BOT\outputs\logs\C_coarse_0.256m_10sw_lr2e-3\train_log.csv
+overrides: model.backbone.layer_nums=[3,3,3]  model.backbone.num_filters=[48,96,192]  model.backbone.num_upsample_filters=[64,64,64]  model.head.shared_channels=48  dataset.nuscenes.nsweeps=1  dataset.nuscenes.use_velocity=false
+run D_thin_0.2m_1sw_lr2e-3 | device cuda amp=torch.bfloat16 | train 11616 val 1949 frames | 2904 it/epoch, batch 4, lr 0.002, 10 epochs | CBGS | GT-sampling until epoch 6
+model: 1.90 M params, 25.1 GMACs/frame (50.3 GOPs)
+  ep 0 it 0/2904 loss 54.031 (hm 52.257 reg 0.887) lr 2.00e-04
+  ep 0 it 50/2904 loss 9.088 (hm 7.833 reg 0.628) lr 2.00e-04
+  ep 0 it 100/2904 loss 6.261 (hm 5.204 reg 0.528) lr 2.00e-04
+  ep 0 it 150/2904 loss 5.637 (hm 4.571 reg 0.533) lr 2.01e-04
+  ep 0 it 200/2904 loss 4.787 (hm 3.723 reg 0.532) lr 2.01e-04
+  ep 0 it 250/2904 loss 4.462 (hm 3.460 reg 0.501) lr 2.02e-04
+  ep 0 it 300/2904 loss 3.894 (hm 2.893 reg 0.501) lr 2.03e-04
+  ep 0 it 350/2904 loss 4.265 (hm 3.239 reg 0.513) lr 2.04e-04
+  ep 0 it 400/2904 loss 3.974 (hm 2.967 reg 0.503) lr 2.05e-04
+  ep 0 it 450/2904 loss 3.639 (hm 2.702 reg 0.469) lr 2.07e-04
+  ep 0 it 500/2904 loss 3.682 (hm 2.712 reg 0.485) lr 2.08e-04
+  ep 0 it 550/2904 loss 3.514 (hm 2.592 reg 0.461) lr 2.10e-04
+  ep 0 it 600/2904 loss 3.371 (hm 2.492 reg 0.440) lr 2.12e-04
+  ep 0 it 650/2904 loss 3.353 (hm 2.459 reg 0.447) lr 2.14e-04
+  ep 0 it 700/2904 loss 3.374 (hm 2.519 reg 0.427) lr 2.16e-04
+  ep 0 it 750/2904 loss 3.138 (hm 2.247 reg 0.445) lr 2.19e-04
+  ep 0 it 800/2904 loss 3.140 (hm 2.349 reg 0.396) lr 2.21e-04
+  ep 0 it 850/2904 loss 3.156 (hm 2.304 reg 0.426) lr 2.24e-04
+  ep 0 it 900/2904 loss 3.169 (hm 2.324 reg 0.423) lr 2.27e-04
+  ep 0 it 950/2904 loss 3.194 (hm 2.358 reg 0.418) lr 2.30e-04
+  ep 0 it 1000/2904 loss 3.073 (hm 2.277 reg 0.398) lr 2.33e-04
+  ep 0 it 1050/2904 loss 3.121 (hm 2.297 reg 0.412) lr 2.36e-04
+  ep 0 it 1100/2904 loss 3.148 (hm 2.344 reg 0.402) lr 2.40e-04
+  ep 0 it 1150/2904 loss 3.063 (hm 2.254 reg 0.404) lr 2.43e-04
+  ep 0 it 1200/2904 loss 2.907 (hm 2.158 reg 0.375) lr 2.47e-04
+  ep 0 it 1250/2904 loss 2.780 (hm 2.019 reg 0.381) lr 2.51e-04
+  ep 0 it 1300/2904 loss 2.934 (hm 2.142 reg 0.396) lr 2.55e-04
+  ep 0 it 1350/2904 loss 3.026 (hm 2.219 reg 0.403) lr 2.59e-04
+  ep 0 it 1400/2904 loss 2.892 (hm 2.133 reg 0.379) lr 2.64e-04
+  ep 0 it 1450/2904 loss 2.742 (hm 1.970 reg 0.386) lr 2.68e-04
+  ep 0 it 1500/2904 loss 2.985 (hm 2.201 reg 0.392) lr 2.73e-04
+  ep 0 it 1550/2904 loss 2.733 (hm 1.976 reg 0.379) lr 2.78e-04
+  ep 0 it 1600/2904 loss 2.895 (hm 2.129 reg 0.383) lr 2.83e-04
+  ep 0 it 1650/2904 loss 2.878 (hm 2.103 reg 0.388) lr 2.88e-04
+  ep 0 it 1700/2904 loss 2.740 (hm 1.983 reg 0.378) lr 2.94e-04
+  ep 0 it 1750/2904 loss 2.681 (hm 1.899 reg 0.391) lr 2.99e-04
+  ep 0 it 1800/2904 loss 2.705 (hm 1.956 reg 0.375) lr 3.05e-04
+  ep 0 it 1850/2904 loss 2.764 (hm 2.065 reg 0.349) lr 3.10e-04
+  ep 0 it 1900/2904 loss 2.646 (hm 1.931 reg 0.358) lr 3.16e-04
+  ep 0 it 1950/2904 loss 2.731 (hm 2.019 reg 0.356) lr 3.22e-04
+  ep 0 it 2000/2904 loss 2.782 (hm 2.084 reg 0.349) lr 3.29e-04
+  ep 0 it 2050/2904 loss 2.767 (hm 2.054 reg 0.357) lr 3.35e-04
+  ep 0 it 2100/2904 loss 2.770 (hm 1.988 reg 0.391) lr 3.41e-04
+  ep 0 it 2150/2904 loss 2.616 (hm 1.862 reg 0.377) lr 3.48e-04
+  ep 0 it 2200/2904 loss 2.754 (hm 2.035 reg 0.360) lr 3.55e-04
+  ep 0 it 2250/2904 loss 2.820 (hm 2.049 reg 0.386) lr 3.62e-04
+  ep 0 it 2300/2904 loss 2.504 (hm 1.810 reg 0.347) lr 3.69e-04
+  ep 0 it 2350/2904 loss 2.640 (hm 1.915 reg 0.363) lr 3.76e-04
+  ep 0 it 2400/2904 loss 2.536 (hm 1.791 reg 0.372) lr 3.83e-04
+  ep 0 it 2450/2904 loss 2.879 (hm 2.157 reg 0.361) lr 3.91e-04
+  ep 0 it 2500/2904 loss 2.632 (hm 1.933 reg 0.349) lr 3.98e-04
+  ep 0 it 2550/2904 loss 2.600 (hm 1.870 reg 0.365) lr 4.06e-04
+  ep 0 it 2600/2904 loss 2.633 (hm 1.932 reg 0.350) lr 4.14e-04
+  ep 0 it 2650/2904 loss 2.593 (hm 1.831 reg 0.381) lr 4.22e-04
+  ep 0 it 2700/2904 loss 2.852 (hm 2.121 reg 0.365) lr 4.30e-04
+  ep 0 it 2750/2904 loss 2.807 (hm 2.078 reg 0.365) lr 4.38e-04
+  ep 0 it 2800/2904 loss 2.750 (hm 2.017 reg 0.367) lr 4.46e-04
+  ep 0 it 2850/2904 loss 2.674 (hm 1.947 reg 0.364) lr 4.55e-04
+  ep 0 it 2900/2904 loss 2.675 (hm 1.971 reg 0.352) lr 4.63e-04
+epoch 0: loss 3.435  (413 s)
+  ep 1 it 0/2904 loss 2.481 (hm 1.777 reg 0.352) lr 4.64e-04
+  ep 1 it 50/2904 loss 2.589 (hm 1.889 reg 0.350) lr 4.72e-04
+  ep 1 it 100/2904 loss 3.051 (hm 2.246 reg 0.403) lr 4.81e-04
+  ep 1 it 150/2904 loss 2.956 (hm 2.241 reg 0.357) lr 4.90e-04
+  ep 1 it 200/2904 loss 2.682 (hm 1.970 reg 0.356) lr 4.99e-04
+  ep 1 it 250/2904 loss 2.536 (hm 1.816 reg 0.360) lr 5.08e-04
+  ep 1 it 300/2904 loss 2.650 (hm 1.930 reg 0.360) lr 5.18e-04
+  ep 1 it 350/2904 loss 2.828 (hm 2.055 reg 0.387) lr 5.27e-04
+  ep 1 it 400/2904 loss 2.851 (hm 2.093 reg 0.379) lr 5.36e-04
+  ep 1 it 450/2904 loss 2.541 (hm 1.822 reg 0.360) lr 5.46e-04
+  ep 1 it 500/2904 loss 2.685 (hm 1.962 reg 0.361) lr 5.55e-04
+  ep 1 it 550/2904 loss 2.419 (hm 1.717 reg 0.351) lr 5.65e-04
+  ep 1 it 600/2904 loss 2.571 (hm 1.872 reg 0.350) lr 5.75e-04
+  ep 1 it 650/2904 loss 2.428 (hm 1.737 reg 0.345) lr 5.85e-04
+  ep 1 it 700/2904 loss 2.374 (hm 1.728 reg 0.323) lr 5.95e-04
+  ep 1 it 750/2904 loss 2.330 (hm 1.704 reg 0.313) lr 6.05e-04
+  ep 1 it 800/2904 loss 2.291 (hm 1.592 reg 0.349) lr 6.15e-04
+  ep 1 it 850/2904 loss 2.457 (hm 1.783 reg 0.337) lr 6.26e-04
+  ep 1 it 900/2904 loss 2.587 (hm 1.879 reg 0.354) lr 6.36e-04
+  ep 1 it 950/2904 loss 2.513 (hm 1.795 reg 0.359) lr 6.46e-04
+  ep 1 it 1000/2904 loss 2.524 (hm 1.801 reg 0.361) lr 6.57e-04
+  ep 1 it 1050/2904 loss 2.734 (hm 2.038 reg 0.348) lr 6.68e-04
+  ep 1 it 1100/2904 loss 2.573 (hm 1.808 reg 0.382) lr 6.78e-04
+  ep 1 it 1150/2904 loss 2.791 (hm 2.081 reg 0.355) lr 6.89e-04
+  ep 1 it 1200/2904 loss 2.767 (hm 2.046 reg 0.360) lr 7.00e-04
+  ep 1 it 1250/2904 loss 2.407 (hm 1.672 reg 0.368) lr 7.11e-04
+  ep 1 it 1300/2904 loss 2.427 (hm 1.755 reg 0.336) lr 7.22e-04
+  ep 1 it 1350/2904 loss 2.447 (hm 1.726 reg 0.360) lr 7.33e-04
+  ep 1 it 1400/2904 loss 2.501 (hm 1.807 reg 0.347) lr 7.44e-04
+  ep 1 it 1450/2904 loss 2.457 (hm 1.763 reg 0.347) lr 7.55e-04
+  ep 1 it 1500/2904 loss 2.411 (hm 1.730 reg 0.341) lr 7.67e-04
+  ep 1 it 1550/2904 loss 2.436 (hm 1.736 reg 0.350) lr 7.78e-04
+  ep 1 it 1600/2904 loss 2.289 (hm 1.610 reg 0.340) lr 7.89e-04
+  ep 1 it 1650/2904 loss 2.355 (hm 1.738 reg 0.309) lr 8.01e-04
+  ep 1 it 1700/2904 loss 2.665 (hm 1.983 reg 0.341) lr 8.12e-04
+  ep 1 it 1750/2904 loss 2.566 (hm 1.872 reg 0.347) lr 8.24e-04
+  ep 1 it 1800/2904 loss 2.444 (hm 1.777 reg 0.334) lr 8.36e-04
+  ep 1 it 1850/2904 loss 2.456 (hm 1.801 reg 0.328) lr 8.47e-04
+  ep 1 it 1900/2904 loss 2.434 (hm 1.731 reg 0.351) lr 8.59e-04
+  ep 1 it 1950/2904 loss 2.439 (hm 1.728 reg 0.356) lr 8.71e-04
+  ep 1 it 2000/2904 loss 2.454 (hm 1.781 reg 0.336) lr 8.82e-04
+  ep 1 it 2050/2904 loss 2.474 (hm 1.727 reg 0.373) lr 8.94e-04
+  ep 1 it 2100/2904 loss 2.235 (hm 1.616 reg 0.310) lr 9.06e-04
+  ep 1 it 2150/2904 loss 2.489 (hm 1.777 reg 0.356) lr 9.18e-04
+  ep 1 it 2200/2904 loss 2.335 (hm 1.633 reg 0.351) lr 9.30e-04
+  ep 1 it 2250/2904 loss 2.402 (hm 1.755 reg 0.324) lr 9.42e-04
+  ep 1 it 2300/2904 loss 2.260 (hm 1.599 reg 0.331) lr 9.54e-04
+  ep 1 it 2350/2904 loss 2.529 (hm 1.813 reg 0.358) lr 9.66e-04
+  ep 1 it 2400/2904 loss 2.689 (hm 1.978 reg 0.356) lr 9.78e-04
+  ep 1 it 2450/2904 loss 2.358 (hm 1.700 reg 0.329) lr 9.90e-04
+  ep 1 it 2500/2904 loss 2.245 (hm 1.616 reg 0.315) lr 1.00e-03
+  ep 1 it 2550/2904 loss 2.257 (hm 1.612 reg 0.322) lr 1.01e-03
+  ep 1 it 2600/2904 loss 2.561 (hm 1.877 reg 0.342) lr 1.03e-03
+  ep 1 it 2650/2904 loss 2.316 (hm 1.632 reg 0.342) lr 1.04e-03
+  ep 1 it 2700/2904 loss 2.352 (hm 1.691 reg 0.331) lr 1.05e-03
+  ep 1 it 2750/2904 loss 2.603 (hm 1.914 reg 0.345) lr 1.06e-03
+  ep 1 it 2800/2904 loss 2.286 (hm 1.631 reg 0.327) lr 1.08e-03
+  ep 1 it 2850/2904 loss 2.334 (hm 1.651 reg 0.342) lr 1.09e-03
+  ep 1 it 2900/2904 loss 2.349 (hm 1.696 reg 0.326) lr 1.10e-03
+epoch 1: loss 2.484  (322 s)
+  car         AP 0.507   (0.5m:0.405  1m:0.501  2m:0.546  4m:0.576)   n_gt=17072
+  truck       AP 0.166   (0.5m:0.109  1m:0.160  2m:0.189  4m:0.206)   n_gt=2684
+  construction_vehicle AP 0.035   (0.5m:0.013  1m:0.028  2m:0.041  4m:0.058)   n_gt=683
+  bus         AP 0.346   (0.5m:0.245  1m:0.342  2m:0.394  4m:0.403)   n_gt=464
+  trailer     AP 0.021   (0.5m:0.012  1m:0.019  2m:0.023  4m:0.028)   n_gt=491
+  barrier     AP 0.252   (0.5m:0.110  1m:0.235  2m:0.305  4m:0.360)   n_gt=7849
+  motorcycle  AP 0.021   (0.5m:0.018  1m:0.020  2m:0.021  4m:0.025)   n_gt=504
+  bicycle     AP 0.035   (0.5m:0.029  1m:0.031  2m:0.036  4m:0.042)   n_gt=1104
+  pedestrian  AP 0.425   (0.5m:0.400  1m:0.408  2m:0.426  4m:0.467)   n_gt=13298
+  traffic_cone AP 0.322   (0.5m:0.274  1m:0.298  2m:0.329  4m:0.386)   n_gt=6260
+  mAP 0.213
+  ep 2 it 0/2904 loss 2.548 (hm 1.799 reg 0.374) lr 1.10e-03
+  ep 2 it 50/2904 loss 2.395 (hm 1.706 reg 0.345) lr 1.11e-03
+  ep 2 it 100/2904 loss 2.289 (hm 1.652 reg 0.318) lr 1.12e-03
+  ep 2 it 150/2904 loss 2.312 (hm 1.664 reg 0.324) lr 1.14e-03
+  ep 2 it 200/2904 loss 2.255 (hm 1.567 reg 0.344) lr 1.15e-03
+  ep 2 it 250/2904 loss 2.172 (hm 1.524 reg 0.324) lr 1.16e-03
+  ep 2 it 300/2904 loss 2.317 (hm 1.665 reg 0.326) lr 1.17e-03
+  ep 2 it 350/2904 loss 2.233 (hm 1.593 reg 0.320) lr 1.19e-03
+  ep 2 it 400/2904 loss 2.148 (hm 1.517 reg 0.315) lr 1.20e-03
+  ep 2 it 450/2904 loss 2.439 (hm 1.733 reg 0.353) lr 1.21e-03
+  ep 2 it 500/2904 loss 2.282 (hm 1.587 reg 0.347) lr 1.22e-03
+  ep 2 it 550/2904 loss 2.427 (hm 1.726 reg 0.351) lr 1.23e-03
+  ep 2 it 600/2904 loss 2.357 (hm 1.654 reg 0.352) lr 1.25e-03
+  ep 2 it 650/2904 loss 2.519 (hm 1.872 reg 0.324) lr 1.26e-03
+  ep 2 it 700/2904 loss 2.256 (hm 1.630 reg 0.313) lr 1.27e-03
+  ep 2 it 750/2904 loss 2.513 (hm 1.797 reg 0.358) lr 1.28e-03
+  ep 2 it 800/2904 loss 2.323 (hm 1.663 reg 0.330) lr 1.29e-03
+  ep 2 it 850/2904 loss 2.388 (hm 1.785 reg 0.301) lr 1.31e-03
+  ep 2 it 900/2904 loss 2.401 (hm 1.753 reg 0.324) lr 1.32e-03
+  ep 2 it 950/2904 loss 2.407 (hm 1.758 reg 0.324) lr 1.33e-03
+  ep 2 it 1000/2904 loss 2.290 (hm 1.625 reg 0.333) lr 1.34e-03
+  ep 2 it 1050/2904 loss 1.963 (hm 1.375 reg 0.294) lr 1.35e-03
+  ep 2 it 1100/2904 loss 2.094 (hm 1.488 reg 0.303) lr 1.36e-03
+  ep 2 it 1150/2904 loss 2.175 (hm 1.561 reg 0.307) lr 1.38e-03
+  ep 2 it 1200/2904 loss 2.121 (hm 1.509 reg 0.306) lr 1.39e-03
+  ep 2 it 1250/2904 loss 2.417 (hm 1.747 reg 0.335) lr 1.40e-03
+  ep 2 it 1300/2904 loss 2.127 (hm 1.474 reg 0.327) lr 1.41e-03
+  ep 2 it 1350/2904 loss 2.255 (hm 1.607 reg 0.324) lr 1.42e-03
+  ep 2 it 1400/2904 loss 2.202 (hm 1.576 reg 0.313) lr 1.43e-03
+  ep 2 it 1450/2904 loss 2.429 (hm 1.753 reg 0.338) lr 1.44e-03
+  ep 2 it 1500/2904 loss 2.310 (hm 1.655 reg 0.327) lr 1.46e-03
+  ep 2 it 1550/2904 loss 2.457 (hm 1.784 reg 0.336) lr 1.47e-03
+  ep 2 it 1600/2904 loss 2.346 (hm 1.614 reg 0.366) lr 1.48e-03
+  ep 2 it 1650/2904 loss 2.346 (hm 1.636 reg 0.355) lr 1.49e-03
+  ep 2 it 1700/2904 loss 2.265 (hm 1.616 reg 0.325) lr 1.50e-03
+  ep 2 it 1750/2904 loss 2.381 (hm 1.735 reg 0.323) lr 1.51e-03
+  ep 2 it 1800/2904 loss 2.199 (hm 1.573 reg 0.313) lr 1.52e-03
+  ep 2 it 1850/2904 loss 2.320 (hm 1.650 reg 0.335) lr 1.53e-03
+  ep 2 it 1900/2904 loss 2.107 (hm 1.479 reg 0.314) lr 1.54e-03
+  ep 2 it 1950/2904 loss 2.396 (hm 1.724 reg 0.336) lr 1.55e-03
+  ep 2 it 2000/2904 loss 2.272 (hm 1.601 reg 0.335) lr 1.56e-03
+  ep 2 it 2050/2904 loss 2.277 (hm 1.591 reg 0.343) lr 1.57e-03
+  ep 2 it 2100/2904 loss 2.320 (hm 1.668 reg 0.326) lr 1.58e-03
+  ep 2 it 2150/2904 loss 2.207 (hm 1.543 reg 0.332) lr 1.59e-03
+  ep 2 it 2200/2904 loss 2.169 (hm 1.523 reg 0.323) lr 1.60e-03
+  ep 2 it 2250/2904 loss 2.558 (hm 1.885 reg 0.337) lr 1.61e-03
+  ep 2 it 2300/2904 loss 2.387 (hm 1.742 reg 0.322) lr 1.62e-03
+  ep 2 it 2350/2904 loss 2.297 (hm 1.664 reg 0.316) lr 1.63e-03
+  ep 2 it 2400/2904 loss 2.169 (hm 1.572 reg 0.298) lr 1.64e-03
+  ep 2 it 2450/2904 loss 2.331 (hm 1.665 reg 0.333) lr 1.65e-03
+  ep 2 it 2500/2904 loss 2.042 (hm 1.461 reg 0.291) lr 1.66e-03
+  ep 2 it 2550/2904 loss 2.212 (hm 1.573 reg 0.319) lr 1.67e-03
+  ep 2 it 2600/2904 loss 2.007 (hm 1.400 reg 0.304) lr 1.68e-03
+  ep 2 it 2650/2904 loss 2.186 (hm 1.568 reg 0.309) lr 1.69e-03
+  ep 2 it 2700/2904 loss 2.620 (hm 1.926 reg 0.347) lr 1.70e-03
+  ep 2 it 2750/2904 loss 2.147 (hm 1.525 reg 0.311) lr 1.71e-03
+  ep 2 it 2800/2904 loss 2.030 (hm 1.390 reg 0.320) lr 1.72e-03
+  ep 2 it 2850/2904 loss 1.976 (hm 1.347 reg 0.315) lr 1.73e-03
+  ep 2 it 2900/2904 loss 2.316 (hm 1.648 reg 0.334) lr 1.74e-03
+epoch 2: loss 2.295  (325 s)
+  ep 3 it 0/2904 loss 2.184 (hm 1.569 reg 0.307) lr 1.74e-03
+  ep 3 it 50/2904 loss 2.216 (hm 1.607 reg 0.304) lr 1.75e-03
+  ep 3 it 100/2904 loss 2.330 (hm 1.632 reg 0.349) lr 1.75e-03
+  ep 3 it 150/2904 loss 2.117 (hm 1.522 reg 0.297) lr 1.76e-03
+  ep 3 it 200/2904 loss 2.185 (hm 1.540 reg 0.323) lr 1.77e-03
+  ep 3 it 250/2904 loss 2.208 (hm 1.597 reg 0.306) lr 1.78e-03
+  ep 3 it 300/2904 loss 2.096 (hm 1.467 reg 0.315) lr 1.79e-03
+  ep 3 it 350/2904 loss 2.199 (hm 1.563 reg 0.318) lr 1.79e-03
+  ep 3 it 400/2904 loss 1.974 (hm 1.396 reg 0.289) lr 1.80e-03
+  ep 3 it 450/2904 loss 2.195 (hm 1.553 reg 0.321) lr 1.81e-03
+  ep 3 it 500/2904 loss 2.107 (hm 1.462 reg 0.322) lr 1.82e-03
+  ep 3 it 550/2904 loss 2.019 (hm 1.423 reg 0.298) lr 1.82e-03
+  ep 3 it 600/2904 loss 2.113 (hm 1.529 reg 0.292) lr 1.83e-03
+  ep 3 it 650/2904 loss 2.059 (hm 1.443 reg 0.308) lr 1.84e-03
+  ep 3 it 700/2904 loss 2.160 (hm 1.518 reg 0.321) lr 1.85e-03
+  ep 3 it 750/2904 loss 2.395 (hm 1.742 reg 0.327) lr 1.85e-03
+  ep 3 it 800/2904 loss 2.031 (hm 1.398 reg 0.317) lr 1.86e-03
+  ep 3 it 850/2904 loss 2.109 (hm 1.465 reg 0.322) lr 1.86e-03
+  ep 3 it 900/2904 loss 2.161 (hm 1.546 reg 0.308) lr 1.87e-03
+  ep 3 it 950/2904 loss 2.157 (hm 1.517 reg 0.320) lr 1.88e-03
+  ep 3 it 1000/2904 loss 1.843 (hm 1.273 reg 0.285) lr 1.88e-03
+  ep 3 it 1050/2904 loss 2.215 (hm 1.612 reg 0.301) lr 1.89e-03
+  ep 3 it 1100/2904 loss 2.281 (hm 1.635 reg 0.323) lr 1.90e-03
+  ep 3 it 1150/2904 loss 2.078 (hm 1.487 reg 0.295) lr 1.90e-03
+  ep 3 it 1200/2904 loss 2.029 (hm 1.422 reg 0.304) lr 1.91e-03
+  ep 3 it 1250/2904 loss 2.246 (hm 1.608 reg 0.319) lr 1.91e-03
+  ep 3 it 1300/2904 loss 2.270 (hm 1.648 reg 0.311) lr 1.92e-03
+  ep 3 it 1350/2904 loss 2.196 (hm 1.599 reg 0.299) lr 1.92e-03
+  ep 3 it 1400/2904 loss 1.970 (hm 1.396 reg 0.287) lr 1.93e-03
+  ep 3 it 1450/2904 loss 2.121 (hm 1.469 reg 0.326) lr 1.93e-03
+  ep 3 it 1500/2904 loss 2.046 (hm 1.407 reg 0.320) lr 1.94e-03
+  ep 3 it 1550/2904 loss 2.038 (hm 1.446 reg 0.296) lr 1.94e-03
+  ep 3 it 1600/2904 loss 2.121 (hm 1.526 reg 0.297) lr 1.94e-03
+  ep 3 it 1650/2904 loss 2.388 (hm 1.728 reg 0.330) lr 1.95e-03
+  ep 3 it 1700/2904 loss 1.907 (hm 1.324 reg 0.292) lr 1.95e-03
+  ep 3 it 1750/2904 loss 2.123 (hm 1.541 reg 0.291) lr 1.96e-03
+  ep 3 it 1800/2904 loss 1.973 (hm 1.405 reg 0.284) lr 1.96e-03
+  ep 3 it 1850/2904 loss 2.090 (hm 1.459 reg 0.316) lr 1.96e-03
+  ep 3 it 1900/2904 loss 1.840 (hm 1.227 reg 0.307) lr 1.97e-03
+  ep 3 it 1950/2904 loss 2.048 (hm 1.437 reg 0.306) lr 1.97e-03
+  ep 3 it 2000/2904 loss 2.035 (hm 1.446 reg 0.294) lr 1.97e-03
+  ep 3 it 2050/2904 loss 1.934 (hm 1.369 reg 0.283) lr 1.98e-03
+  ep 3 it 2100/2904 loss 2.202 (hm 1.550 reg 0.326) lr 1.98e-03
+  ep 3 it 2150/2904 loss 2.152 (hm 1.546 reg 0.303) lr 1.98e-03
+  ep 3 it 2200/2904 loss 1.995 (hm 1.370 reg 0.312) lr 1.98e-03
+  ep 3 it 2250/2904 loss 2.186 (hm 1.557 reg 0.314) lr 1.99e-03
+  ep 3 it 2300/2904 loss 2.070 (hm 1.445 reg 0.312) lr 1.99e-03
+  ep 3 it 2350/2904 loss 2.242 (hm 1.643 reg 0.300) lr 1.99e-03
+  ep 3 it 2400/2904 loss 2.260 (hm 1.645 reg 0.307) lr 1.99e-03
+  ep 3 it 2450/2904 loss 2.149 (hm 1.512 reg 0.319) lr 1.99e-03
+  ep 3 it 2500/2904 loss 1.952 (hm 1.372 reg 0.290) lr 1.99e-03
+  ep 3 it 2550/2904 loss 2.257 (hm 1.592 reg 0.332) lr 2.00e-03
+  ep 3 it 2600/2904 loss 2.198 (hm 1.600 reg 0.299) lr 2.00e-03
+  ep 3 it 2650/2904 loss 2.138 (hm 1.532 reg 0.303) lr 2.00e-03
+  ep 3 it 2700/2904 loss 2.059 (hm 1.481 reg 0.289) lr 2.00e-03
+  ep 3 it 2750/2904 loss 2.408 (hm 1.791 reg 0.309) lr 2.00e-03
+  ep 3 it 2800/2904 loss 1.908 (hm 1.335 reg 0.286) lr 2.00e-03
+  ep 3 it 2850/2904 loss 2.229 (hm 1.605 reg 0.312) lr 2.00e-03
+  ep 3 it 2900/2904 loss 2.013 (hm 1.432 reg 0.291) lr 2.00e-03
+epoch 3: loss 2.133  (337 s)
+  car         AP 0.540   (0.5m:0.457  1m:0.536  2m:0.574  4m:0.595)   n_gt=17072
+  truck       AP 0.246   (0.5m:0.182  1m:0.245  2m:0.270  4m:0.289)   n_gt=2684
+  construction_vehicle AP 0.038   (0.5m:0.005  1m:0.025  2m:0.050  4m:0.071)   n_gt=683
+  bus         AP 0.350   (0.5m:0.243  1m:0.326  2m:0.402  4m:0.429)   n_gt=464
+  trailer     AP 0.037   (0.5m:0.025  1m:0.037  2m:0.042  4m:0.044)   n_gt=491
+  barrier     AP 0.339   (0.5m:0.162  1m:0.332  2m:0.403  4m:0.458)   n_gt=7849
+  motorcycle  AP 0.053   (0.5m:0.047  1m:0.052  2m:0.054  4m:0.058)   n_gt=504
+  bicycle     AP 0.056   (0.5m:0.048  1m:0.052  2m:0.059  4m:0.067)   n_gt=1104
+  pedestrian  AP 0.504   (0.5m:0.476  1m:0.488  2m:0.508  4m:0.546)   n_gt=13298
+  traffic_cone AP 0.427   (0.5m:0.376  1m:0.406  2m:0.439  4m:0.489)   n_gt=6260
+  mAP 0.259
+  ep 4 it 0/2904 loss 2.112 (hm 1.503 reg 0.305) lr 2.00e-03
+  ep 4 it 50/2904 loss 2.019 (hm 1.450 reg 0.285) lr 2.00e-03
+  ep 4 it 100/2904 loss 2.132 (hm 1.516 reg 0.308) lr 2.00e-03
+  ep 4 it 150/2904 loss 2.169 (hm 1.576 reg 0.297) lr 2.00e-03
+  ep 4 it 200/2904 loss 1.827 (hm 1.254 reg 0.286) lr 2.00e-03
+  ep 4 it 250/2904 loss 1.974 (hm 1.422 reg 0.276) lr 2.00e-03
+  ep 4 it 300/2904 loss 2.112 (hm 1.525 reg 0.293) lr 2.00e-03
+  ep 4 it 350/2904 loss 1.910 (hm 1.318 reg 0.296) lr 2.00e-03
+  ep 4 it 400/2904 loss 1.774 (hm 1.193 reg 0.291) lr 2.00e-03
+  ep 4 it 450/2904 loss 2.092 (hm 1.509 reg 0.292) lr 2.00e-03
+  ep 4 it 500/2904 loss 1.762 (hm 1.234 reg 0.264) lr 2.00e-03
+  ep 4 it 550/2904 loss 1.969 (hm 1.413 reg 0.278) lr 2.00e-03
+  ep 4 it 600/2904 loss 2.317 (hm 1.661 reg 0.328) lr 1.99e-03
+  ep 4 it 650/2904 loss 1.930 (hm 1.356 reg 0.287) lr 1.99e-03
+  ep 4 it 700/2904 loss 1.990 (hm 1.406 reg 0.292) lr 1.99e-03
+  ep 4 it 750/2904 loss 1.814 (hm 1.255 reg 0.280) lr 1.99e-03
+  ep 4 it 800/2904 loss 2.071 (hm 1.483 reg 0.294) lr 1.99e-03
+  ep 4 it 850/2904 loss 1.734 (hm 1.176 reg 0.279) lr 1.99e-03
+  ep 4 it 900/2904 loss 2.335 (hm 1.718 reg 0.309) lr 1.99e-03
+  ep 4 it 950/2904 loss 2.056 (hm 1.451 reg 0.302) lr 1.99e-03
+  ep 4 it 1000/2904 loss 2.211 (hm 1.579 reg 0.316) lr 1.98e-03
+  ep 4 it 1050/2904 loss 2.059 (hm 1.491 reg 0.284) lr 1.98e-03
+  ep 4 it 1100/2904 loss 2.275 (hm 1.666 reg 0.305) lr 1.98e-03
+  ep 4 it 1150/2904 loss 1.955 (hm 1.388 reg 0.284) lr 1.98e-03
+  ep 4 it 1200/2904 loss 1.804 (hm 1.258 reg 0.273) lr 1.98e-03
+  ep 4 it 1250/2904 loss 2.098 (hm 1.461 reg 0.319) lr 1.97e-03
+  ep 4 it 1300/2904 loss 1.936 (hm 1.366 reg 0.285) lr 1.97e-03
+  ep 4 it 1350/2904 loss 2.155 (hm 1.562 reg 0.297) lr 1.97e-03
+  ep 4 it 1400/2904 loss 2.039 (hm 1.426 reg 0.306) lr 1.97e-03
+  ep 4 it 1450/2904 loss 2.026 (hm 1.478 reg 0.274) lr 1.97e-03
+  ep 4 it 1500/2904 loss 2.100 (hm 1.499 reg 0.300) lr 1.96e-03
+  ep 4 it 1550/2904 loss 2.177 (hm 1.616 reg 0.281) lr 1.96e-03
+  ep 4 it 1600/2904 loss 2.051 (hm 1.459 reg 0.296) lr 1.96e-03
+  ep 4 it 1650/2904 loss 1.905 (hm 1.293 reg 0.306) lr 1.96e-03
+  ep 4 it 1700/2904 loss 1.886 (hm 1.289 reg 0.298) lr 1.95e-03
+  ep 4 it 1750/2904 loss 1.923 (hm 1.332 reg 0.295) lr 1.95e-03
+  ep 4 it 1800/2904 loss 1.713 (hm 1.181 reg 0.266) lr 1.95e-03
+  ep 4 it 1850/2904 loss 2.177 (hm 1.575 reg 0.301) lr 1.94e-03
+  ep 4 it 1900/2904 loss 2.002 (hm 1.430 reg 0.286) lr 1.94e-03
+  ep 4 it 1950/2904 loss 1.938 (hm 1.366 reg 0.286) lr 1.94e-03
+  ep 4 it 2000/2904 loss 1.818 (hm 1.266 reg 0.276) lr 1.94e-03
+  ep 4 it 2050/2904 loss 2.038 (hm 1.453 reg 0.292) lr 1.93e-03
+  ep 4 it 2100/2904 loss 1.803 (hm 1.234 reg 0.285) lr 1.93e-03
+  ep 4 it 2150/2904 loss 2.284 (hm 1.625 reg 0.329) lr 1.93e-03
+  ep 4 it 2200/2904 loss 2.221 (hm 1.603 reg 0.309) lr 1.92e-03
+  ep 4 it 2250/2904 loss 2.165 (hm 1.527 reg 0.319) lr 1.92e-03
+  ep 4 it 2300/2904 loss 1.879 (hm 1.360 reg 0.260) lr 1.92e-03
+  ep 4 it 2350/2904 loss 1.758 (hm 1.182 reg 0.288) lr 1.91e-03
+  ep 4 it 2400/2904 loss 2.144 (hm 1.577 reg 0.284) lr 1.91e-03
+  ep 4 it 2450/2904 loss 1.694 (hm 1.163 reg 0.266) lr 1.90e-03
+  ep 4 it 2500/2904 loss 1.755 (hm 1.226 reg 0.264) lr 1.90e-03
+  ep 4 it 2550/2904 loss 2.119 (hm 1.536 reg 0.291) lr 1.90e-03
+  ep 4 it 2600/2904 loss 2.024 (hm 1.367 reg 0.328) lr 1.89e-03
+  ep 4 it 2650/2904 loss 2.038 (hm 1.484 reg 0.277) lr 1.89e-03
+  ep 4 it 2700/2904 loss 1.830 (hm 1.260 reg 0.285) lr 1.88e-03
+  ep 4 it 2750/2904 loss 1.991 (hm 1.418 reg 0.286) lr 1.88e-03
+  ep 4 it 2800/2904 loss 1.950 (hm 1.404 reg 0.273) lr 1.88e-03
+  ep 4 it 2850/2904 loss 2.165 (hm 1.559 reg 0.303) lr 1.87e-03
+  ep 4 it 2900/2904 loss 1.867 (hm 1.272 reg 0.298) lr 1.87e-03
+epoch 4: loss 1.999  (317 s)
+  ep 5 it 0/2904 loss 2.062 (hm 1.488 reg 0.287) lr 1.87e-03
+  ep 5 it 50/2904 loss 2.004 (hm 1.469 reg 0.268) lr 1.86e-03
+  ep 5 it 100/2904 loss 1.917 (hm 1.332 reg 0.292) lr 1.86e-03
+  ep 5 it 150/2904 loss 1.793 (hm 1.233 reg 0.280) lr 1.85e-03
+  ep 5 it 200/2904 loss 2.172 (hm 1.557 reg 0.308) lr 1.85e-03
+  ep 5 it 250/2904 loss 1.954 (hm 1.381 reg 0.286) lr 1.84e-03
+  ep 5 it 300/2904 loss 1.700 (hm 1.182 reg 0.259) lr 1.84e-03
+  ep 5 it 350/2904 loss 1.953 (hm 1.415 reg 0.269) lr 1.83e-03
+  ep 5 it 400/2904 loss 2.028 (hm 1.463 reg 0.282) lr 1.83e-03
+  ep 5 it 450/2904 loss 1.733 (hm 1.204 reg 0.265) lr 1.82e-03
+  ep 5 it 500/2904 loss 2.081 (hm 1.458 reg 0.311) lr 1.82e-03
+  ep 5 it 550/2904 loss 1.734 (hm 1.185 reg 0.275) lr 1.81e-03
+  ep 5 it 600/2904 loss 1.984 (hm 1.400 reg 0.292) lr 1.81e-03
+  ep 5 it 650/2904 loss 1.962 (hm 1.392 reg 0.285) lr 1.80e-03
+  ep 5 it 700/2904 loss 1.930 (hm 1.361 reg 0.284) lr 1.80e-03
+  ep 5 it 750/2904 loss 1.863 (hm 1.302 reg 0.281) lr 1.79e-03
+  ep 5 it 800/2904 loss 1.719 (hm 1.163 reg 0.278) lr 1.79e-03
+  ep 5 it 850/2904 loss 1.977 (hm 1.389 reg 0.294) lr 1.78e-03
+  ep 5 it 900/2904 loss 1.912 (hm 1.316 reg 0.298) lr 1.77e-03
+  ep 5 it 950/2904 loss 2.138 (hm 1.513 reg 0.313) lr 1.77e-03
+  ep 5 it 1000/2904 loss 2.164 (hm 1.555 reg 0.304) lr 1.76e-03
+  ep 5 it 1050/2904 loss 1.884 (hm 1.305 reg 0.289) lr 1.76e-03
+  ep 5 it 1100/2904 loss 1.845 (hm 1.293 reg 0.276) lr 1.75e-03
+  ep 5 it 1150/2904 loss 1.928 (hm 1.361 reg 0.284) lr 1.74e-03
+  ep 5 it 1200/2904 loss 1.775 (hm 1.237 reg 0.269) lr 1.74e-03
+  ep 5 it 1250/2904 loss 1.962 (hm 1.398 reg 0.282) lr 1.73e-03
+  ep 5 it 1300/2904 loss 1.965 (hm 1.390 reg 0.287) lr 1.73e-03
+  ep 5 it 1350/2904 loss 1.736 (hm 1.210 reg 0.263) lr 1.72e-03
+  ep 5 it 1400/2904 loss 1.837 (hm 1.291 reg 0.273) lr 1.71e-03
+  ep 5 it 1450/2904 loss 2.009 (hm 1.393 reg 0.308) lr 1.71e-03
+  ep 5 it 1500/2904 loss 1.952 (hm 1.378 reg 0.287) lr 1.70e-03
+  ep 5 it 1550/2904 loss 1.912 (hm 1.341 reg 0.286) lr 1.69e-03
+  ep 5 it 1600/2904 loss 1.719 (hm 1.199 reg 0.260) lr 1.69e-03
+  ep 5 it 1650/2904 loss 1.873 (hm 1.316 reg 0.279) lr 1.68e-03
+  ep 5 it 1700/2904 loss 1.832 (hm 1.295 reg 0.269) lr 1.67e-03
+  ep 5 it 1750/2904 loss 1.588 (hm 1.077 reg 0.256) lr 1.67e-03
+  ep 5 it 1800/2904 loss 1.833 (hm 1.320 reg 0.257) lr 1.66e-03
+  ep 5 it 1850/2904 loss 2.285 (hm 1.638 reg 0.323) lr 1.65e-03
+  ep 5 it 1900/2904 loss 1.857 (hm 1.299 reg 0.279) lr 1.65e-03
+  ep 5 it 1950/2904 loss 1.822 (hm 1.264 reg 0.279) lr 1.64e-03
+  ep 5 it 2000/2904 loss 1.879 (hm 1.300 reg 0.289) lr 1.63e-03
+  ep 5 it 2050/2904 loss 1.669 (hm 1.088 reg 0.290) lr 1.63e-03
+  ep 5 it 2100/2904 loss 1.887 (hm 1.347 reg 0.270) lr 1.62e-03
+  ep 5 it 2150/2904 loss 1.656 (hm 1.142 reg 0.257) lr 1.61e-03
+  ep 5 it 2200/2904 loss 2.087 (hm 1.510 reg 0.288) lr 1.61e-03
+  ep 5 it 2250/2904 loss 1.854 (hm 1.297 reg 0.278) lr 1.60e-03
+  ep 5 it 2300/2904 loss 1.916 (hm 1.356 reg 0.280) lr 1.59e-03
+  ep 5 it 2350/2904 loss 1.964 (hm 1.416 reg 0.274) lr 1.58e-03
+  ep 5 it 2400/2904 loss 1.729 (hm 1.154 reg 0.287) lr 1.58e-03
+  ep 5 it 2450/2904 loss 1.827 (hm 1.245 reg 0.291) lr 1.57e-03
+  ep 5 it 2500/2904 loss 2.075 (hm 1.519 reg 0.278) lr 1.56e-03
+  ep 5 it 2550/2904 loss 1.855 (hm 1.325 reg 0.265) lr 1.55e-03
+  ep 5 it 2600/2904 loss 1.797 (hm 1.231 reg 0.283) lr 1.55e-03
+  ep 5 it 2650/2904 loss 1.561 (hm 1.038 reg 0.261) lr 1.54e-03
+  ep 5 it 2700/2904 loss 1.689 (hm 1.127 reg 0.281) lr 1.53e-03
+  ep 5 it 2750/2904 loss 1.818 (hm 1.295 reg 0.262) lr 1.52e-03
+  ep 5 it 2800/2904 loss 1.957 (hm 1.373 reg 0.292) lr 1.52e-03
+  ep 5 it 2850/2904 loss 1.863 (hm 1.335 reg 0.264) lr 1.51e-03
+  ep 5 it 2900/2904 loss 1.808 (hm 1.284 reg 0.262) lr 1.50e-03
+epoch 5: loss 1.893  (320 s)
+  car         AP 0.611   (0.5m:0.513  1m:0.604  2m:0.649  4m:0.678)   n_gt=17072
+  truck       AP 0.274   (0.5m:0.202  1m:0.271  2m:0.302  4m:0.323)   n_gt=2684
+  construction_vehicle AP 0.087   (0.5m:0.006  1m:0.065  2m:0.124  4m:0.154)   n_gt=683
+  bus         AP 0.483   (0.5m:0.332  1m:0.485  2m:0.541  4m:0.573)   n_gt=464
+  trailer     AP 0.072   (0.5m:0.042  1m:0.074  2m:0.083  4m:0.092)   n_gt=491
+  barrier     AP 0.402   (0.5m:0.213  1m:0.401  2m:0.473  4m:0.521)   n_gt=7849
+  motorcycle  AP 0.083   (0.5m:0.076  1m:0.082  2m:0.085  4m:0.089)   n_gt=504
+  bicycle     AP 0.077   (0.5m:0.069  1m:0.075  2m:0.079  4m:0.086)   n_gt=1104
+  pedestrian  AP 0.581   (0.5m:0.552  1m:0.566  2m:0.586  4m:0.621)   n_gt=13298
+  traffic_cone AP 0.498   (0.5m:0.437  1m:0.472  2m:0.515  4m:0.568)   n_gt=6260
+  mAP 0.317
+epoch 6: GT-sampling off for the last 4 epochs
+  ep 6 it 0/2904 loss 1.846 (hm 1.262 reg 0.292) lr 1.50e-03
+  ep 6 it 50/2904 loss 2.024 (hm 1.448 reg 0.288) lr 1.49e-03
+  ep 6 it 100/2904 loss 1.967 (hm 1.400 reg 0.283) lr 1.48e-03
+  ep 6 it 150/2904 loss 2.298 (hm 1.731 reg 0.283) lr 1.48e-03
+  ep 6 it 200/2904 loss 1.955 (hm 1.411 reg 0.272) lr 1.47e-03
+  ep 6 it 250/2904 loss 1.835 (hm 1.318 reg 0.258) lr 1.46e-03
+  ep 6 it 300/2904 loss 1.551 (hm 1.008 reg 0.272) lr 1.45e-03
+  ep 6 it 350/2904 loss 1.929 (hm 1.400 reg 0.265) lr 1.44e-03
+  ep 6 it 400/2904 loss 1.879 (hm 1.374 reg 0.253) lr 1.44e-03
+  ep 6 it 450/2904 loss 1.727 (hm 1.249 reg 0.239) lr 1.43e-03
+  ep 6 it 500/2904 loss 1.834 (hm 1.279 reg 0.277) lr 1.42e-03
+  ep 6 it 550/2904 loss 2.289 (hm 1.686 reg 0.301) lr 1.41e-03
+  ep 6 it 600/2904 loss 2.227 (hm 1.648 reg 0.289) lr 1.40e-03
+  ep 6 it 650/2904 loss 2.083 (hm 1.522 reg 0.281) lr 1.40e-03
+  ep 6 it 700/2904 loss 1.642 (hm 1.120 reg 0.261) lr 1.39e-03
+  ep 6 it 750/2904 loss 1.803 (hm 1.248 reg 0.278) lr 1.38e-03
+  ep 6 it 800/2904 loss 2.501 (hm 1.860 reg 0.320) lr 1.37e-03
+  ep 6 it 850/2904 loss 1.756 (hm 1.219 reg 0.269) lr 1.36e-03
+  ep 6 it 900/2904 loss 1.979 (hm 1.493 reg 0.243) lr 1.35e-03
+  ep 6 it 950/2904 loss 2.088 (hm 1.510 reg 0.289) lr 1.35e-03
+  ep 6 it 1000/2904 loss 1.961 (hm 1.449 reg 0.256) lr 1.34e-03
+  ep 6 it 1050/2904 loss 2.405 (hm 1.854 reg 0.275) lr 1.33e-03
+  ep 6 it 1100/2904 loss 1.612 (hm 1.086 reg 0.263) lr 1.32e-03
+  ep 6 it 1150/2904 loss 2.236 (hm 1.642 reg 0.297) lr 1.31e-03
+  ep 6 it 1200/2904 loss 1.511 (hm 1.026 reg 0.242) lr 1.30e-03
+  ep 6 it 1250/2904 loss 2.098 (hm 1.494 reg 0.302) lr 1.29e-03
+  ep 6 it 1300/2904 loss 1.797 (hm 1.228 reg 0.284) lr 1.29e-03
+  ep 6 it 1350/2904 loss 2.050 (hm 1.438 reg 0.306) lr 1.28e-03
+  ep 6 it 1400/2904 loss 2.380 (hm 1.773 reg 0.303) lr 1.27e-03
+  ep 6 it 1450/2904 loss 1.652 (hm 1.082 reg 0.285) lr 1.26e-03
+  ep 6 it 1500/2904 loss 1.730 (hm 1.264 reg 0.233) lr 1.25e-03
+  ep 6 it 1550/2904 loss 1.975 (hm 1.460 reg 0.257) lr 1.24e-03
+  ep 6 it 1600/2904 loss 2.019 (hm 1.470 reg 0.274) lr 1.23e-03
+  ep 6 it 1650/2904 loss 2.195 (hm 1.639 reg 0.278) lr 1.22e-03
+  ep 6 it 1700/2904 loss 1.655 (hm 1.106 reg 0.274) lr 1.22e-03
+  ep 6 it 1750/2904 loss 1.718 (hm 1.246 reg 0.236) lr 1.21e-03
+  ep 6 it 1800/2904 loss 1.826 (hm 1.326 reg 0.250) lr 1.20e-03
+  ep 6 it 1850/2904 loss 1.747 (hm 1.249 reg 0.249) lr 1.19e-03
+  ep 6 it 1900/2904 loss 1.671 (hm 1.163 reg 0.254) lr 1.18e-03
+  ep 6 it 1950/2904 loss 1.774 (hm 1.252 reg 0.261) lr 1.17e-03
+  ep 6 it 2000/2904 loss 1.956 (hm 1.441 reg 0.257) lr 1.16e-03
+  ep 6 it 2050/2904 loss 2.021 (hm 1.483 reg 0.269) lr 1.15e-03
+  ep 6 it 2100/2904 loss 2.217 (hm 1.705 reg 0.256) lr 1.14e-03
+  ep 6 it 2150/2904 loss 1.470 (hm 0.986 reg 0.242) lr 1.14e-03
+  ep 6 it 2200/2904 loss 1.958 (hm 1.429 reg 0.265) lr 1.13e-03
+  ep 6 it 2250/2904 loss 2.252 (hm 1.724 reg 0.264) lr 1.12e-03
+  ep 6 it 2300/2904 loss 1.771 (hm 1.206 reg 0.282) lr 1.11e-03
+  ep 6 it 2350/2904 loss 1.819 (hm 1.336 reg 0.241) lr 1.10e-03
+  ep 6 it 2400/2904 loss 1.509 (hm 0.999 reg 0.255) lr 1.09e-03
+  ep 6 it 2450/2904 loss 2.114 (hm 1.588 reg 0.263) lr 1.08e-03
+  ep 6 it 2500/2904 loss 1.558 (hm 1.073 reg 0.242) lr 1.07e-03
+  ep 6 it 2550/2904 loss 1.781 (hm 1.236 reg 0.273) lr 1.06e-03
+  ep 6 it 2600/2904 loss 1.860 (hm 1.306 reg 0.277) lr 1.06e-03
+  ep 6 it 2650/2904 loss 1.532 (hm 0.982 reg 0.275) lr 1.05e-03
+  ep 6 it 2700/2904 loss 1.780 (hm 1.321 reg 0.229) lr 1.04e-03
+  ep 6 it 2750/2904 loss 1.611 (hm 1.191 reg 0.210) lr 1.03e-03
+  ep 6 it 2800/2904 loss 1.915 (hm 1.373 reg 0.271) lr 1.02e-03
+  ep 6 it 2850/2904 loss 2.201 (hm 1.645 reg 0.278) lr 1.01e-03
+  ep 6 it 2900/2904 loss 1.818 (hm 1.246 reg 0.286) lr 1.00e-03
+epoch 6: loss 1.900  (337 s)
+  ep 7 it 0/2904 loss 2.119 (hm 1.519 reg 0.300) lr 1.00e-03
+  ep 7 it 50/2904 loss 1.435 (hm 0.941 reg 0.247) lr 9.92e-04
+  ep 7 it 100/2904 loss 1.932 (hm 1.391 reg 0.271) lr 9.83e-04
+  ep 7 it 150/2904 loss 1.761 (hm 1.226 reg 0.267) lr 9.74e-04
+  ep 7 it 200/2904 loss 1.760 (hm 1.267 reg 0.247) lr 9.65e-04
+  ep 7 it 250/2904 loss 1.626 (hm 1.192 reg 0.217) lr 9.56e-04
+  ep 7 it 300/2904 loss 1.998 (hm 1.409 reg 0.294) lr 9.47e-04
+  ep 7 it 350/2904 loss 1.683 (hm 1.169 reg 0.257) lr 9.38e-04
+  ep 7 it 400/2904 loss 2.307 (hm 1.757 reg 0.275) lr 9.29e-04
+  ep 7 it 450/2904 loss 2.383 (hm 1.807 reg 0.288) lr 9.20e-04
+  ep 7 it 500/2904 loss 1.505 (hm 1.032 reg 0.237) lr 9.11e-04
+  ep 7 it 550/2904 loss 2.134 (hm 1.570 reg 0.282) lr 9.02e-04
+  ep 7 it 600/2904 loss 1.719 (hm 1.220 reg 0.250) lr 8.93e-04
+  ep 7 it 650/2904 loss 1.932 (hm 1.346 reg 0.293) lr 8.84e-04
+  ep 7 it 700/2904 loss 1.833 (hm 1.308 reg 0.263) lr 8.75e-04
+  ep 7 it 750/2904 loss 1.879 (hm 1.411 reg 0.234) lr 8.66e-04
+  ep 7 it 800/2904 loss 1.599 (hm 1.107 reg 0.246) lr 8.57e-04
+  ep 7 it 850/2904 loss 1.521 (hm 1.027 reg 0.247) lr 8.48e-04
+  ep 7 it 900/2904 loss 2.141 (hm 1.621 reg 0.260) lr 8.39e-04
+  ep 7 it 950/2904 loss 1.610 (hm 1.106 reg 0.252) lr 8.30e-04
+  ep 7 it 1000/2904 loss 1.849 (hm 1.336 reg 0.257) lr 8.21e-04
+  ep 7 it 1050/2904 loss 1.614 (hm 1.202 reg 0.206) lr 8.13e-04
+  ep 7 it 1100/2904 loss 2.009 (hm 1.369 reg 0.320) lr 8.04e-04
+  ep 7 it 1150/2904 loss 1.985 (hm 1.496 reg 0.245) lr 7.95e-04
+  ep 7 it 1200/2904 loss 2.359 (hm 1.789 reg 0.285) lr 7.86e-04
+  ep 7 it 1250/2904 loss 1.689 (hm 1.162 reg 0.263) lr 7.77e-04
+  ep 7 it 1300/2904 loss 1.682 (hm 1.161 reg 0.261) lr 7.69e-04
+  ep 7 it 1350/2904 loss 1.509 (hm 1.057 reg 0.226) lr 7.60e-04
+  ep 7 it 1400/2904 loss 2.046 (hm 1.484 reg 0.281) lr 7.51e-04
+  ep 7 it 1450/2904 loss 1.987 (hm 1.442 reg 0.272) lr 7.42e-04
+  ep 7 it 1500/2904 loss 2.373 (hm 1.738 reg 0.318) lr 7.34e-04
+  ep 7 it 1550/2904 loss 1.798 (hm 1.270 reg 0.264) lr 7.25e-04
+  ep 7 it 1600/2904 loss 1.741 (hm 1.182 reg 0.280) lr 7.16e-04
+  ep 7 it 1650/2904 loss 1.297 (hm 0.807 reg 0.245) lr 7.08e-04
+  ep 7 it 1700/2904 loss 1.790 (hm 1.266 reg 0.262) lr 6.99e-04
+  ep 7 it 1750/2904 loss 1.618 (hm 1.073 reg 0.273) lr 6.91e-04
+  ep 7 it 1800/2904 loss 1.521 (hm 1.024 reg 0.249) lr 6.82e-04
+  ep 7 it 1850/2904 loss 1.779 (hm 1.290 reg 0.245) lr 6.74e-04
+  ep 7 it 1900/2904 loss 1.975 (hm 1.411 reg 0.282) lr 6.65e-04
+  ep 7 it 1950/2904 loss 1.555 (hm 1.047 reg 0.254) lr 6.57e-04
+  ep 7 it 2000/2904 loss 1.573 (hm 1.058 reg 0.257) lr 6.48e-04
+  ep 7 it 2050/2904 loss 1.647 (hm 1.139 reg 0.254) lr 6.40e-04
+  ep 7 it 2100/2904 loss 1.906 (hm 1.317 reg 0.294) lr 6.31e-04
+  ep 7 it 2150/2904 loss 1.633 (hm 1.134 reg 0.249) lr 6.23e-04
+  ep 7 it 2200/2904 loss 1.446 (hm 0.964 reg 0.241) lr 6.15e-04
+  ep 7 it 2250/2904 loss 1.604 (hm 1.072 reg 0.266) lr 6.06e-04
+  ep 7 it 2300/2904 loss 1.833 (hm 1.351 reg 0.241) lr 5.98e-04
+  ep 7 it 2350/2904 loss 2.456 (hm 1.896 reg 0.280) lr 5.90e-04
+  ep 7 it 2400/2904 loss 1.561 (hm 1.081 reg 0.240) lr 5.82e-04
+  ep 7 it 2450/2904 loss 1.704 (hm 1.273 reg 0.216) lr 5.74e-04
+  ep 7 it 2500/2904 loss 1.338 (hm 0.934 reg 0.202) lr 5.65e-04
+  ep 7 it 2550/2904 loss 2.009 (hm 1.461 reg 0.274) lr 5.57e-04
+  ep 7 it 2600/2904 loss 1.560 (hm 1.114 reg 0.223) lr 5.49e-04
+  ep 7 it 2650/2904 loss 1.616 (hm 1.090 reg 0.263) lr 5.41e-04
+  ep 7 it 2700/2904 loss 2.042 (hm 1.472 reg 0.285) lr 5.33e-04
+  ep 7 it 2750/2904 loss 1.653 (hm 1.118 reg 0.267) lr 5.25e-04
+  ep 7 it 2800/2904 loss 1.567 (hm 1.042 reg 0.262) lr 5.17e-04
+  ep 7 it 2850/2904 loss 1.536 (hm 1.030 reg 0.253) lr 5.10e-04
+  ep 7 it 2900/2904 loss 1.543 (hm 1.025 reg 0.259) lr 5.02e-04
+epoch 7: loss 1.773  (317 s)
+  car         AP 0.689   (0.5m:0.583  1m:0.689  2m:0.730  4m:0.752)   n_gt=17072
+  truck       AP 0.391   (0.5m:0.281  1m:0.390  2m:0.433  4m:0.461)   n_gt=2684
+  construction_vehicle AP 0.114   (0.5m:0.015  1m:0.084  2m:0.145  4m:0.214)   n_gt=683
+  bus         AP 0.524   (0.5m:0.329  1m:0.521  2m:0.609  4m:0.637)   n_gt=464
+  trailer     AP 0.192   (0.5m:0.080  1m:0.166  2m:0.232  4m:0.289)   n_gt=491
+  barrier     AP 0.452   (0.5m:0.271  1m:0.457  2m:0.516  4m:0.564)   n_gt=7849
+  motorcycle  AP 0.136   (0.5m:0.123  1m:0.136  2m:0.140  4m:0.145)   n_gt=504
+  bicycle     AP 0.135   (0.5m:0.112  1m:0.125  2m:0.143  4m:0.159)   n_gt=1104
+  pedestrian  AP 0.629   (0.5m:0.598  1m:0.613  2m:0.634  4m:0.669)   n_gt=13298
+  traffic_cone AP 0.604   (0.5m:0.535  1m:0.576  2m:0.624  4m:0.679)   n_gt=6260
+  mAP 0.387
+  ep 8 it 0/2904 loss 1.569 (hm 1.157 reg 0.206) lr 5.01e-04
+  ep 8 it 50/2904 loss 1.809 (hm 1.347 reg 0.231) lr 4.93e-04
+  ep 8 it 100/2904 loss 1.673 (hm 1.114 reg 0.280) lr 4.86e-04
+  ep 8 it 150/2904 loss 1.562 (hm 1.094 reg 0.234) lr 4.78e-04
+  ep 8 it 200/2904 loss 1.485 (hm 1.027 reg 0.229) lr 4.70e-04
+  ep 8 it 250/2904 loss 1.524 (hm 1.081 reg 0.222) lr 4.63e-04
+  ep 8 it 300/2904 loss 1.765 (hm 1.263 reg 0.251) lr 4.55e-04
+  ep 8 it 350/2904 loss 1.812 (hm 1.194 reg 0.309) lr 4.48e-04
+  ep 8 it 400/2904 loss 1.163 (hm 0.720 reg 0.222) lr 4.40e-04
+  ep 8 it 450/2904 loss 1.793 (hm 1.287 reg 0.253) lr 4.33e-04
+  ep 8 it 500/2904 loss 1.714 (hm 1.238 reg 0.238) lr 4.25e-04
+  ep 8 it 550/2904 loss 1.774 (hm 1.238 reg 0.268) lr 4.18e-04
+  ep 8 it 600/2904 loss 1.501 (hm 1.043 reg 0.229) lr 4.11e-04
+  ep 8 it 650/2904 loss 1.718 (hm 1.167 reg 0.275) lr 4.03e-04
+  ep 8 it 700/2904 loss 1.915 (hm 1.366 reg 0.274) lr 3.96e-04
+  ep 8 it 750/2904 loss 1.725 (hm 1.189 reg 0.268) lr 3.89e-04
+  ep 8 it 800/2904 loss 2.206 (hm 1.640 reg 0.283) lr 3.82e-04
+  ep 8 it 850/2904 loss 1.288 (hm 0.834 reg 0.227) lr 3.75e-04
+  ep 8 it 900/2904 loss 1.467 (hm 0.957 reg 0.255) lr 3.68e-04
+  ep 8 it 950/2904 loss 1.897 (hm 1.364 reg 0.267) lr 3.61e-04
+  ep 8 it 1000/2904 loss 1.840 (hm 1.320 reg 0.260) lr 3.54e-04
+  ep 8 it 1050/2904 loss 1.406 (hm 0.908 reg 0.249) lr 3.47e-04
+  ep 8 it 1100/2904 loss 1.853 (hm 1.349 reg 0.252) lr 3.41e-04
+  ep 8 it 1150/2904 loss 1.829 (hm 1.371 reg 0.229) lr 3.34e-04
+  ep 8 it 1200/2904 loss 1.782 (hm 1.243 reg 0.269) lr 3.27e-04
+  ep 8 it 1250/2904 loss 1.688 (hm 1.112 reg 0.288) lr 3.21e-04
+  ep 8 it 1300/2904 loss 1.928 (hm 1.410 reg 0.259) lr 3.14e-04
+  ep 8 it 1350/2904 loss 1.606 (hm 1.070 reg 0.268) lr 3.07e-04
+  ep 8 it 1400/2904 loss 1.857 (hm 1.305 reg 0.276) lr 3.01e-04
+  ep 8 it 1450/2904 loss 1.678 (hm 1.227 reg 0.226) lr 2.95e-04
+  ep 8 it 1500/2904 loss 1.694 (hm 1.159 reg 0.268) lr 2.88e-04
+  ep 8 it 1550/2904 loss 1.894 (hm 1.258 reg 0.318) lr 2.82e-04
+  ep 8 it 1600/2904 loss 1.805 (hm 1.280 reg 0.262) lr 2.76e-04
+  ep 8 it 1650/2904 loss 1.865 (hm 1.354 reg 0.256) lr 2.70e-04
+  ep 8 it 1700/2904 loss 1.940 (hm 1.379 reg 0.281) lr 2.63e-04
+  ep 8 it 1750/2904 loss 1.302 (hm 0.837 reg 0.233) lr 2.57e-04
+  ep 8 it 1800/2904 loss 1.665 (hm 1.201 reg 0.232) lr 2.51e-04
+  ep 8 it 1850/2904 loss 1.494 (hm 0.958 reg 0.268) lr 2.46e-04
+  ep 8 it 1900/2904 loss 1.881 (hm 1.378 reg 0.252) lr 2.40e-04
+  ep 8 it 1950/2904 loss 1.554 (hm 1.077 reg 0.239) lr 2.34e-04
+  ep 8 it 2000/2904 loss 1.387 (hm 0.920 reg 0.234) lr 2.28e-04
+  ep 8 it 2050/2904 loss 1.483 (hm 1.068 reg 0.207) lr 2.22e-04
+  ep 8 it 2100/2904 loss 1.575 (hm 1.054 reg 0.260) lr 2.17e-04
+  ep 8 it 2150/2904 loss 1.454 (hm 1.072 reg 0.191) lr 2.11e-04
+  ep 8 it 2200/2904 loss 1.976 (hm 1.537 reg 0.220) lr 2.06e-04
+  ep 8 it 2250/2904 loss 1.948 (hm 1.404 reg 0.272) lr 2.00e-04
+  ep 8 it 2300/2904 loss 2.293 (hm 1.708 reg 0.292) lr 1.95e-04
+  ep 8 it 2350/2904 loss 1.354 (hm 0.844 reg 0.255) lr 1.90e-04
+  ep 8 it 2400/2904 loss 1.510 (hm 1.009 reg 0.251) lr 1.85e-04
+  ep 8 it 2450/2904 loss 1.572 (hm 1.112 reg 0.230) lr 1.79e-04
+  ep 8 it 2500/2904 loss 1.301 (hm 0.823 reg 0.239) lr 1.74e-04
+  ep 8 it 2550/2904 loss 1.363 (hm 0.929 reg 0.217) lr 1.69e-04
+  ep 8 it 2600/2904 loss 1.466 (hm 0.989 reg 0.238) lr 1.64e-04
+  ep 8 it 2650/2904 loss 1.360 (hm 0.884 reg 0.238) lr 1.59e-04
+  ep 8 it 2700/2904 loss 1.389 (hm 0.868 reg 0.261) lr 1.55e-04
+  ep 8 it 2750/2904 loss 1.527 (hm 1.004 reg 0.261) lr 1.50e-04
+  ep 8 it 2800/2904 loss 1.386 (hm 1.002 reg 0.192) lr 1.45e-04
+  ep 8 it 2850/2904 loss 1.865 (hm 1.355 reg 0.255) lr 1.41e-04
+  ep 8 it 2900/2904 loss 1.546 (hm 1.040 reg 0.253) lr 1.36e-04
+epoch 8: loss 1.675  (308 s)
+  ep 9 it 0/2904 loss 1.715 (hm 1.178 reg 0.269) lr 1.36e-04
+  ep 9 it 50/2904 loss 1.540 (hm 1.063 reg 0.239) lr 1.31e-04
+  ep 9 it 100/2904 loss 1.721 (hm 1.228 reg 0.246) lr 1.27e-04
+  ep 9 it 150/2904 loss 1.378 (hm 0.921 reg 0.228) lr 1.22e-04
+  ep 9 it 200/2904 loss 1.513 (hm 1.025 reg 0.244) lr 1.18e-04
+  ep 9 it 250/2904 loss 1.772 (hm 1.311 reg 0.230) lr 1.14e-04
+  ep 9 it 300/2904 loss 1.405 (hm 0.916 reg 0.244) lr 1.10e-04
+  ep 9 it 350/2904 loss 1.466 (hm 1.047 reg 0.209) lr 1.06e-04
+  ep 9 it 400/2904 loss 1.767 (hm 1.239 reg 0.264) lr 1.02e-04
+  ep 9 it 450/2904 loss 1.799 (hm 1.297 reg 0.251) lr 9.80e-05
+  ep 9 it 500/2904 loss 1.675 (hm 1.185 reg 0.245) lr 9.42e-05
+  ep 9 it 550/2904 loss 2.014 (hm 1.486 reg 0.264) lr 9.05e-05
+  ep 9 it 600/2904 loss 1.437 (hm 0.888 reg 0.274) lr 8.68e-05
+  ep 9 it 650/2904 loss 1.546 (hm 1.063 reg 0.241) lr 8.32e-05
+  ep 9 it 700/2904 loss 1.430 (hm 0.961 reg 0.234) lr 7.97e-05
+  ep 9 it 750/2904 loss 1.470 (hm 0.968 reg 0.251) lr 7.63e-05
+  ep 9 it 800/2904 loss 1.984 (hm 1.470 reg 0.257) lr 7.29e-05
+  ep 9 it 850/2904 loss 1.461 (hm 0.943 reg 0.259) lr 6.96e-05
+  ep 9 it 900/2904 loss 1.482 (hm 1.003 reg 0.239) lr 6.64e-05
+  ep 9 it 950/2904 loss 1.627 (hm 1.179 reg 0.224) lr 6.32e-05
+  ep 9 it 1000/2904 loss 1.590 (hm 1.137 reg 0.227) lr 6.02e-05
+  ep 9 it 1050/2904 loss 1.359 (hm 0.863 reg 0.248) lr 5.72e-05
+  ep 9 it 1100/2904 loss 1.751 (hm 1.272 reg 0.240) lr 5.43e-05
+  ep 9 it 1150/2904 loss 1.685 (hm 1.221 reg 0.232) lr 5.14e-05
+  ep 9 it 1200/2904 loss 1.845 (hm 1.309 reg 0.268) lr 4.87e-05
+  ep 9 it 1250/2904 loss 1.472 (hm 1.019 reg 0.227) lr 4.60e-05
+  ep 9 it 1300/2904 loss 1.863 (hm 1.367 reg 0.248) lr 4.34e-05
+  ep 9 it 1350/2904 loss 1.758 (hm 1.281 reg 0.238) lr 4.09e-05
+  ep 9 it 1400/2904 loss 1.522 (hm 0.983 reg 0.269) lr 3.84e-05
+  ep 9 it 1450/2904 loss 1.608 (hm 1.147 reg 0.231) lr 3.60e-05
+  ep 9 it 1500/2904 loss 1.635 (hm 1.132 reg 0.251) lr 3.37e-05
+  ep 9 it 1550/2904 loss 1.240 (hm 0.757 reg 0.241) lr 3.15e-05
+  ep 9 it 1600/2904 loss 1.727 (hm 1.224 reg 0.251) lr 2.94e-05
+  ep 9 it 1650/2904 loss 1.604 (hm 1.076 reg 0.264) lr 2.73e-05
+  ep 9 it 1700/2904 loss 1.655 (hm 1.153 reg 0.251) lr 2.54e-05
+  ep 9 it 1750/2904 loss 1.462 (hm 0.979 reg 0.241) lr 2.35e-05
+  ep 9 it 1800/2904 loss 1.466 (hm 1.021 reg 0.222) lr 2.17e-05
+  ep 9 it 1850/2904 loss 1.566 (hm 1.071 reg 0.248) lr 1.99e-05
+  ep 9 it 1900/2904 loss 1.691 (hm 1.244 reg 0.224) lr 1.83e-05
+  ep 9 it 1950/2904 loss 2.419 (hm 1.879 reg 0.270) lr 1.67e-05
+  ep 9 it 2000/2904 loss 2.043 (hm 1.508 reg 0.268) lr 1.52e-05
+  ep 9 it 2050/2904 loss 1.643 (hm 1.165 reg 0.239) lr 1.38e-05
+  ep 9 it 2100/2904 loss 1.742 (hm 1.271 reg 0.235) lr 1.24e-05
+  ep 9 it 2150/2904 loss 1.160 (hm 0.692 reg 0.234) lr 1.12e-05
+  ep 9 it 2200/2904 loss 1.124 (hm 0.730 reg 0.197) lr 9.99e-06
+  ep 9 it 2250/2904 loss 1.591 (hm 1.057 reg 0.267) lr 8.90e-06
+  ep 9 it 2300/2904 loss 1.145 (hm 0.724 reg 0.211) lr 7.88e-06
+  ep 9 it 2350/2904 loss 1.666 (hm 1.243 reg 0.211) lr 6.94e-06
+  ep 9 it 2400/2904 loss 1.783 (hm 1.330 reg 0.227) lr 6.09e-06
+  ep 9 it 2450/2904 loss 1.391 (hm 0.923 reg 0.234) lr 5.32e-06
+  ep 9 it 2500/2904 loss 1.972 (hm 1.412 reg 0.280) lr 4.62e-06
+  ep 9 it 2550/2904 loss 1.280 (hm 0.826 reg 0.227) lr 4.01e-06
+  ep 9 it 2600/2904 loss 1.366 (hm 0.911 reg 0.227) lr 3.48e-06
+  ep 9 it 2650/2904 loss 1.405 (hm 0.955 reg 0.225) lr 3.03e-06
+  ep 9 it 2700/2904 loss 1.710 (hm 1.214 reg 0.248) lr 2.66e-06
+  ep 9 it 2750/2904 loss 1.454 (hm 0.923 reg 0.265) lr 2.38e-06
+  ep 9 it 2800/2904 loss 1.824 (hm 1.392 reg 0.216) lr 2.17e-06
+  ep 9 it 2850/2904 loss 1.761 (hm 1.261 reg 0.250) lr 2.04e-06
+  ep 9 it 2900/2904 loss 1.446 (hm 0.984 reg 0.231) lr 2.00e-06
+epoch 9: loss 1.641  (310 s)
+  car         AP 0.705   (0.5m:0.599  1m:0.705  2m:0.746  4m:0.769)   n_gt=17072
+  truck       AP 0.400   (0.5m:0.298  1m:0.396  2m:0.440  4m:0.466)   n_gt=2684
+  construction_vehicle AP 0.122   (0.5m:0.016  1m:0.093  2m:0.158  4m:0.222)   n_gt=683
+  bus         AP 0.559   (0.5m:0.349  1m:0.559  2m:0.656  4m:0.672)   n_gt=464
+  trailer     AP 0.168   (0.5m:0.071  1m:0.158  2m:0.201  4m:0.241)   n_gt=491
+  barrier     AP 0.463   (0.5m:0.279  1m:0.472  2m:0.531  4m:0.570)   n_gt=7849
+  motorcycle  AP 0.151   (0.5m:0.137  1m:0.153  2m:0.155  4m:0.161)   n_gt=504
+  bicycle     AP 0.138   (0.5m:0.118  1m:0.132  2m:0.143  4m:0.158)   n_gt=1104
+  pedestrian  AP 0.647   (0.5m:0.616  1m:0.632  2m:0.653  4m:0.688)   n_gt=13298
+  traffic_cone AP 0.603   (0.5m:0.535  1m:0.580  2m:0.621  4m:0.674)   n_gt=6260
+  mAP 0.395
+done. checkpoints in E:\AUTONOMOUS_BOT\outputs\checkpoints\D_thin_0.2m_1sw_lr2e-3, log E:\AUTONOMOUS_BOT\outputs\logs\D_thin_0.2m_1sw_lr2e-3\train_log.csv
+overrides: model.backbone.layer_nums=[3,3,3]  model.backbone.num_filters=[48,96,192]  model.backbone.num_upsample_filters=[64,64,64]  model.head.shared_channels=48
+run E_thin_0.2m_10sw_lr1e-3 | device cuda amp=torch.bfloat16 | train 20158 val 3724 frames | 5039 it/epoch, batch 4, lr 0.001, 10 epochs | CBGS | GT-sampling until epoch 6
+model: 1.90 M params, 25.1 GMACs/frame (50.3 GOPs)
+  ep 0 it 0/5039 loss 36.253 (hm 34.821 reg 0.716) lr 1.00e-04
+  ep 0 it 50/5039 loss 13.944 (hm 12.794 reg 0.575) lr 1.00e-04
+  ep 0 it 100/5039 loss 9.364 (hm 8.377 reg 0.493) lr 1.00e-04
+  ep 0 it 150/5039 loss 9.094 (hm 8.189 reg 0.452) lr 1.00e-04
+  ep 0 it 200/5039 loss 7.899 (hm 6.923 reg 0.488) lr 1.00e-04
+  ep 0 it 250/5039 loss 5.970 (hm 4.966 reg 0.502) lr 1.00e-04
+  ep 0 it 300/5039 loss 6.490 (hm 5.590 reg 0.450) lr 1.00e-04
+  ep 0 it 350/5039 loss 5.322 (hm 4.453 reg 0.434) lr 1.01e-04
+  ep 0 it 400/5039 loss 5.012 (hm 4.122 reg 0.445) lr 1.01e-04
+  ep 0 it 450/5039 loss 4.932 (hm 4.034 reg 0.449) lr 1.01e-04
+  ep 0 it 500/5039 loss 4.385 (hm 3.546 reg 0.420) lr 1.01e-04
+  ep 0 it 550/5039 loss 4.408 (hm 3.539 reg 0.435) lr 1.02e-04
+  ep 0 it 600/5039 loss 3.881 (hm 2.995 reg 0.443) lr 1.02e-04
+  ep 0 it 650/5039 loss 3.913 (hm 3.045 reg 0.434) lr 1.02e-04
+  ep 0 it 700/5039 loss 4.051 (hm 3.175 reg 0.438) lr 1.03e-04
+  ep 0 it 750/5039 loss 4.021 (hm 3.220 reg 0.400) lr 1.03e-04
+  ep 0 it 800/5039 loss 3.624 (hm 2.824 reg 0.400) lr 1.04e-04
+  ep 0 it 850/5039 loss 3.408 (hm 2.646 reg 0.381) lr 1.04e-04
+  ep 0 it 900/5039 loss 3.857 (hm 3.085 reg 0.386) lr 1.04e-04
+  ep 0 it 950/5039 loss 3.859 (hm 3.055 reg 0.402) lr 1.05e-04
+  ep 0 it 1000/5039 loss 3.636 (hm 2.878 reg 0.379) lr 1.05e-04
+  ep 0 it 1050/5039 loss 3.592 (hm 2.838 reg 0.377) lr 1.06e-04
+  ep 0 it 1100/5039 loss 3.324 (hm 2.600 reg 0.362) lr 1.07e-04
+  ep 0 it 1150/5039 loss 3.451 (hm 2.713 reg 0.369) lr 1.07e-04
+  ep 0 it 1200/5039 loss 3.209 (hm 2.513 reg 0.348) lr 1.08e-04
+  ep 0 it 1250/5039 loss 3.158 (hm 2.454 reg 0.352) lr 1.09e-04
+  ep 0 it 1300/5039 loss 3.189 (hm 2.519 reg 0.335) lr 1.09e-04
+  ep 0 it 1350/5039 loss 3.240 (hm 2.573 reg 0.334) lr 1.10e-04
+  ep 0 it 1400/5039 loss 2.904 (hm 2.201 reg 0.351) lr 1.11e-04
+  ep 0 it 1450/5039 loss 3.075 (hm 2.359 reg 0.358) lr 1.11e-04
+  ep 0 it 1500/5039 loss 3.167 (hm 2.440 reg 0.364) lr 1.12e-04
+  ep 0 it 1550/5039 loss 2.807 (hm 2.098 reg 0.355) lr 1.13e-04
+  ep 0 it 1600/5039 loss 2.844 (hm 2.156 reg 0.344) lr 1.14e-04
+  ep 0 it 1650/5039 loss 3.068 (hm 2.364 reg 0.352) lr 1.15e-04
+  ep 0 it 1700/5039 loss 3.023 (hm 2.334 reg 0.345) lr 1.16e-04
+  ep 0 it 1750/5039 loss 2.704 (hm 2.016 reg 0.344) lr 1.17e-04
+  ep 0 it 1800/5039 loss 2.846 (hm 2.157 reg 0.344) lr 1.18e-04
+  ep 0 it 1850/5039 loss 2.645 (hm 1.974 reg 0.335) lr 1.19e-04
+  ep 0 it 1900/5039 loss 2.701 (hm 2.077 reg 0.312) lr 1.20e-04
+  ep 0 it 1950/5039 loss 2.941 (hm 2.289 reg 0.326) lr 1.21e-04
+  ep 0 it 2000/5039 loss 2.895 (hm 2.236 reg 0.329) lr 1.22e-04
+  ep 0 it 2050/5039 loss 2.740 (hm 2.082 reg 0.329) lr 1.23e-04
+  ep 0 it 2100/5039 loss 2.774 (hm 2.136 reg 0.319) lr 1.24e-04
+  ep 0 it 2150/5039 loss 2.642 (hm 2.030 reg 0.306) lr 1.25e-04
+  ep 0 it 2200/5039 loss 2.663 (hm 2.033 reg 0.315) lr 1.26e-04
+  ep 0 it 2250/5039 loss 2.654 (hm 2.002 reg 0.326) lr 1.27e-04
+  ep 0 it 2300/5039 loss 2.713 (hm 2.065 reg 0.324) lr 1.29e-04
+  ep 0 it 2350/5039 loss 2.764 (hm 2.078 reg 0.343) lr 1.30e-04
+  ep 0 it 2400/5039 loss 2.575 (hm 1.973 reg 0.301) lr 1.31e-04
+  ep 0 it 2450/5039 loss 2.463 (hm 1.862 reg 0.301) lr 1.32e-04
+  ep 0 it 2500/5039 loss 2.894 (hm 2.220 reg 0.337) lr 1.34e-04
+  ep 0 it 2550/5039 loss 2.776 (hm 2.148 reg 0.314) lr 1.35e-04
+  ep 0 it 2600/5039 loss 2.494 (hm 1.899 reg 0.297) lr 1.36e-04
+  ep 0 it 2650/5039 loss 2.590 (hm 1.966 reg 0.312) lr 1.38e-04
+  ep 0 it 2700/5039 loss 2.586 (hm 1.968 reg 0.309) lr 1.39e-04
+  ep 0 it 2750/5039 loss 2.722 (hm 2.080 reg 0.321) lr 1.41e-04
+  ep 0 it 2800/5039 loss 2.534 (hm 1.916 reg 0.309) lr 1.42e-04
+  ep 0 it 2850/5039 loss 2.673 (hm 2.018 reg 0.327) lr 1.44e-04
+  ep 0 it 2900/5039 loss 2.771 (hm 2.081 reg 0.345) lr 1.45e-04
+  ep 0 it 2950/5039 loss 2.395 (hm 1.790 reg 0.302) lr 1.47e-04
+  ep 0 it 3000/5039 loss 2.750 (hm 2.071 reg 0.339) lr 1.48e-04
+  ep 0 it 3050/5039 loss 2.422 (hm 1.790 reg 0.316) lr 1.50e-04
+  ep 0 it 3100/5039 loss 2.561 (hm 1.927 reg 0.317) lr 1.52e-04
+  ep 0 it 3150/5039 loss 2.461 (hm 1.798 reg 0.332) lr 1.53e-04
+  ep 0 it 3200/5039 loss 2.625 (hm 2.025 reg 0.300) lr 1.55e-04
+  ep 0 it 3250/5039 loss 2.683 (hm 2.038 reg 0.323) lr 1.57e-04
+  ep 0 it 3300/5039 loss 2.610 (hm 2.010 reg 0.300) lr 1.58e-04
+  ep 0 it 3350/5039 loss 2.163 (hm 1.569 reg 0.297) lr 1.60e-04
+  ep 0 it 3400/5039 loss 2.488 (hm 1.862 reg 0.313) lr 1.62e-04
+  ep 0 it 3450/5039 loss 2.476 (hm 1.847 reg 0.314) lr 1.64e-04
+  ep 0 it 3500/5039 loss 2.371 (hm 1.749 reg 0.311) lr 1.65e-04
+  ep 0 it 3550/5039 loss 2.560 (hm 1.909 reg 0.325) lr 1.67e-04
+  ep 0 it 3600/5039 loss 2.264 (hm 1.679 reg 0.293) lr 1.69e-04
+  ep 0 it 3650/5039 loss 2.197 (hm 1.595 reg 0.301) lr 1.71e-04
+  ep 0 it 3700/5039 loss 2.708 (hm 2.040 reg 0.334) lr 1.73e-04
+  ep 0 it 3750/5039 loss 2.511 (hm 1.899 reg 0.306) lr 1.75e-04
+  ep 0 it 3800/5039 loss 2.342 (hm 1.753 reg 0.295) lr 1.77e-04
+  ep 0 it 3850/5039 loss 2.566 (hm 1.924 reg 0.321) lr 1.79e-04
+  ep 0 it 3900/5039 loss 2.319 (hm 1.720 reg 0.300) lr 1.81e-04
+  ep 0 it 3950/5039 loss 2.358 (hm 1.730 reg 0.314) lr 1.83e-04
+  ep 0 it 4000/5039 loss 2.442 (hm 1.809 reg 0.317) lr 1.85e-04
+  ep 0 it 4050/5039 loss 2.461 (hm 1.820 reg 0.321) lr 1.87e-04
+  ep 0 it 4100/5039 loss 2.371 (hm 1.747 reg 0.312) lr 1.89e-04
+  ep 0 it 4150/5039 loss 2.213 (hm 1.608 reg 0.302) lr 1.91e-04
+  ep 0 it 4200/5039 loss 2.365 (hm 1.803 reg 0.281) lr 1.93e-04
+  ep 0 it 4250/5039 loss 2.415 (hm 1.780 reg 0.317) lr 1.95e-04
+  ep 0 it 4300/5039 loss 2.237 (hm 1.645 reg 0.296) lr 1.97e-04
+  ep 0 it 4350/5039 loss 2.530 (hm 1.919 reg 0.305) lr 2.00e-04
+  ep 0 it 4400/5039 loss 2.268 (hm 1.697 reg 0.286) lr 2.02e-04
+  ep 0 it 4450/5039 loss 2.277 (hm 1.721 reg 0.278) lr 2.04e-04
+  ep 0 it 4500/5039 loss 2.380 (hm 1.791 reg 0.295) lr 2.06e-04
+  ep 0 it 4550/5039 loss 2.257 (hm 1.667 reg 0.295) lr 2.09e-04
+  ep 0 it 4600/5039 loss 2.276 (hm 1.659 reg 0.309) lr 2.11e-04
+  ep 0 it 4650/5039 loss 2.395 (hm 1.822 reg 0.286) lr 2.13e-04
+  ep 0 it 4700/5039 loss 2.658 (hm 2.020 reg 0.319) lr 2.15e-04
+  ep 0 it 4750/5039 loss 2.140 (hm 1.586 reg 0.277) lr 2.18e-04
+  ep 0 it 4800/5039 loss 2.317 (hm 1.734 reg 0.291) lr 2.20e-04
+  ep 0 it 4850/5039 loss 2.336 (hm 1.799 reg 0.269) lr 2.23e-04
+  ep 0 it 4900/5039 loss 2.412 (hm 1.820 reg 0.296) lr 2.25e-04
+  ep 0 it 4950/5039 loss 2.301 (hm 1.727 reg 0.287) lr 2.27e-04
+  ep 0 it 5000/5039 loss 2.466 (hm 1.894 reg 0.286) lr 2.30e-04
+epoch 0: loss 3.278  (1629 s)
+  ep 1 it 0/5039 loss 2.452 (hm 1.836 reg 0.308) lr 2.32e-04
+  ep 1 it 50/5039 loss 2.255 (hm 1.652 reg 0.301) lr 2.34e-04
+  ep 1 it 100/5039 loss 2.767 (hm 2.128 reg 0.319) lr 2.37e-04
+  ep 1 it 150/5039 loss 2.299 (hm 1.757 reg 0.271) lr 2.39e-04
+  ep 1 it 200/5039 loss 2.312 (hm 1.699 reg 0.306) lr 2.42e-04
+  ep 1 it 250/5039 loss 2.532 (hm 1.938 reg 0.297) lr 2.45e-04
+  ep 1 it 300/5039 loss 2.408 (hm 1.803 reg 0.303) lr 2.47e-04
+  ep 1 it 350/5039 loss 2.237 (hm 1.653 reg 0.292) lr 2.50e-04
+  ep 1 it 400/5039 loss 2.206 (hm 1.613 reg 0.297) lr 2.52e-04
+  ep 1 it 450/5039 loss 2.302 (hm 1.695 reg 0.304) lr 2.55e-04
+  ep 1 it 500/5039 loss 2.455 (hm 1.850 reg 0.303) lr 2.58e-04
+  ep 1 it 550/5039 loss 2.128 (hm 1.551 reg 0.288) lr 2.60e-04
+  ep 1 it 600/5039 loss 2.541 (hm 1.946 reg 0.298) lr 2.63e-04
+  ep 1 it 650/5039 loss 2.194 (hm 1.625 reg 0.284) lr 2.66e-04
+  ep 1 it 700/5039 loss 2.106 (hm 1.541 reg 0.282) lr 2.68e-04
+  ep 1 it 750/5039 loss 2.277 (hm 1.717 reg 0.280) lr 2.71e-04
+  ep 1 it 800/5039 loss 2.403 (hm 1.810 reg 0.297) lr 2.74e-04
+  ep 1 it 850/5039 loss 2.361 (hm 1.757 reg 0.302) lr 2.77e-04
+  ep 1 it 900/5039 loss 2.077 (hm 1.510 reg 0.284) lr 2.79e-04
+  ep 1 it 950/5039 loss 2.228 (hm 1.615 reg 0.306) lr 2.82e-04all phase 4b runs finished

@@ -14,6 +14,7 @@ the frames that were predicted, and the result is marked "partial val".
 """
 import argparse
 import json
+from pathlib import Path
 from datetime import datetime
 
 import numpy as np
@@ -126,31 +127,44 @@ def main():
     ap.add_argument("--batch-size", type=int, default=4)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--no-devkit", action="store_true", help="only write the results JSON")
+    ap.add_argument("--results", help="score an existing results_nusc.json (skips prediction); --ckpt still needed for metadata")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
 
-    device = torch.device(args.device)
-    model, ck = load_model(args.ckpt, device)
-    set_overrides(ck.get("overrides", []))      # same pillar size / sweeps as the run was trained with
-    if ck.get("overrides"):
-        print("run overrides: " + "  ".join(ck["overrides"]))
-    ds_cfg = load_config("dataset")
-    ncfg = ds_cfg["nuscenes"]
-    version = args.version or ncfg["version"]
-    ds = NuScenesDetection("val", augment=False, version=version, max_frames=args.max_frames,
-                           ds_cfg=ds_cfg)
-    class_range = [ncfg["class_range"][c] for c in model.classes]
-    print(f"predicting {len(ds)} {version} val frames with {args.ckpt}")
-    dec = dict(ck["model_cfg"]["decode"]); dec["score_threshold"] = min(dec["score_threshold"], 0.05)
-    results = predict_split(model, ds, device, dec, class_range, args.batch_size, args.workers)
+    if args.results:
+        res_path = Path(args.results)
+        out_dir = res_path.parent
+        with open(res_path) as f:
+            results = json.load(f)["results"]
+        ds_cfg = load_config("dataset")
+        ncfg = ds_cfg["nuscenes"]
+        version = args.version or ncfg["version"]
+        print(f"scoring {res_path} ({len(results)} frames)")
+    else:
+        res_path = None
+    if res_path is None:
+        device = torch.device(args.device)
+        model, ck = load_model(args.ckpt, device)
+        set_overrides(ck.get("overrides", []))      # same pillar size / sweeps as the run was trained with
+        if ck.get("overrides"):
+            print("run overrides: " + "  ".join(ck["overrides"]))
+        ds_cfg = load_config("dataset")
+        ncfg = ds_cfg["nuscenes"]
+        version = args.version or ncfg["version"]
+        ds = NuScenesDetection("val", augment=False, version=version, max_frames=args.max_frames,
+                               ds_cfg=ds_cfg)
+        class_range = [ncfg["class_range"][c] for c in model.classes]
+        print(f"predicting {len(ds)} {version} val frames with {args.ckpt}")
+        dec = dict(ck["model_cfg"]["decode"]); dec["score_threshold"] = min(dec["score_threshold"], 0.05)
+        results = predict_split(model, ds, device, dec, class_range, args.batch_size, args.workers)
 
-    out_dir = project_path(f"outputs/nuscenes_eval/{ck.get('run', 'run')}_{datetime.now():%m%d_%H%M}")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    res_path = out_dir / "results_nusc.json"
-    with open(res_path, "w") as f:
-        json.dump({"meta": {"use_camera": False, "use_lidar": True, "use_radar": False,
-                            "use_map": False, "use_external": False}, "results": results}, f)
-    print(f"wrote {res_path}")
+        out_dir = project_path(f"outputs/nuscenes_eval/{ck.get('run', 'run')}_{datetime.now():%m%d_%H%M}")
+        out_dir.mkdir(parents=True, exist_ok=True)
+        res_path = out_dir / "results_nusc.json"
+        with open(res_path, "w") as f:
+            json.dump({"meta": {"use_camera": False, "use_lidar": True, "use_radar": False,
+                                "use_map": False, "use_external": False}, "results": results}, f)
+        print(f"wrote {res_path}")
     if args.no_devkit:
         return
 
