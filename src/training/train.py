@@ -41,6 +41,9 @@ def parse_args():
     ap.add_argument("--max-val", type=int, help="use only the first N val frames")
     ap.add_argument("--overfit", type=int, help="train AND eval on the same N train frames, no augmentation")
     ap.add_argument("--resume", type=str)
+    ap.add_argument("--init-from", type=str, metavar="CKPT",
+                    help="start from another run's weights (fresh optimizer/schedule); a PFN with more\n"
+                         "input channels (painted points) gets the extra columns zero-initialised")
     ap.add_argument("--run-name", type=str)
     ap.add_argument("--device", type=str, default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--no-amp", action="store_true")
@@ -67,6 +70,34 @@ def make_loader(ds, batch_size, workers, shuffle, sampler=None):
         ds, batch_size=batch_size, shuffle=shuffle and sampler is None, sampler=sampler,
         num_workers=workers, collate_fn=collate, pin_memory=torch.cuda.is_available(),
         drop_last=shuffle and len(ds) > batch_size, persistent_workers=workers > 0)
+
+
+def init_weights(model, path):
+    """Copy weights from a checkpoint. Shapes must match, except the PFN conv: a painted
+    model (5 point cols + 11 seg scores + 5 decorations = 21) loaded from a LiDAR-only one
+    (5 + 5 = 10) keeps the old columns in place and starts the seg-score columns at zero,
+    so epoch 0 behaves exactly like the source model."""
+    src = torch.load(path, map_location="cpu", weights_only=False)["model"]
+    dst = model.state_dict()
+    for k, v in src.items():
+        if k not in dst:
+            raise KeyError(f"--init-from: {k} not in this model")
+        if v.shape == dst[k].shape:
+            dst[k] = v
+        elif k.endswith("pfn.conv.weight") and v.shape[0] == dst[k].shape[0]:
+            ci, co = v.shape[1], dst[k].shape[1]
+            w = torch.zeros_like(dst[k])
+            w[:, :5] = v[:, :5]                       # x, y, z, intensity, dt
+            w[:, co - (ci - 5):] = v[:, 5:]           # pillar-mean / centre offsets
+            dst[k] = w
+            print(f"init-from: {k} {tuple(v.shape)} -> {tuple(w.shape)}, new columns zero")
+        else:
+            raise ValueError(f"--init-from: shape mismatch at {k}: {tuple(v.shape)} vs {tuple(dst[k].shape)}")
+    missing = [k for k in dst if k not in src]
+    if missing:
+        raise KeyError(f"--init-from: checkpoint lacks {missing[:5]}")
+    model.load_state_dict(dst)
+    print(f"init-from: loaded {path}")
 
 
 def main():
@@ -126,6 +157,8 @@ def main():
                                                 pct_start=0.4, div_factor=10, final_div_factor=100)
     scaler = torch.amp.GradScaler("cuda", enabled=amp_dtype == torch.float16)
 
+    if args.init_from and ck is None:
+        init_weights(model, args.init_from)
     start_epoch, best = 0, -1.0
     run = args.run_name or (("overfit_" if args.overfit else "pp_") + dataset
                             + datetime.now().strftime("_%m%d_%H%M"))
@@ -150,7 +183,7 @@ def main():
     if args.macs_only:
         return
     meta = {"run": run, "started": datetime.now().isoformat(timespec="seconds"), "git": git_state(),
-            "overrides": args.set, "dataset": dataset, "epochs": epochs, "batch_size": bs, "lr": lr,
+            "overrides": args.set, "init_from": args.init_from, "dataset": dataset, "epochs": epochs, "batch_size": bs, "lr": lr,
             "train_frames": len(train_ds), "val_frames": len(val_ds),
             "params_M": round(params / 1e6, 3), "GMACs_per_frame": round(macs / 1e9, 2),
             "pc_range": list(train_ds.pc_range), "pillar": train_ds.pillar, "model_cfg": mcfg,

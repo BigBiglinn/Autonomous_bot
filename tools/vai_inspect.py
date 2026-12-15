@@ -4,7 +4,11 @@ Run INSIDE the Vitis AI PyTorch docker (Linux), from the repo root:
     python tools/vai_inspect.py                     # inspect both DPU parts (random weights)
     python tools/vai_inspect.py --set "model.backbone.layer_nums=[3,3,3]" ...   # same overrides as training
     python tools/vai_inspect.py --ckpt outputs/checkpoints/<run>/best.pt        # use a trained run's config + weights
+    python tools/vai_inspect.py --ckpt <fused best.pt> --seg-ckpt <seg best.pt>  # full fused system (+ camera net)
     python tools/vai_inspect.py --compile           # + quick random-calib PTQ and vai_c_xir compile test
+
+With --seg-ckpt there is a third DPU part:
+  DPU : CameraSegNet (1, 3, 224, 400) -> class scores (1, 11, 56, 100), run once per camera view
 
 The network is split the way it will run on the board:
   ARM : points -> pillars (pad each pillar by REPEATING one of its real points, not zeros)
@@ -28,6 +32,7 @@ from torch import nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.config import load_config, project_path, set_overrides   # noqa: E402
+from src.models.camera_encoder import CameraSegNet                 # noqa: E402
 from src.models.pointpillars import PointPillars                   # noqa: E402
 from src.preprocessing.lidar import grid_size                      # noqa: E402
 
@@ -93,6 +98,13 @@ def build(args):
         "bev": (BEVDeploy(model).eval(), torch.rand(1, c_pfn, ny, nx)),
     }
     print(f"grid {nx}x{ny}, pillars {P}x{N}, pfn {c_in}->{c_pfn}")
+    if args.seg_ckpt:
+        sk = torch.load(args.seg_ckpt, map_location="cpu")
+        cfg = sk["cfg"]
+        seg = CameraSegNet(cfg["num_classes"], cfg["widths"], cfg["dec"])
+        seg.load_state_dict(sk["model"])
+        parts["seg"] = (seg.eval(), torch.rand(1, 3, 224, 400))
+        print(f"seg net: {cfg}")
     return parts
 
 
@@ -100,6 +112,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", action="append", default=[])
     ap.add_argument("--ckpt")
+    ap.add_argument("--seg-ckpt", help="also check the camera seg net from this checkpoint")
     ap.add_argument("--target", default="DPUCZDX8G_ISA1_B4096")
     ap.add_argument("--arch", default=DEFAULT_ARCH)
     ap.add_argument("--compile", action="store_true")

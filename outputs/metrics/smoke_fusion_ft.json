@@ -1,0 +1,94 @@
+{
+  "run": "smoke_fusion_ft",
+  "dataset": "nuscenes",
+  "epochs": 1,
+  "train_frames": 40,
+  "val_frames": 20,
+  "params_M": 1.89586,
+  "GMACs_per_frame": 25.284841728,
+  "best_val_mAP": 0.4485353434063516,
+  "final_metrics": {
+    "car": {
+      "0.5m": 0.6799901046153101,
+      "1m": 0.734085831673015,
+      "2m": 0.7366845515805309,
+      "4m": 0.7640237467866263,
+      "mean": 0.7286960586638705,
+      "num_gt": 414
+    },
+    "truck": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "construction_vehicle": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "bus": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "trailer": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "barrier": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "motorcycle": {
+      "0.5m": NaN,
+      "1m": NaN,
+      "2m": NaN,
+      "4m": NaN,
+      "mean": NaN,
+      "num_gt": 0
+    },
+    "bicycle": {
+      "0.5m": 0.0,
+      "1m": 0.0,
+      "2m": 0.0,
+      "4m": 0.0,
+      "mean": 0.0,
+      "num_gt": 1
+    },
+    "pedestrian": {
+      "0.5m": 0.7867336750180364,
+      "1m": 0.7867336750180364,
+      "2m": 0.7889385246076428,
+      "4m": 0.7963950458642085,
+      "mean": 0.789700230126981,
+      "num_gt": 127
+    },
+    "traffic_cone": {
+      "0.5m": 0.24478924802427532,
+      "1m": 0.24478924802427532,
+      "2m": 0.24739991003148903,
+      "4m": 0.36600193325817976,
+      "mean": 0.27574508483455484,
+      "num_gt": 103
+    },
+    "mAP": 0.4485353434063516
+  },
+  "metric": "BEV centre-distance AP (R40), thresholds [0.5, 1.0, 2.0, 4.0] m; not KITTI 3D-IoU AP; nuScenes class ranges applied, approximates devkit mAP (no NDS)"
+}

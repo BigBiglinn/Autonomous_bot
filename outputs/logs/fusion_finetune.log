@@ -1,0 +1,80 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261214140617
+Username: SHOOT\cherr
+RunAs User: SHOOT\cherr
+Configuration Name: 
+Machine: SHOOT (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 40048
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+baseline B backed up to outputs\backups\final_B_40ep
+
+===== seg check (seg v2)  (14:06) =====
+wrote E:\AUTONOMOUS_BOT\outputs\visualizations\seg_check_fd842039.jpg
+wrote E:\AUTONOMOUS_BOT\outputs\visualizations\seg_check_a4747e22.jpg
+wrote E:\AUTONOMOUS_BOT\outputs\visualizations\seg_check_a6bd4918.jpg
+wrote E:\AUTONOMOUS_BOT\outputs\visualizations\seg_check_f0ee73d4.jpg
+
+===== paint all frames (seg v2)  (14:06) =====
+
+
+===== painted GT database  (14:12) =====
+
+FAILED: painted GT database
+**********************
+Windows PowerShell transcript end
+End time: 20261214143721
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261214144210
+Username: SHOOT\cherr
+RunAs User: SHOOT\cherr
+Configuration Name: 
+Machine: SHOOT (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 40048
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+===== seg check (seg v2)  (14:42) =====
+
+
+===== paint all frames (seg v2)  (14:42) =====
+
+
+===== painted GT database  (14:42) =====
+
+
+===== smoke: painted fine-tune  (15:04) =====
+
+
+===== fine-tune fused B from LiDAR-only B, 15 epochs  (15:04) =====
+
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+PS E:\AUTONOMOUS_BOT> cd E:\AUTONOMOUS_BOT
+PS E:\AUTONOMOUS_BOT> $env:PATH = "E:\AUTONOMOUS_BOT\.conda;E:\AUTONOMOUS_BOT\.conda\Library\bin;E:\AUTONOMOUS_BOT\.conda\Scripts;" + $env:PATH
+PS E:\AUTONOMOUS_BOT> python -m src.fusion.train_painted --paint v2 --resume outputs/checkpoints/fusion_ft_B_15ep/last.pt --epochs 15 --lr 1e-3 --eval-every 5 --workers 8
+
+PS E:\AUTONOMOUS_BOT> TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
