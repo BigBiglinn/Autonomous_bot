@@ -1,0 +1,25 @@
+{
+ "epochs": 40,
+ "epoch_size": 24000,
+ "batch_size": 16,
+ "lr": 0.001,
+ "encoder_lr": 0.25,
+ "workers": 6,
+ "max_train": null,
+ "max_val": null,
+ "val_images": 1500,
+ "min_weight": 0.5,
+ "max_weight": 1.5,
+ "arch": "resnet18",
+ "no_pretrained": false,
+ "zoom": [
+  0.7,
+  2.0
+ ],
+ "uniform": false,
+ "lovasz": 0.5,
+ "ema": 0.999,
+ "resume": false,
+ "run_name": "v3",
+ "device": "cuda"
+}

@@ -44,3 +44,15 @@ data/*
 !/outputs/nuscenes_eval/fusion_ft_B_15ep_1215_1202/
 /outputs/nuscenes_eval/fusion_ft_B_15ep_1215_1202/results_nusc.json
 outputs/backups/
+
+# v3 camera net + fused v3 (18 Dec)
+!/outputs/checkpoints/seg_v3/
+/outputs/checkpoints/seg_v3/*
+!/outputs/checkpoints/seg_v3/best.pt
+!/outputs/checkpoints/seg_v3/args.json
+!/outputs/checkpoints/fusion_v3_ft_B_15ep/
+/outputs/checkpoints/fusion_v3_ft_B_15ep/*
+!/outputs/checkpoints/fusion_v3_ft_B_15ep/best.pt
+!/outputs/checkpoints/fusion_v3_ft_B_15ep/run_meta.json
+!/outputs/nuscenes_eval/fusion_v3_ft_B_15ep_1218_1136/
+/outputs/nuscenes_eval/fusion_v3_ft_B_15ep_1218_1136/results_nusc.json

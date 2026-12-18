@@ -32,7 +32,7 @@ from torch import nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.config import load_config, project_path, set_overrides   # noqa: E402
-from src.models.camera_encoder import CameraSegNet                 # noqa: E402
+from src.models.camera_encoder import build_seg                 # noqa: E402
 from src.models.pointpillars import PointPillars                   # noqa: E402
 from src.preprocessing.lidar import grid_size                      # noqa: E402
 
@@ -101,7 +101,7 @@ def build(args):
     if args.seg_ckpt:
         sk = torch.load(args.seg_ckpt, map_location="cpu")
         cfg = sk["cfg"]
-        seg = CameraSegNet(cfg["num_classes"], cfg["widths"], cfg["dec"])
+        seg = build_seg(cfg)
         seg.load_state_dict(sk["model"])
         parts["seg"] = (seg.eval(), torch.rand(1, 3, 224, 400))
         print(f"seg net: {cfg}")

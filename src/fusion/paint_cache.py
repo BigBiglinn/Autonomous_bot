@@ -17,7 +17,7 @@ import torch
 from src.config import load_config
 from src.data.nuscenes_dataset import NuScenesCache
 from src.fusion.seg_data import load_seg_image, to_tensor
-from src.models.camera_encoder import CameraSegNet
+from src.models.camera_encoder import build_seg
 
 
 class FrameImages(torch.utils.data.Dataset):
@@ -35,7 +35,7 @@ class FrameImages(torch.utils.data.Dataset):
 def load_seg(ckpt, device):
     ck = torch.load(ckpt, map_location=device, weights_only=False)
     cfg = ck["cfg"]
-    model = CameraSegNet(cfg["num_classes"], cfg["widths"], cfg["dec"]).to(device)
+    model = build_seg(cfg).to(device)
     model.load_state_dict(ck["model"])
     return model.eval(), ck
 
